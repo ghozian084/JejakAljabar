@@ -71,6 +71,7 @@ const BASE = "file://" + __dirname + "/";
 
   // ---------- MODUL 4: kebijakan huruf bebas ----------
   const p4 = await b.newPage(); const e4=[];
+  await p4.addInitScript(() => { window.JEJAK_KLASIK = true; });   // alur lama; sesi diuji di test-sesi.js
   p4.on('pageerror', e => e4.push(e.message));
   await p4.goto(BASE + 'ar-ekspresi.html'); await p4.waitForTimeout(400);
   const coba = (sq,ci,tulis,hb) => p4.evaluate(([sq,ci,tulis,hb])=>{

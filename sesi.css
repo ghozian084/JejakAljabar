@@ -99,6 +99,7 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
 .sesi-pesan{flex:1 1 300px;min-width:0;font-size:15px;max-height:34vh;overflow-y:auto}
 .sesi-pesan:empty{display:none}
 .sesi-pesan p{margin:4px 0}
+.sesi-pesan .why{display:block;margin-top:5px;font-size:13.5px;opacity:.95}
 .sesi-bawah[data-status="benar"] .sesi-pesan{color:var(--teal-ink)}
 .sesi-bawah[data-status="salah"] .sesi-pesan{color:var(--clay-ink)}
 .sesi-bawah[data-status="belum"] .sesi-pesan{color:var(--amber-ink)}

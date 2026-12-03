@@ -466,7 +466,9 @@
     function batasLangkah(L){ return L.batas !== undefined ? L.batas : (def.batas || null); }
     function terkunci(){
       var L = LANGKAH[S.i], r = catatan(L);
-      if(def.terkunci) return !!def.terkunci(L, r);
+      /* Modul boleh memakai kuncinya sendiri (Modul 4: MI.kunci). Bila
+         def.terkunci mengembalikan null/undefined, batas sesi yang berlaku. */
+      if(def.terkunci){ var t = def.terkunci(L, r); if(t !== null && t !== undefined) return !!t; }
       var b = batasLangkah(L);
       return !!(b && !r.selesai && r.salah - r.dibuka * b >= b);
     }
@@ -566,6 +568,9 @@
       if(!ok){ if(out) out.textContent = "✗ Kode guru belum tepat."; return; }
       r.dibuka++;
       tahap = "jawab"; simpan();
+      var ke = -1;
+      if(L.perbaikiKe) LANGKAH.forEach(function(x, j){ if(x.id === L.perbaikiKe) ke = j; });
+      if(ke >= 0){ catatan(LANGKAH[ke]).selesai = false; tampil(ke, -1); }
       satu("semangat", "Kunci terbuka. Pakai hasil diskusi kelompokmu — kamu pasti bisa.");
       aturBawah();
     }

@@ -19,6 +19,8 @@ const PNG_POLOS = Buffer.from(
   const errs = [];
   const buka = async (berkas, init) => {
     const ctx = await browser.newContext({ viewport: { width: 880, height: 1300 }, acceptDownloads: true });
+    /* Uji ini memeriksa Tampilan klasik (alur lama); sesi terpandu diuji di test-sesi.js. */
+    await ctx.addInitScript(() => { window.JEJAK_KLASIK = true; });
     if (init) await ctx.addInitScript(init);
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(berkas + ' PAGEERROR: ' + e.message));

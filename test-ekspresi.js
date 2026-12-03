@@ -8,6 +8,8 @@ const BASE = "file://" + __dirname + "/";
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
   const page = await browser.newPage({ viewport: { width: 880, height: 1300 } });
+  /* Uji ini memeriksa Tampilan klasik (alur lama); sesi terpandu diuji di test-sesi.js. */
+  await page.addInitScript(() => { window.JEJAK_KLASIK = true; });
   const errs = [];
   page.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

@@ -75,7 +75,7 @@ for f in test.js test-ar.js test-latihan.js test-ekspresi.js \
 done
 ```
 
-Keadaan sekarang: **770 uji, 0 gagal.**
+Keadaan sekarang: **841 uji, 0 gagal.**
 
 | Berkas uji | Cakupan | Lolos |
 |---|---|---|
@@ -89,7 +89,7 @@ Keadaan sekarang: **770 uji, 0 gagal.**
 | `test-kartu.js` | Kartu lapangan: Modul 2 → Panel Guru | 59 |
 | `test-bahasa.js` | Pemilih bahasa, kelengkapan kamus, Modul 1 & 2 dalam en/zh/ko | 133 |
 | `test-revisi.js` | Tebak Model (M2), tulis-dulu · batas 3× · kunci guru · Periksa teman (M4), kalimat prinsip | 80 |
-| `test-sesi.js` | Kerangka sesi terpandu: 7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan | 90 |
+| `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4 | 161 |
 
 **Setiap perubahan wajib menjalankan kesebelasnya**, bukan hanya yang terkait. Sudah beberapa
 kali perubahan di satu modul merusak modul lain.
@@ -220,6 +220,17 @@ modul memakai Tampilan klasik. **Tampilan klasik** (alur lama, untuk dokumentasi
 satu kunci `jejak.klasik.v1` untuk semua modul, tautan `?klasik=1/0`, `window.JEJAK_KLASIK`
 untuk uji. Kunci guru: Modul 4 tetap `GURU1–8`; Modul 1 batas 3× per langkah + `GURU` + nomor
 pos; Modul 2 tanpa kunci (mengunci pengukuran mendorong menebak).
+
+**Uji lama memeriksa Tampilan klasik.** `test-ekspresi.js`, `test-revisi.js`, `test-huruf.js` memasang
+`window.JEJAK_KLASIK = true` lewat `addInitScript`; sesi terpandu diuji di `test-sesi.js`.
+
+**Sesi Modul 4:** satu misi = satu sesi (`sesiMisi(i)`). Baca: info → [pilih miskonsepsi] → susun di
+meja → tulis (`#jwb` dipinjam, belum dinilai) → pindai (`periksaTulis`, salah → "Perbaiki" kembali
+ke tulis) → refleksi. Susun/BOS: info → [pilih] → pilih kartu → susun di meja → pindai
+(`periksaSusun`) → [BOS: tulis] → refleksi. Pilihan miskonsepsi: misi 4 `2n + n`, misi 7
+`5n + 2n + 4`; jawaban keliru dijawab "Coba susun di meja…". Langkah ber-`kunciMisi` memakai
+`MI.kunci`/`btnBukaKunci` lama; langkah pilih memakai batas sesi dengan kode yang sama (GURU + nomor
+misi). Urutan pilihan diacak **tetap** per misi (pilihan disimpan sebagai nomor urut).
 
 **Arah latihan Modul 4 ditentukan misi, bukan dipilih siswa.** Kalau boleh memilih, hampir
 semua siswa bertahan di arah "kamera membaca → aku menulis". Arah sebaliknya justru yang
