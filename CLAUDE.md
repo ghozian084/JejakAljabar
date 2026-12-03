@@ -49,6 +49,11 @@ Berkas yang disunting langsung (bukan hasil gabungan):
 Setelah menyunting `partA/partB/partC` atau `head3/tail3`, **selalu jalankan ulang cat**
 sebelum menjalankan uji.
 
+**Sesi terpandu:** `sesi.css` dan `sesi.js` adalah sumber. Salinannya ada di antara penanda
+`/*<SESI-CSS>*/…/*</SESI-CSS>*/` dan `/*<SESI-JS>*/…/*</SESI-JS>*/` di berkas modul (dan
+`sesi-contoh.html`). Setelah menyunting sumbernya: `node salin-sesi.js`, lalu `npm run build`.
+`test-sesi.js` gagal bila ada salinan yang tertinggal.
+
 `npm run build` menjalankan kedua `cat` di atas, lalu menyalin kelima berkas media ke
 `public/` — direktori keluaran yang diminta Vercel. `public/` dibentuk ulang tiap build dan
 tidak dilacak git. Uji tetap membaca berkas di akar, bukan di `public/`.
@@ -65,12 +70,12 @@ build diubah, **ubah di kedua tempat**: `package.json` dan `vercel.json`.
 npm i -D playwright && npx playwright install chromium   # sekali saja
 for f in test.js test-ar.js test-latihan.js test-ekspresi.js \
          test-huruf.js test-menu.js test-tema.js test-kartu.js test-bahasa.js \
-         test-revisi.js; do
+         test-revisi.js test-sesi.js; do
   printf "%-19s " "$f"; node $f | grep "^GAGAL:"
 done
 ```
 
-Keadaan sekarang: **680 uji, 0 gagal.**
+Keadaan sekarang: **770 uji, 0 gagal.**
 
 | Berkas uji | Cakupan | Lolos |
 |---|---|---|
@@ -84,8 +89,9 @@ Keadaan sekarang: **680 uji, 0 gagal.**
 | `test-kartu.js` | Kartu lapangan: Modul 2 → Panel Guru | 59 |
 | `test-bahasa.js` | Pemilih bahasa, kelengkapan kamus, Modul 1 & 2 dalam en/zh/ko | 133 |
 | `test-revisi.js` | Tebak Model (M2), tulis-dulu · batas 3× · kunci guru · Periksa teman (M4), kalimat prinsip | 80 |
+| `test-sesi.js` | Kerangka sesi terpandu: 7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan | 90 |
 
-**Setiap perubahan wajib menjalankan kesepuluhnya**, bukan hanya yang terkait. Sudah beberapa
+**Setiap perubahan wajib menjalankan kesebelasnya**, bukan hanya yang terkait. Sudah beberapa
 kali perubahan di satu modul merusak modul lain.
 
 ---
@@ -105,6 +111,8 @@ kali perubahan di satu modul merusak modul lain.
 | `bahasa-js.txt` | Cuplikan bahasa (ID · EN · 中文 · 한국어): pemilih, `terj()`/`tandai()`, `data-t`. **Disalin** ke `index.html`, `ar-ukur.html`, dan `partC.html` (Modul 1), dimuat SEBELUM skrip halaman |
 | `sapu-warna.py` / `pasang-tema.py` | Skrip sekali pakai untuk memasang sistem tema |
 | `makalah/` | Makalah lomba (docx-js). `isi.js` = naskah, `buat.js` = pembentuk Word |
+| `sesi.js` / `sesi.css` | Kerangka **sesi terpandu** (satu langkah per layar, Satu si ikan pemandu). **Disalin** ke modul oleh `salin-sesi.js` |
+| `sesi-contoh.html` | Halaman contoh Fase 1: ketujuh jenis langkah. Bukan bagian alur siswa |
 
 ---
 
@@ -199,6 +207,19 @@ untuk aljabar).
   habis → kunci, dibuka guru dengan kode **GURU + nomor misi** (GURU1 … GURU8). Kode tertanam di
   halaman — tujuannya jeda diskusi, bukan keamanan. Misi 7 & 8 = **Periksa teman**: kamera
   disembunyikan, teman menghitung lewat − +, "Minta penengah" memakai 1 kesempatan.
+
+**Sesi terpandu (ala Duolingo) — Satu memandu, tidak pernah menjawab.** Satu langkah per layar;
+Satu (ikan satuan, SVG orisinal, 4 ekspresi) di kiri, HP: di atas. Struktur sesi = DATA (array
+langkah per modul); jenis: `info pilih susun ketik pindai ukur refleksi`. Langkah **meminjam**
+elemen lama (`pinjam:[id]`) dan mengembalikannya saat ditinggalkan — pemeriksa, detektor, kartu,
+mode cadangan tidak ditulis ulang. Salah → Petunjuk 1, Petunjuk 2, bukan jawaban. XP: jenis baru
+4–6, memperbaiki + `xpPulih`; langkah yang meminjam pemeriksa lama tidak diberi XP lagi (tidak
+dihitung dua kali). Jawaban `pilih` yang keliru **tidak** mencatat kode M. Progres di
+`jejak.sesi.<modul>.v1`. Keputusan penulis: sesi hanya berbahasa Indonesia — di bahasa lain
+modul memakai Tampilan klasik. **Tampilan klasik** (alur lama, untuk dokumentasi siswa):
+satu kunci `jejak.klasik.v1` untuk semua modul, tautan `?klasik=1/0`, `window.JEJAK_KLASIK`
+untuk uji. Kunci guru: Modul 4 tetap `GURU1–8`; Modul 1 batas 3× per langkah + `GURU` + nomor
+pos; Modul 2 tanpa kunci (mengunci pengukuran mendorong menebak).
 
 **Arah latihan Modul 4 ditentukan misi, bukan dipilih siswa.** Kalau boleh memilih, hampir
 semua siswa bertahan di arah "kamera membaca → aku menulis". Arah sebaliknya justru yang
