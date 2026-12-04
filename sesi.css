@@ -20,6 +20,8 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
   border:1px solid var(--line)}
 .sesi-bar > i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .45s ease}
 .sesi-hitung{font-size:13px;font-weight:700;color:var(--ink-soft);min-width:38px;text-align:right}
+.sesi-atasalat{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.sesi-atasalat:empty{display:none}
 
 /* --- badan: pemandu di kiri, langkah di kanan --- */
 .sesi-badan{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -129,6 +131,8 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
 /* --- HP: Satu kecil di atas, balon di bawahnya --- */
 @media (max-width:760px){
   body.sesi-buka .toastwrap{top:auto;bottom:168px}
+  /* layar sempit: cukup satu kabar terakhir, supaya langkahnya tidak tertutup */
+  body.sesi-buka .toastwrap > :not(:last-child){display:none}
   .sesi-badan{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
   .sesi-pemandu{position:static;gap:6px}
   .sesi-satu{width:76px}
@@ -137,6 +141,8 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
   .sesi-atas{padding:8px 10px;gap:8px}
   .sesi-keluar span:last-child{display:none}
   .sesi-keluar{min-width:44px}
+  .sesi-atas{flex-wrap:wrap}
+  .sesi-atasalat{order:5;flex-basis:100%;justify-content:flex-end}
   .sesi-bawah-dalam{gap:10px}
   .sesi-tombol{width:100%}
   .sesi-utama{flex:1}

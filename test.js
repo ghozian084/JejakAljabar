@@ -16,6 +16,8 @@ const fs = require('fs');
       body: fs.readFileSync(__dirname + '/jejak-aljabar.html', 'utf8')
     });
   });
+  /* Uji ini memeriksa Tampilan klasik (alur lama); sesi terpandu diuji di test-sesi.js. */
+  await ctx.addInitScript(() => { window.JEJAK_KLASIK = true; });
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));

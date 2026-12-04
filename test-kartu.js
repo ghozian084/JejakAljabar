@@ -19,6 +19,8 @@ const BASE = "file://" + __dirname + "/";
 
   // ================= sisi siswa: Modul 2 =================
   const m2 = await browser.newPage({ viewport: { width: 820, height: 1200 } });
+  /* Uji ini memeriksa Tampilan klasik (alur lama); sesi terpandu diuji di test-sesi.js. */
+  await m2.addInitScript(() => { window.JEJAK_KLASIK = true; });
   m2.on('pageerror', e => errs.push('M2 PAGEERROR: ' + e.message));
   m2.on('console', m => { if (m.type() === 'error') errs.push('M2 ' + m.text()); });
   await m2.goto(BASE + 'ar-ukur.html');

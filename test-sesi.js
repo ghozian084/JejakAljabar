@@ -7,7 +7,7 @@ const path = require('path');
    layar HP 360 px dan Chromebook 1366 px, Tampilan klasik, pulih setelah
    muat ulang, batas 3× + kunci guru, petunjuk yang tidak membocorkan
    jawaban, XP pemulihan, penyimpanan yang ditolak, dan salinan yang sama
-   persis dengan sumbernya. */
+   persis dengan sumbernya. Fase 2 (Modul 4), Fase 3 (Modul 2), dan Fase 4 (Modul 1) di bagian bawah. */
 const BASE = "file://" + __dirname + "/";
 
 (async () => {
@@ -444,6 +444,417 @@ const BASE = "file://" + __dirname + "/";
     rec('M4 klasik: alur lama tetap berjalan', /Terbaca/.test(await p.textContent('#fb-pindai')));
     await p.goto(BASE + 'ar-ekspresi.html?klasik=0'); await p.waitForTimeout(300);
     rec('M4 ?klasik=0 → kembali ke sesi terpandu', await p.evaluate(() => document.body.classList.contains('mode-sesi')));
+    await ctx.close();
+  }
+
+  // =====================================================================
+  //                         FASE 3 — MODUL 2
+  // =====================================================================
+  const judul = p => p.textContent('.sesi-judul');
+  const lanjutM2 = async p => { await utama(p); await tunggu(p); };
+  const pindaiSimulasi = async p => {
+    await p.click('.sesi #btnSim'); await p.waitForTimeout(150);
+    await p.click('.sesi #btnDetect'); await p.waitForTimeout(250);
+  };
+  const POLA_KUNCI = /2\s*p\s*\+\s*2\s*l|2\s*\(\s*p\s*\+\s*l\s*\)/;
+
+  for (const [w, h, nama] of [[360, 740, 'M2 HP 360'], [1366, 768, 'M2 Chromebook 1366']]) {
+    const { p, ctx } = await buka('ar-ukur.html', { width: w, height: h });
+    rec(nama + ': bawaan = sesi terpandu; kartu langkah klasik & peta tersembunyi',
+      await p.evaluate(() => document.body.classList.contains('mode-sesi')) &&
+      !(await p.isVisible('#cScan')) && !(await p.isVisible('#trail')) && !(await p.isVisible('#cMeasure')) &&
+      await p.isVisible('#btnSesi'));
+    const xpAwal = await p.evaluate(() => __g.G.xp);
+    await p.click('#btnSesi'); await tunggu(p);
+    rec(nama + ': ekspedisi dibuka sebagai sesi 13 langkah (langkah "jelaskan" tidak dihitung)',
+      /Langkah 1 dari 13/.test(await nomor(p)));
+    rec(nama + ': penghitung 20 menit dipinjam ke bilah atas sesi',
+      await p.evaluate(() => !!document.querySelector('.sesi-atas #btnTimer') && !!document.querySelector('.sesi-atas #tmChip')) &&
+      await p.isVisible('.sesi-atas #btnTimer'));
+    await lanjutM2(p);
+    // pilih bangun
+    rec(nama + ': langkah "Amati papannya" (pilih)', /Amati papannya/.test(await judul(p)));
+    const mKode = await p.evaluate(() => __g.G.gagalUkur + __g.G.gagalKeliling);
+    await p.click('.sesi-pilihan[data-i="1"]'); await utama(p);
+    const psn = await bawah(p);
+    rec(nama + ': pilihan keliru → salah + Petunjuk 1, tanpa membocorkan pilihan benar',
+      (await status(p)) === 'salah' && /Petunjuk 1/.test(psn) && !/persegi panjang/.test(psn));
+    rec(nama + ': pilihan keliru tidak mencatat apa pun di modul',
+      (await p.evaluate(() => __g.G.gagalUkur + __g.G.gagalKeliling)) === mKode);
+    await p.click('.sesi-pilihan[data-i="0"]'); await utama(p);
+    rec(nama + ': diperbaiki → +8 XP (4 + pemulihan 4)', (await status(p)) === 'benar' && /\+8 XP/.test(await bawah(p)));
+    await lanjutM2(p);
+    // dugaan
+    rec(nama + ': tulis dugaan K dulu, SEBELUM memindai', /Tebak modelnya dulu/.test(await judul(p)) &&
+      !(await p.evaluate(() => !!document.querySelector('.sesi #btnDetect'))));
+    await p.fill('.sesi-input', 'p+'); await utama(p);
+    rec(nama + ': dugaan yang tak terbaca → diminta menulis ulang (bukan salah)', (await status(p)) === 'belum');
+    await p.fill('.sesi-input', 'p+l'); await lanjutM2(p);
+    rec(nama + ': dugaan tidak dinilai di sini → lanjut ke pindai', /Pindai papannya/.test(await judul(p)) &&
+      await p.evaluate(() => !!document.querySelector('.sesi #panggung') && !!document.querySelector('.sesi #sumberAlat')));
+    rec(nama + ': tombol "Kunci" lama disembunyikan — sesi yang menguncinya', !(await p.isVisible('.sesi #btnLock')));
+    await utama(p);
+    rec(nama + ': Periksa sebelum memindai → diminta memindai', (await status(p)) === 'belum' && /Contoh simulasi/.test(await bawah(p)));
+    await pindaiSimulasi(p);
+    await utama(p);
+    const psn2 = await bawah(p);
+    rec(nama + ': kamera memeriksa dugaan p+l → salah + Petunjuk 1, model tidak dikunci',
+      (await status(p)) === 'salah' && /Petunjuk 1/.test(psn2) && !(await p.evaluate(() => __ar.ST.locked)));
+    rec(nama + ': petunjuk tidak memuat rumus kunci', !POLA_KUNCI.test(psn2));
+    rec(nama + ': tombol berganti "Perbaiki"', (await p.textContent('.sesi-utama')) === 'Perbaiki');
+    await lanjutM2(p);
+    rec(nama + ': Perbaiki → kembali ke dugaan, petunjuk terakhir ikut tampil, tulisan lama masih ada',
+      /Tebak modelnya dulu/.test(await judul(p)) && /Petunjuk 1/.test(await p.textContent('.sesi-ingat')) &&
+      (await p.inputValue('.sesi-input')) === 'p+l');
+    await p.fill('.sesi-input', 'p+l+p+l'); await lanjutM2(p);
+    await utama(p);
+    rec(nama + ': dugaan diperbaiki → kamera mengunci model', (await status(p)) === 'benar' &&
+      await p.evaluate(() => __ar.ST.locked) && /Diperbaiki sendiri/.test(await bawah(p)));
+    await lanjutM2(p);
+    rec(nama + ': langkah "jelaskan" dilompati; model kamera tampil (Langkah 5 dari 13)',
+      /Model yang dikunci kamera/.test(await judul(p)) && /Langkah 5 dari 13/.test(await nomor(p)) &&
+      await p.isVisible('.sesi #eqK'));
+    await lanjutM2(p);
+    // ukur
+    const r = await p.evaluate(() => __ar.ST.ratio);
+    rec(nama + ': ukur p — sisi panjang disorot dengan huruf, bukan warna saja',
+      /Ukur sisi panjang/.test(await judul(p)) && await p.evaluate(() => /panjang p/.test(document.querySelector('.sesi-bangun').getAttribute('aria-label'))));
+    await p.fill('.sesi-input', String(+(50 * r).toFixed(1))); await lanjutM2(p);
+    rec(nama + ': ukur l di layar sendiri', /Ukur sisi lebar/.test(await judul(p)));
+    await p.fill('.sesi-input', '10'); await utama(p);
+    rec(nama + ': perbandingan tidak cocok → salah, tabel perbandingan tampil di langkah',
+      (await status(p)) === 'salah' && await p.isVisible('.sesi #rt'));
+    await lanjutM2(p);
+    rec(nama + ': Perbaiki → kembali ke ukur p, angkanya masih ada',
+      /Ukur sisi panjang/.test(await judul(p)) && (await p.inputValue('.sesi-input')) === String(+(50 * r).toFixed(1)));
+    await lanjutM2(p);
+    await p.fill('.sesi-input', '50'); await utama(p);
+    rec(nama + ': hasil ukur cocok → benar (pemeriksa lama)', (await status(p)) === 'benar' &&
+      await p.evaluate(() => __g.G.done.cMeasure === true));
+    await lanjutM2(p);
+    // keliling
+    rec(nama + ': hitung K memakai hasil ukur sendiri', /Masukkan ke modelmu/.test(await judul(p)) && /= 50 cm/.test(await p.textContent('.sesi-teks')));
+    await p.fill('.sesi-input', String(+(50 * r + 50).toFixed(1))); await utama(p);
+    rec(nama + ': baru dua sisi → salah, umpan balik lama + petunjuk', (await status(p)) === 'salah' &&
+      /dua/.test(await bawah(p)) && /Petunjuk 1/.test(await bawah(p)));
+    await utama(p);
+    await p.fill('.sesi-input', String(+(100 * r + 100).toFixed(1))); await utama(p);
+    rec(nama + ': keliling benar', (await status(p)) === 'benar' && !/Langkah 2/.test(await bawah(p)));
+    await lanjutM2(p);
+    // benda lain
+    rec(nama + ': pilih benda lain dengan rumus yang sama', /Uji ulang tanpa kamera/.test(await judul(p)));
+    await p.click('.sesi-pilihan[data-i="1"]'); await utama(p);
+    rec(nama + ': daun pintu → benar', (await status(p)) === 'benar');
+    await lanjutM2(p);
+    rec(nama + ': rumus benda lain ditulis TANPA memindai',
+      /Rumus daun pintu/.test(await judul(p)) && !(await p.evaluate(() => !!document.querySelector('.sesi #panggung'))));
+    await p.fill('.sesi-input', 't+b'); await utama(p);
+    rec(nama + ': rumus pintu keliru → Petunjuk 1', (await status(p)) === 'salah' && /Petunjuk 1/.test(await bawah(p)));
+    await utama(p);
+    await p.fill('.sesi-input', '2t + 2b'); await utama(p);
+    rec(nama + ': huruf lain diterima (huruf itu bebas, strukturnya yang tidak)', (await status(p)) === 'benar');
+    await lanjutM2(p);
+    // refleksi
+    rec(nama + ': refleksi "rumus sama, hasil beda"', /Satu pertanyaan terakhir/.test(await judul(p)) && /sama/.test(await p.textContent('.sesi-tanya')));
+    await p.fill('.sesi-refleksi', 'Ukuran bendanya berbeda, strukturnya sama.'); await utama(p);
+    rec(nama + ': refleksi tercatat', (await status(p)) === 'benar');
+    await lanjutM2(p);
+    // soal (pilihan)
+    rec(nama + ': soal buatan sendiri = langkah pilihan, bisa dilewati',
+      /Buat soalmu sendiri/.test(await judul(p)) && await p.isVisible('.sesi-lewati') && await p.isVisible('.sesi #soalJenis'));
+    await utama(p);
+    rec(nama + ': Periksa tanpa memilih jenis soal → diminta memilih', (await status(p)) === 'belum');
+    await p.click('.sesi-lewati'); await tunggu(p);
+    // kirim
+    rec(nama + ': langkah terakhir = kartu hasil (alat lama dipinjam)', /Kartu hasil untuk guru/.test(await judul(p)) &&
+      await p.isVisible('.sesi #btnKartu'));
+    await utama(p);
+    rec(nama + ': Selesai sebelum kartu dibuat → diminta membuat kartu', (await status(p)) === 'belum');
+    await p.click('.sesi #btnKartu'); await p.waitForTimeout(700);
+    rec(nama + ': kartu dibuat dengan pemeriksa lama, pratinjau tampil', await p.isVisible('.sesi #kartuLihat'));
+    await lanjutM2(p);
+    const ring = await p.textContent('.sesi-isi');
+    const xpModul = await p.evaluate(() => __g.G.xp);
+    rec(nama + ': ringkasan — ekspedisi selesai, langkah diperbaiki dihitung',
+      /Ekspedisi selesai/.test(ring) && /diperbaiki sendiri/.test(ring));
+    rec(nama + ': XP ringkasan = jejak yang bertambah selama sesi', ring.includes('+' + (xpModul - xpAwal)), (xpModul - xpAwal) + '');
+    await lanjutM2(p);
+    rec(nama + ': kembali ke beranda; penghitung waktu kembali ke kepala halaman; tawaran ekspedisi baru',
+      await p.evaluate(() => !document.querySelector('.sesi') && !!document.querySelector('header #btnTimer')) &&
+      /Ekspedisi baru/.test(await p.textContent('#btnSesi')));
+    await ctx.close();
+  }
+
+  // ---------- tiga dugaan keliru → bandingkan dengan model kamera ----------
+  {
+    const { p, ctx } = await buka('ar-ukur.html', { width: 360, height: 740 });
+    await p.click('#btnSesi'); await tunggu(p);
+    await p.evaluate(() => Sesi.kini().ke('dugaan')); await tunggu(p);
+    await p.fill('.sesi-input', 'p+l'); await lanjutM2(p);
+    await pindaiSimulasi(p);
+    const pesan = [];
+    for (let k = 0; k < 3; k++) {
+      await utama(p); pesan.push(await bawah(p));
+      if (k < 2) { await lanjutM2(p); await lanjutM2(p); }
+    }
+    rec('M2 dugaan: petunjuk 1 dan 2 tidak memuat rumus kunci', !POLA_KUNCI.test(pesan[0]) && !POLA_KUNCI.test(pesan[1]) &&
+      /Petunjuk 2/.test(pesan[1]));
+    await lanjutM2(p);
+    rec('M2 dugaan: keliru ke-3 → langkah "Bandingkan dengan model kamera", model kamera tampil',
+      /Bandingkan dengan model kamera/.test(await judul(p)) && await p.isVisible('.sesi #tebakModel') && await p.isVisible('.sesi #inJelas'));
+    await utama(p);
+    rec('M2 jelaskan: kosong → diminta menulis', (await status(p)) === 'belum');
+    await p.fill('.sesi #inJelas', 'Aku lupa dua sisi lainnya.'); await utama(p);
+    rec('M2 jelaskan: tercatat → model dikunci', (await status(p)) === 'benar' && await p.evaluate(() => __ar.ST.locked) &&
+      await p.evaluate(() => __ar.ST.jejak.tebak.jelas.length > 0));
+    await lanjutM2(p);
+    rec('M2 jelaskan: lalu lanjut ke model kamera', /Model yang dikunci kamera/.test(await judul(p)));
+    // muat ulang di tengah sesi → gambar hilang → kembali ke pindai
+    await lanjutM2(p);
+    await p.fill('.sesi-input', '120'); await lanjutM2(p);
+    await p.reload(); await p.waitForTimeout(600);
+    rec('M2 muat ulang: sesi terbuka lagi, kembali ke pindai karena gambar papan tidak disimpan',
+      /Pindai papannya/.test(await judul(p)) && /Gambar papannya belum ada/.test(await p.textContent('.sesi-balon')));
+    rec('M2 muat ulang: angka ukur p masih tersimpan',
+      await p.evaluate(() => Sesi.kini().catatan('ukurP').isi === '120'));
+    await ctx.close();
+  }
+
+  // ---------- opsi guru: tanpa wajib tebak ----------
+  {
+    const { p, ctx } = await buka('ar-ukur.html?tebak=0');
+    await p.click('#btnSesi'); await tunggu(p);
+    rec('M2 ?tebak=0: langkah dugaan & jelaskan tidak dihitung (12 langkah)', /dari 12/.test(await nomor(p)));
+    await lanjutM2(p);
+    await p.click('.sesi-pilihan[data-i="0"]'); await utama(p); await lanjutM2(p);
+    rec('M2 ?tebak=0: langsung ke pindai', /Pindai papannya/.test(await judul(p)));
+    await pindaiSimulasi(p); await utama(p);
+    rec('M2 ?tebak=0: Periksa langsung mengunci model', (await status(p)) === 'benar' && await p.evaluate(() => __ar.ST.locked));
+    await ctx.close();
+  }
+
+  // ---------- bahasa lain → Tampilan klasik ----------
+  {
+    const { p, ctx } = await buka('ar-ukur.html');
+    await p.click('#btnSesi'); await tunggu(p);
+    await p.evaluate(() => JEJAK_BHS.pilih('en')); await p.waitForTimeout(250);
+    rec('M2 bahasa Inggris: sesi ditutup, halaman memakai alur klasik',
+      await p.evaluate(() => !document.querySelector('.sesi') && !document.body.classList.contains('mode-sesi')) &&
+      await p.isVisible('#cScan') && await p.isVisible('header #btnTimer'));
+    await ctx.close();
+  }
+
+  // ---------- Tampilan klasik ----------
+  {
+    const { p, ctx } = await buka('ar-ukur.html');
+    await p.click('#opsiGuru summary'); await p.check('#optKlasik');
+    rec('M2 klasik: dicentang → alur lama tampil (peta, Pindai, Ukur)',
+      !(await p.evaluate(() => document.body.classList.contains('mode-sesi'))) &&
+      await p.isVisible('#trail') && await p.isVisible('#cScan') && !(await p.isVisible('#btnSesi')));
+    await p.click('#btnSim'); await p.waitForTimeout(150); await p.click('#btnDetect'); await p.waitForTimeout(250);
+    rec('M2 klasik: alur lama tetap berjalan (tebak model muncul)', await p.isVisible('#tebakBox'));
+    await p.goto(BASE + 'ar-ukur.html?klasik=0'); await p.waitForTimeout(300);
+    rec('M2 ?klasik=0 → kembali ke sesi terpandu', await p.evaluate(() => document.body.classList.contains('mode-sesi')));
+    await ctx.close();
+  }
+
+  // =====================================================================
+  //                         FASE 4 — MODUL 1
+  // =====================================================================
+  const U1 = async p => { await utama(p); await tunggu(p); };
+  const judul1 = p => p.textContent('.sesi-judul');
+  const keping = async (p, t) => {
+    const daftar = await p.$$('.sesi-stok .sesi-keping');
+    for (const k of daftar) if ((await k.textContent()) === t) { await k.click(); return; }
+  };
+
+  for (const [w, h, nama] of [[360, 740, 'M1 HP 360'], [1366, 768, 'M1 Chromebook 1366']]) {
+    const { p, ctx } = await buka('jejak-aljabar.html', { width: w, height: h });
+    rec(nama + ': bawaan = sesi terpandu; Pos 1–3 dan peta pos tersembunyi, daftar 4 sesi tampil',
+      await p.evaluate(() => document.body.classList.contains('mode-sesi')) &&
+      !(await p.isVisible('#p1')) && !(await p.isVisible('#nav')) && (await p.$$('.sesiitem')).length === 4);
+    rec(nama + ': sesi 2–4 terkunci sampai sesi sebelumnya selesai (lambang 🔒 + teks)',
+      await p.evaluate(() => [...document.querySelectorAll('.sesiitem')].map(b => b.disabled).join()) === 'false,true,true,true' &&
+      /🔒/.test(await p.textContent('[data-sesi="1"]')));
+    rec(nama + ': daftar sesi tidak melebar keluar layar',
+      await p.evaluate(() => [...document.querySelectorAll('.sesiitem')].every(b => b.scrollWidth <= b.clientWidth + 1)));
+    await p.click('[data-sesi="0"]'); await tunggu(p);
+    rec(nama + ': sesi 1 "Memberi nama" dibuka, 6 langkah', /Langkah 1 dari 6/.test(await nomor(p)));
+    await U1(p);
+    rec(nama + ': 1.1 ditulis di layar langkah', /Beri nama/.test(await judul1(p)));
+    await p.fill('.sesi-input', 'kotak'); await utama(p);
+    rec(nama + ': 1.1 "kotak" → salah, pemeriksa lama mencatat M1 + Petunjuk 1',
+      (await status(p)) === 'salah' && /M1/.test(await bawah(p)) && /Petunjuk 1/.test(await bawah(p)) &&
+      await p.evaluate(() => __g.S.flags.M1 === 'flag'));
+    await utama(p);
+    await p.fill('.sesi-input', 'x'); await utama(p);
+    rec(nama + ': 1.1 huruf bebas → benar, diperbaiki sendiri', (await status(p)) === 'benar' && /Diperbaiki sendiri/.test(await bawah(p)) &&
+      await p.evaluate(() => __g.S.letter === 'x'));
+    await U1(p);
+    rec(nama + ': keranjang lama dipinjam ke layar langkah', await p.evaluate(() => !!document.querySelector('.sesi #keranjang')));
+    await utama(p);
+    rec(nama + ': Periksa sebelum membuka kotak → diminta membuka', (await status(p)) === 'belum');
+    await p.click('.sesi #openBox'); await U1(p);
+    rec(nama + ': keranjang dikembalikan ke tempatnya setelah langkah ditinggalkan',
+      await p.evaluate(() => document.getElementById('keranjang').closest('#c12') !== null));
+    const total = await p.evaluate(() => __g.S.nBox * __g.S.subVal + __g.S.nLoose);
+    const salah = await p.evaluate(() => (__g.S.nBox + __g.S.nLoose) * __g.S.subVal);
+    await p.fill('.sesi-input', String(salah)); await utama(p);
+    rec(nama + ': 1.3 ikan satuan ikut dikali → salah (M2), petunjuk tanpa angka jawaban',
+      (await status(p)) === 'salah' && /M2/.test(await bawah(p)) && !(await bawah(p)).includes(String(total)));
+    await utama(p);
+    await p.fill('.sesi-input', String(total)); await utama(p);
+    rec(nama + ': 1.3 benar', (await status(p)) === 'benar');
+    await U1(p);
+    const flags = await p.evaluate(() => JSON.stringify(__g.S.flags));
+    await p.click('.sesi-pilihan[data-i="0"]'); await utama(p);
+    rec(nama + ': pilihan "angka rahasia" keliru → salah, TANPA kode M', (await status(p)) === 'salah' &&
+      (await p.evaluate(() => JSON.stringify(__g.S.flags))) === flags && !/M6/.test(await bawah(p)));
+    await p.click('.sesi-pilihan[data-i="1"]'); await utama(p); await U1(p);
+    rec(nama + ': 1.4 jelaskan 3k (refleksi dinilai mesin diagnostik lama)', /Jelaskan/.test(await judul1(p)));
+    await p.fill('.sesi-refleksi', '3k artinya banyak ikan di dalam 3 kotak, yaitu 3 kali isi satu kotak'); await utama(p);
+    rec(nama + ': 1.4 benar → kegiatan q14 selesai di modul', (await status(p)) === 'benar' && await p.evaluate(() => !!__g.S.done.q14));
+    await U1(p);
+    rec(nama + ': ringkasan sesi 1', /Memberi nama selesai/.test(await p.textContent('.sesi-isi')));
+    await U1(p);
+    rec(nama + ': kembali ke daftar; sesi 2 kini terbuka, sesi 1 bertanda ✓',
+      !(await p.evaluate(() => document.querySelector('[data-sesi="1"]').disabled)) && /✓/.test(await p.textContent('[data-sesi="0"]')));
+    await ctx.close();
+  }
+
+  // ---------- sesi 2: susun keping, 1.2, 1.5 ----------
+  {
+    const { p, ctx } = await buka('jejak-aljabar.html', { width: 360, height: 740 });
+    await p.evaluate(() => { __g.S.letter = 'n'; __g.S.q11ok = true; __g.G.openAll = true; __sesi1.renderBeranda(); });
+    await p.click('[data-sesi="1"]'); await tunggu(p); await U1(p);
+    rec('M1 sesi 2: susun ekspresi dengan keping', /Susun ekspresinya/.test(await judul1(p)));
+    const flags = await p.evaluate(() => JSON.stringify(__g.S.flags));
+    await keping(p, '7'); await keping(p, 'n'); await utama(p);
+    rec('M1 sesi 2: susunan 7n → salah dengan uji angka, TANPA kode M',
+      (await status(p)) === 'salah' && /70/.test(await bawah(p)) && (await p.evaluate(() => JSON.stringify(__g.S.flags))) === flags);
+    await utama(p);
+    await p.click('.sesi-papan .sesi-keping'); await p.click('.sesi-papan .sesi-keping');
+    await keping(p, '3'); await keping(p, 'n'); await keping(p, '+'); await keping(p, '4'); await utama(p);
+    rec('M1 sesi 2: 3n + 4 → benar, +10 XP (pemulihan)', (await status(p)) === 'benar' && /\+10 XP/.test(await bawah(p)));
+    await U1(p);
+    await p.click('.sesi [data-adj="box:1"]');
+    await p.fill('.sesi-input', '3n+5'); await utama(p);
+    rec('M1 sesi 2: 1.2 memakai keranjang yang diubah sendiri (3 kotak) → benar', (await status(p)) === 'benar' &&
+      await p.evaluate(() => !!__g.S.done.q12));
+    await U1(p);
+    await p.fill('.sesi-input', '162p'); await utama(p);
+    const ps = await bawah(p);
+    rec('M1 sesi 2: 1.5 "162p" → salah (M2); petunjuk tidak memuat 2p + 160',
+      (await status(p)) === 'salah' && /M2/.test(ps) && !/Petunjuk[^]*2p\s*\+\s*160/.test(ps));
+    await utama(p);
+    await p.fill('.sesi-input', '2p + 160'); await utama(p);
+    rec('M1 sesi 2: 1.5 benar', (await status(p)) === 'benar');
+    await ctx.close();
+  }
+
+  // ---------- batas 3× + kunci guru GURU + nomor pos ----------
+  {
+    const { p, ctx } = await buka('jejak-aljabar.html', { width: 360, height: 740 });
+    await p.click('[data-sesi="0"]'); await tunggu(p); await U1(p);
+    for (const v of ['kotak', '12', 'ab']) { await p.fill('.sesi-input', v); await utama(p); if (v !== 'ab') await utama(p); }
+    rec('M1 kunci: 3 kesalahan → terkunci, diminta diskusi lalu kode guru',
+      (await status(p)) === 'kunci' && /Kesempatan habis/.test(await bawah(p)) && await p.isVisible('.sesi-kodeguru'));
+    await p.reload(); await p.waitForTimeout(500);
+    rec('M1 kunci: tetap terkunci setelah muat ulang', (await status(p)) === 'kunci');
+    await p.fill('.sesi-kodeguru', 'GURU2'); await utama(p);
+    rec('M1 kunci: kode pos lain (GURU2) ditolak', (await status(p)) === 'kunci' && /belum tepat/.test(await bawah(p)));
+    await p.fill('.sesi-kodeguru', 'guru1'); await utama(p);
+    rec('M1 kunci: GURU1 (Pos 1) membuka kunci', (await status(p)) !== 'kunci' && await p.isVisible('.sesi-input'));
+    await ctx.close();
+  }
+
+  // ---------- sesi 3: neraca, Satu bereaksi ----------
+  {
+    const { p, ctx } = await buka('jejak-aljabar.html', { width: 360, height: 740 });
+    await p.evaluate(() => { __g.G.openAll = true; __sesi1.renderBeranda(); });
+    await p.click('[data-sesi="2"]'); await tunggu(p); await U1(p);
+    rec('M1 sesi 3: neraca dipinjam ke layar langkah', await p.evaluate(() => !!document.querySelector('.sesi #neracaAlat')) &&
+      await p.isVisible('#reaksiSatu'));
+    await p.click('.sesi [data-op="trapL"]'); await p.waitForTimeout(150);
+    rec('M1 sesi 3: neraca miring → Satu bereaksi (balon & tepat di bawah neraca)',
+      /miring/.test(await p.textContent('.sesi-balon')) && /miring/.test(await p.textContent('#reaksiSatu')));
+    await p.waitForTimeout(1800);
+    await utama(p);
+    rec('M1 sesi 3: Periksa sebelum n sendirian → belum (bukan salah)', (await status(p)) === 'belum');
+    await p.click('.sesi [data-op="sub2"]'); await p.waitForTimeout(100);
+    rec('M1 sesi 3: operasi kedua ruas → Satu: masih seimbang', /seimbang/.test(await p.textContent('#reaksiSatu')));
+    await p.click('.sesi [data-op="div3"]'); await p.waitForTimeout(100);
+    await utama(p);
+    rec('M1 sesi 3: n = 8 → benar, kegiatan neraca selesai di modul', (await status(p)) === 'benar' &&
+      await p.evaluate(() => !!__g.S.done.scale) && /sendirian/.test(await p.textContent('#reaksiSatu')));
+    await U1(p);
+    rec('M1 sesi 3: reaksi dibersihkan saat langkah ditinggalkan', !(await p.$('#reaksiSatu')));
+    const flags = await p.evaluate(() => JSON.stringify(__g.S.flags));
+    await p.click('.sesi-pilihan[data-i="0"]'); await utama(p);
+    rec('M1 sesi 3: "pindah ruas" dipilih → salah TANPA kode M', (await status(p)) === 'salah' &&
+      (await p.evaluate(() => JSON.stringify(__g.S.flags))) === flags);
+    await p.click('.sesi-pilihan[data-i="2"]'); await utama(p); await U1(p);
+    await p.fill('.sesi-input', '11'); await utama(p);
+    rec('M1 sesi 3: 2.2 benar (11 lembar)', (await status(p)) === 'benar');
+    await U1(p);
+    await p.fill('.sesi-input', '(25000-B)/2000'); await utama(p);
+    const ps = await bawah(p);
+    rec('M1 sesi 3: rumus terbalik keliru → M5; petunjuk tidak memuat rumus kunci',
+      (await status(p)) === 'salah' && /M5/.test(ps) && !/\(\s*B\s*[−-]\s*25000\s*\)/.test(ps));
+    await ctx.close();
+  }
+
+  // ---------- sesi 4: Budi (bukan Satu) ----------
+  {
+    const { p, ctx } = await buka('jejak-aljabar.html', { width: 1366, height: 768 });
+    await p.evaluate(() => { __g.G.openAll = true; __sesi1.renderBeranda(); });
+    await p.click('[data-sesi="3"]'); await tunggu(p);
+    rec('M1 sesi 4: Budi tampil sebagai tokoh sendiri, terpisah dari Satu',
+      await p.isVisible('.sesi-isi .sesi-budi') && !/Budi:/.test(await p.textContent('.sesi-balon')));
+    await U1(p);
+    await p.click('.sesi-pilihan[data-i="0"]'); await utama(p);
+    rec('M1 sesi 4: bantahan lemah → salah + arahan, tanpa kode M', (await status(p)) === 'salah' && !/M3/.test(await bawah(p)));
+    await p.click('.sesi-pilihan[data-i="1"]'); await utama(p); await U1(p);
+    rec('M1 sesi 4: debat — percakapan lama dipinjam, tombol utama "Kirim ke Budi"',
+      await p.evaluate(() => !!document.querySelector('.sesi #chat')) && (await p.textContent('.sesi-utama')) === 'Kirim ke Budi' &&
+      !(await p.isVisible('.sesi #budiSend')));
+    for (const t of ['kedua ruas bernilai sama, seimbang', 'urutannya boleh dibalik, sama saja']) {
+      await p.fill('.sesi #budiIn', t); await utama(p);
+    }
+    rec('M1 sesi 4: Budi menerima poin satu per satu', (await status(p)) === 'belum' && /2 dari 3/.test(await bawah(p)));
+    await p.fill('.sesi #budiIn', 'kalau n = 8 ruas kiri 3 x 8 + 2 = 26 dan ruas kanan 26'); await utama(p);
+    rec('M1 sesi 4: bukti angka → Budi berubah pikiran, kegiatan selesai di modul', (await status(p)) === 'benar' &&
+      await p.evaluate(() => !!__g.S.done.budi_eq));
+    await U1(p);
+    rec('M1 sesi 4: lanjut ke topik kedua (2 + 3n)', /keyakinan lain/.test(await judul1(p)));
+    await ctx.close();
+  }
+
+  // ---------- muat ulang, Pos 4, klasik, bahasa ----------
+  {
+    const { p, ctx } = await buka('jejak-aljabar.html', { width: 360, height: 740 });
+    await p.click('[data-sesi="0"]'); await tunggu(p); await U1(p);
+    await p.reload(); await p.waitForTimeout(500);
+    rec('M1 muat ulang: sesi terbuka lagi di langkah terakhir', /Beri nama/.test(await judul1(p)));
+    await p.click('.sesi-keluar'); await tunggu(p);
+    rec('M1 keluar: daftar menawarkan "Lanjutkan"', /Lanjutkan/.test(await p.textContent('[data-sesi="0"]')));
+    await p.goto(BASE + 'jejak-aljabar.html#panelGuru'); await p.waitForTimeout(400);
+    rec('M1 tautan #panelGuru tidak membuka sesi yang tersimpan; Panel Guru tampil',
+      !(await p.$('.sesi')) && await p.isVisible('#panelGuru'));
+    await p.goto(BASE + 'jejak-aljabar.html'); await p.waitForTimeout(400);
+    await p.click('.sesi-keluar'); await tunggu(p);
+    await p.click('#btnKePeta'); await p.waitForTimeout(200);
+    rec('M1 Pos 4 tetap halaman biasa: Peta Miskonsepsi & Panel Guru', await p.isVisible('#mgrid') && await p.isVisible('#btnBaca'));
+    await p.check('#optKlasik');
+    rec('M1 klasik (Panel Guru): dicentang → Pos & peta lama tampil, daftar sesi kosong',
+      !(await p.evaluate(() => document.body.classList.contains('mode-sesi'))) && await p.isVisible('#nav') &&
+      (await p.evaluate(() => document.getElementById('sesiDaftar').innerHTML)) === '');
+    await p.goto(BASE + 'jejak-aljabar.html?klasik=0'); await p.waitForTimeout(300);
+    rec('M1 ?klasik=0 → kembali ke sesi terpandu', await p.evaluate(() => document.body.classList.contains('mode-sesi')));
+    await p.evaluate(() => { const k = Sesi.kini(); if (k) k.tutup(); JEJAK_BHS.pilih('en'); }); await p.waitForTimeout(250);
+    rec('M1 bahasa Inggris: alur klasik, daftar sesi (teks Indonesia) dikosongkan',
+      !(await p.evaluate(() => document.body.classList.contains('mode-sesi'))) && await p.isVisible('#p1') &&
+      (await p.evaluate(() => document.getElementById('sesiDaftar').innerHTML)) === '');
     await ctx.close();
   }
 

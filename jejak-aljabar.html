@@ -528,6 +528,206 @@ footer.foot{border-top:1px solid var(--line);margin-top:46px;padding:20px 0 0;fo
   .rp table tr{break-inside:avoid}
   .rp .mcell{break-inside:avoid}
 }
+/*<SESI-CSS>*/
+/* =====================================================================
+   SESI TERPANDU — gaya bersama (sumber resmi: sesi.css)
+   Disalin ke tiap modul di antara penanda SESI-CSS oleh salin-sesi.js.
+   Semua warna diambil dari variabel tema, jadi keempat tema berlaku.
+   Status tidak pernah hanya warna: selalu ada lambang ✓ ✗ ℹ 🔒 + teks.
+   ===================================================================== */
+body.sesi-buka{overflow:hidden}
+body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
+.sesi{position:fixed;inset:0;z-index:950;background:var(--paper);color:var(--ink);
+  display:flex;flex-direction:column;font-size:16px;line-height:1.5}
+.sesi .hide{display:none!important}
+
+/* --- bilah atas: keluar + kemajuan --- */
+.sesi-atas{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);
+  border-bottom:1px solid var(--line)}
+.sesi-keluar{border:1.5px solid var(--line-strong);background:var(--surf);color:var(--ink);border-radius:99px;
+  padding:7px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
+.sesi-keluar:hover{background:var(--surf2)}
+.sesi-bar{flex:1;height:14px;border-radius:99px;background:var(--surf3);overflow:hidden;
+  border:1px solid var(--line)}
+.sesi-bar > i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .45s ease}
+.sesi-hitung{font-size:13px;font-weight:700;color:var(--ink-soft);min-width:38px;text-align:right}
+.sesi-atasalat{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.sesi-atasalat:empty{display:none}
+
+/* --- badan: pemandu di kiri, langkah di kanan --- */
+.sesi-badan{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sesi-badan{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-content:start;
+  padding:26px max(20px, calc((100vw - 1080px) / 2))}
+.sesi-pemandu{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sesi-satu{width:150px}
+.sesi-satu svg{display:block;width:100%;height:auto;animation:sesi-renang 3.2s ease-in-out infinite}
+.sesi-balon{position:relative;background:var(--card);border:2px solid var(--line-strong);border-radius:16px;
+  padding:12px 14px;font-size:15px;width:100%;min-height:52px;box-shadow:var(--shadow)}
+.sesi-balon:empty{visibility:hidden}
+.sesi-balon::before{content:"";position:absolute;left:50%;top:-10px;margin-left:-9px;width:16px;height:16px;
+  background:var(--card);border-left:2px solid var(--line-strong);border-top:2px solid var(--line-strong);transform:rotate(45deg)}
+
+.sesi-langkah{min-width:0}
+.sesi-judulsesi{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:4px}
+.sesi-isi{background:var(--card);border:1px solid var(--line);border-radius:var(--r,14px);padding:22px;box-shadow:var(--shadow)}
+.sesi-isi.masuk{animation:sesi-masuk .32s ease both}
+.sesi-isi.masuk-kiri{animation:sesi-masuk-kiri .32s ease both}
+.sesi-nomor{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.sesi-judul{font-size:clamp(20px,2.6vw,25px);margin:2px 0 10px;line-height:1.25;color:var(--ink)}
+.sesi-teks{margin:0 0 12px}
+.sesi-teks p{margin:0 0 10px}
+.sesi-tanya{font-size:17px;font-weight:700;margin:6px 0 14px}
+.sesi-gambar{margin:4px 0 14px;text-align:center}
+.sesi-gambar svg,.sesi-gambar img{max-width:100%;height:auto}
+.sesi-kerja{margin-top:6px}
+.sesi-pinjaman{margin-top:8px}
+.sesi-pinjaman > .sesi-dipinjam{margin-top:0}
+.sesi-pinjaman .card{box-shadow:none;border:0;padding:0;margin:0;background:transparent}
+
+/* --- pilih --- */
+.sesi-opsi{display:grid;gap:10px}
+.sesi-opsi.kisi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.sesi-pilihan{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:52px;
+  padding:12px 14px;border:2px solid var(--line-strong);border-bottom-width:4px;border-radius:14px;
+  background:var(--surf);color:var(--ink);font:inherit;font-size:17px;cursor:pointer}
+.sesi-pilihan:hover{background:var(--surf2)}
+.sesi-pilihan[aria-checked="true"]{border-color:var(--teal);background:var(--teal-bg)}
+.sesi-pilihan[data-hasil="salah"]{border-color:var(--bad);background:var(--clay-bg);color:var(--clay-ink)}
+.sesi-pilihan[data-hasil="benar"]{border-color:var(--ok);background:var(--teal-bg);color:var(--teal-ink)}
+.sesi-tanda{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--line-strong);display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.sesi-pilihan[aria-checked="true"] .sesi-tanda{border-color:var(--teal)}
+.sesi-pilihan[data-hasil="salah"] .sesi-tanda{border-color:var(--bad)}
+.sesi-pilihan[data-hasil="benar"] .sesi-tanda{border-color:var(--ok)}
+.sesi .math{font-family:Palatino,"Palatino Linotype",Georgia,serif;font-style:italic}
+
+/* --- susun --- */
+.sesi-label{font-size:13px;font-weight:700;color:var(--ink-soft);margin:10px 0 6px}
+.sesi-papan{min-height:64px;border:2.5px dashed var(--line-strong);border-radius:14px;padding:10px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surf)}
+.sesi-stok{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.sesi-kosong{color:var(--ink-mute);font-size:14px}
+.sesi-keping{min-height:46px;min-width:46px;padding:8px 14px;border:2px solid var(--line-strong);border-bottom-width:4px;
+  border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:19px;font-weight:700;cursor:pointer;
+  font-family:Palatino,"Palatino Linotype",Georgia,serif}
+.sesi-papan .sesi-keping{border-color:var(--teal);background:var(--teal-bg)}
+
+/* --- ketik / ukur / refleksi --- */
+.sesi-isian{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px}
+.sesi-awalan{font-family:Palatino,"Palatino Linotype",Georgia,serif;font-style:italic;font-size:21px}
+.sesi-input{flex:1;min-width:140px;max-width:320px;font:inherit;font-size:19px;padding:11px 13px;border-radius:12px;
+  border:2px solid var(--line-strong);background:var(--surf);color:var(--ink)}
+.sesi-input:focus,.sesi-refleksi:focus{outline:3px solid var(--teal-line);border-color:var(--teal)}
+.sesi-satuan{color:var(--ink-soft)}
+.sesi-refleksi{width:100%;min-height:110px;font:inherit;font-size:16px;padding:12px;border-radius:12px;
+  border:2px solid var(--line-strong);background:var(--surf);color:var(--ink);box-sizing:border-box}
+
+/* --- bilah bawah: Periksa → Lanjut --- */
+.sesi-bawah{border-top:2px solid var(--line);background:var(--card);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sesi-bawah[data-status="benar"]{background:var(--teal-bg);border-top-color:var(--teal-line)}
+.sesi-bawah[data-status="salah"]{background:var(--clay-bg);border-top-color:var(--clay-line)}
+.sesi-bawah[data-status="belum"]{background:var(--amber-bg);border-top-color:var(--amber-line)}
+.sesi-bawah[data-status="kunci"]{background:var(--surf2);border-top-color:var(--line-strong)}
+.sesi-bawah-dalam{max-width:1080px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sesi-pesan{flex:1 1 300px;min-width:0;font-size:15px;max-height:34vh;overflow-y:auto}
+.sesi-pesan:empty{display:none}
+.sesi-pesan p{margin:4px 0}
+.sesi-pesan .why{display:block;margin-top:5px;font-size:13.5px;opacity:.95}
+.sesi-bawah[data-status="benar"] .sesi-pesan{color:var(--teal-ink)}
+.sesi-bawah[data-status="salah"] .sesi-pesan{color:var(--clay-ink)}
+.sesi-bawah[data-status="belum"] .sesi-pesan{color:var(--amber-ink)}
+.sesi-status{font-size:17px}
+.sesi-xp{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:99px;background:var(--card);
+  color:var(--teal-ink);border:1px solid var(--teal-line);font-size:13px;font-weight:800}
+.sesi-tombol{display:flex;gap:10px;margin-left:auto}
+.sesi-utama,.sesi-lewati{font:inherit;font-weight:800;font-size:16px;letter-spacing:.03em;border-radius:14px;
+  padding:13px 26px;cursor:pointer;min-height:50px;min-width:150px}
+.sesi-utama{background:var(--teal);color:var(--card);border:0;border-bottom:4px solid var(--teal-ink)}
+.sesi-utama:hover{filter:brightness(1.07)}
+.sesi-utama:disabled{opacity:.5;cursor:not-allowed}
+.sesi-lewati{background:transparent;color:var(--ink-soft);border:2px solid var(--line-strong);min-width:0}
+.sesi-kodeguru{font:inherit;font-size:16px;padding:9px 11px;border-radius:10px;border:2px solid var(--line-strong);
+  background:var(--card);color:var(--ink);margin-top:6px;max-width:200px}
+.sesi-kodepesan{font-weight:700;color:var(--clay-ink);min-height:1em}
+
+/* --- ringkasan akhir --- */
+.sesi-ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+.sesi-angka{border:2px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:var(--surf)}
+.sesi-angka b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}
+.sesi-angka span{font-size:13px;color:var(--ink-soft)}
+.sesi-angka.utama{border-color:var(--teal);background:var(--teal-bg)}
+.sesi-angka.utama b{color:var(--teal-ink)}
+.sesi-catatan{font-size:14px;color:var(--ink-soft)}
+
+/* --- HP: Satu kecil di atas, balon di bawahnya --- */
+@media (max-width:760px){
+  body.sesi-buka .toastwrap{top:auto;bottom:168px}
+  /* layar sempit: cukup satu kabar terakhir, supaya langkahnya tidak tertutup */
+  body.sesi-buka .toastwrap > :not(:last-child){display:none}
+  .sesi-badan{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  .sesi-pemandu{position:static;gap:6px}
+  .sesi-satu{width:76px}
+  .sesi-balon{font-size:14.5px;padding:9px 12px;min-height:0}
+  .sesi-isi{padding:16px}
+  .sesi-atas{padding:8px 10px;gap:8px}
+  .sesi-keluar span:last-child{display:none}
+  .sesi-keluar{min-width:44px}
+  .sesi-atas{flex-wrap:wrap}
+  .sesi-atasalat{order:5;flex-basis:100%;justify-content:flex-end}
+  .sesi-bawah-dalam{gap:10px}
+  .sesi-tombol{width:100%}
+  .sesi-utama{flex:1}
+  .sesi-ringkas{grid-template-columns:minmax(0,1fr)}
+}
+
+@keyframes sesi-masuk{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes sesi-masuk-kiri{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes sesi-renang{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){
+  .sesi-isi.masuk,.sesi-isi.masuk-kiri,.sesi-satu svg{animation:none}
+  .sesi-bar > i{transition:none}
+}
+@media print{ .sesi{display:none!important} body.sesi-buka{overflow:visible} }
+/*</SESI-CSS>*/
+/* ---------- sesi terpandu: beranda Modul 1 ----------
+   Di mode sesi, Pos 1–3 tidak tampil sebagai halaman — isinya dipinjam
+   langkah sesi. Pos 4 (Peta, Lembar Kerja, Panel Guru) tetap halaman biasa. */
+body.mode-sesi #nav, body.mode-sesi #p1, body.mode-sesi #p2, body.mode-sesi #p3{display:none!important}
+.sesidaftar{display:none;margin:6px 0 22px;padding:16px;border:2px solid var(--teal-line);border-radius:14px;background:var(--teal-bg)}
+body.mode-sesi .sesidaftar{display:block}
+.sesidaftar-judul{margin:0 0 4px;font-size:20px}
+.sesidaftar .ket{font-size:14px;color:var(--teal-ink);margin:0 0 12px}
+.sesilist{display:grid;gap:10px;margin-bottom:14px}
+.sesiitem{box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:12px;
+  background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%;min-height:56px}
+.sesiitem:hover:not(:disabled){border-color:var(--ink)}
+.sesiitem:disabled{cursor:not-allowed;opacity:.7}
+.sesiitem .no{flex:0 0 36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;background:var(--surf2);border:1.5px solid var(--line-strong)}
+.sesiitem[data-st="tuntas"] .no{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sesiitem .tt{font-weight:700;font-size:15.5px}
+.sesiitem .dd{font-size:13px;color:var(--ink-soft)}
+.sesiitem .isi{flex:1;min-width:0}
+.sesiitem .st{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--ink-soft);text-align:right}
+@media (max-width:560px){
+  .sesiitem{flex-wrap:wrap;row-gap:4px}
+  .sesiitem .st{flex-basis:100%;margin-left:48px;text-align:left}
+}
+.sesi-reaksi{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px 12px;border-radius:12px;
+  background:var(--surf);border:1px solid var(--line);font-size:14.5px}
+.sesi-reaksi .ikan{flex:0 0 48px}
+.sesi-reaksi .ikan svg{width:48px;height:auto;display:block}
+/* tombol lama yang ditekan oleh sesi lewat tombol utamanya */
+.sesi #budiSend, .sesi #budiReset{display:none!important}
+.sesi-pesan .diag{display:block;margin-top:6px;font-size:.92em}
+.sesi .chat{max-height:46vh}
+.sesi-budi{display:flex;gap:10px;align-items:flex-start;margin:4px 0 6px}
+.sesi-budi .av{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;background:linear-gradient(140deg,var(--plum-lite),var(--plum))}
+.sesi-budi .bub{padding:10px 13px;border-radius:12px;border-top-left-radius:3px;background:var(--plum-bg);font-size:15px;line-height:1.55}
+.opsiklasik{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-strong)}
+.opsiklasik label{display:flex;gap:8px;align-items:center;font-weight:700}
+@media print{ .sesidaftar{display:none!important} }
 </style>
 <script>
 /* Dipasang sebelum halaman dilukis. Kalau tema baru dibaca setelah halaman
@@ -565,6 +765,11 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       <span class="pill" data-t>Berjalan tanpa internet</span>
     </div>
   </div>
+
+  <!-- Sesi terpandu (hanya bahasa Indonesia, di luar Tampilan klasik):
+       Pos 1–3 dikerjakan sebagai empat sesi pendek. Isinya ditulis skrip hanya
+       saat sesi aktif, supaya tidak ada teks Indonesia tersembunyi di bahasa lain. -->
+  <div class="sesidaftar" id="sesiDaftar"></div>
 
   <div class="restore hide" id="restoreBar">
     <span id="restoreTxt"></span>
@@ -629,7 +834,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       <p class="ctx" data-t>Selain kotak, ada juga <b>ikan satuan</b> — ikan yang dijual sendiri-sendiri di luar kotak,
         jadi jumlahnya sudah terhitung sejak awal. Ubah jumlahnya, lalu tulis ekspresi untuk
         <b>total ikan</b> yang kamu bawa pulang.</p>
-      <div class="basket">
+      <div class="basket" id="keranjang">
         <div class="tray" id="tray"></div>
         <div class="legend">
           <span data-t><i style="background:#c1740c"></i>kotak tersegel — isi belum diketahui</span>
@@ -728,6 +933,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       <p class="ctx" data-t>Kamu membeli 3 kotak dan 2 ikan satuan. Setelah semuanya dihitung di rumah,
         ternyata ada 26 ekor. Buat <span class="math">n</span> sendirian di satu sisi.</p>
 
+      <div id="neracaAlat">
       <div class="scalebox">
         <svg data-t-attr="aria-label" class="scale" viewBox="0 0 400 190" aria-label="neraca kesetaraan">
           <line x1="200" y1="60" x2="200" y2="160" stroke="#8a7f6c" stroke-width="7" stroke-linecap="round"/>
@@ -762,6 +968,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
         <span style="font-size:12.5px;color:var(--ink-soft)" data-t>Target: <span class="math">n</span> sendirian di ruas kiri.</span>
       </div>
       <div class="oplog" id="oplog"></div>
+      </div>
       <div class="fb" id="fb-scale"></div>
     </div>
 
@@ -807,16 +1014,16 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
 
       <div class="chat" id="chat"></div>
 
-      <div class="budimeter">
+      <div class="budimeter" id="budiMeter">
         <span data-t>Keyakinan Budi:</span>
         <span class="pips" id="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
         <span id="budistate">masih keras kepala</span>
       </div>
 
-      <div class="row">
+      <div class="row" id="budiTulis">
         <textarea id="budiIn" data-t-attr="placeholder" placeholder="Tulis argumenmu untuk Budi…" style="flex:1;min-width:210px;min-height:64px"></textarea>
       </div>
-      <div class="row">
+      <div class="row" id="budiTombol">
         <button class="act" id="budiSend" data-t>Kirim ke Budi</button>
         <button class="act ghost small" id="budiHint" data-t>Aku butuh petunjuk</button>
         <button class="act ghost small" id="budiReset" data-t>↺ Ulangi debat</button>
@@ -906,6 +1113,12 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       <h3 data-t>Ringkasan siswa ini</h3>
       <div id="teacherPanel" style="font-size:14px;line-height:1.75"></div>
       <div class="row"><button class="act ghost small" id="resetAll" data-t>↺ Hapus semua jawaban</button></div>
+      <div class="opsiklasik noprint">
+        <label><input type="checkbox" id="optKlasik"> <span data-t>Tampilan klasik</span></label>
+        <p class="ctx" data-t>Bila aktif, Pos 1–3 dikerjakan dengan alur lama — semua kegiatan dalam satu halaman.
+          Berlaku untuk semua modul di perangkat ini; bisa juga lewat tautan <b>?klasik=1</b>
+          (aktif) atau <b>?klasik=0</b> (sesi terpandu). Sesi terpandu hanya tersedia dalam bahasa Indonesia.</p>
+      </div>
     </div>
 
     <div class="card">
@@ -1576,6 +1789,8 @@ JEJAK_BHS.tambah({
   "Buat kode simpan": "Make save code",
   "Pulihkan": "Restore",
   "Ringkasan siswa ini": "This student's summary",
+  "Tampilan klasik": "Classic view",
+  "Bila aktif, Pos 1–3 dikerjakan dengan alur lama — semua kegiatan dalam satu halaman. Berlaku untuk semua modul di perangkat ini; bisa juga lewat tautan <b>?klasik=1</b> (aktif) atau <b>?klasik=0</b> (sesi terpandu). Sesi terpandu hanya tersedia dalam bahasa Indonesia.": "When on, Stations 1–3 use the original flow — all activities on one page. Applies to every module on this device; you can also use the link <b>?klasik=1</b> (on) or <b>?klasik=0</b> (guided session). Guided sessions are available in Indonesian only.",
   "↺ Hapus semua jawaban": "↺ Delete all answers",
   "Panel Guru — peta satu kelas <span class=\"tag\">KODE JEJAK</span>": "Teacher Panel — one class map <span class=\"tag\">KODE JEJAK</span>",
   "Salin <b>seluruh percakapan</b> grup WhatsApp kelas apa adanya, lalu tempel di bawah. Panel menyaring sendiri kode yang sah dari teks yang berantakan. Tanpa server, tanpa akun, tanpa satu pun nama siswa ikut terbaca.": "Copy the <b>whole chat</b> of the class WhatsApp group as it is, then paste it below. The panel filters out the valid codes from the messy text by itself. No server, no accounts, and not a single student name gets read.",
@@ -2025,6 +2240,8 @@ JEJAK_BHS.tambah({
   "Buat kode simpan": "生成保存码",
   "Pulihkan": "恢复",
   "Ringkasan siswa ini": "这名学生的小结",
+  "Tampilan klasik": "经典视图",
+  "Bila aktif, Pos 1–3 dikerjakan dengan alur lama — semua kegiatan dalam satu halaman. Berlaku untuk semua modul di perangkat ini; bisa juga lewat tautan <b>?klasik=1</b> (aktif) atau <b>?klasik=0</b> (sesi terpandu). Sesi terpandu hanya tersedia dalam bahasa Indonesia.": "开启时，第1–3站使用原来的流程——所有活动都在同一页。适用于本设备上的所有模块；也可以使用链接 <b>?klasik=1</b>（开启）或 <b>?klasik=0</b>（引导式学习）。引导式学习只提供印尼语版本。",
   "↺ Hapus semua jawaban": "↺ 删除所有答案",
   "Panel Guru — peta satu kelas <span class=\"tag\">KODE JEJAK</span>": "教师面板——全班地图 <span class=\"tag\">KODE JEJAK</span>",
   "Salin <b>seluruh percakapan</b> grup WhatsApp kelas apa adanya, lalu tempel di bawah. Panel menyaring sendiri kode yang sah dari teks yang berantakan. Tanpa server, tanpa akun, tanpa satu pun nama siswa ikut terbaca.": "把班级 WhatsApp 群的<b>整段聊天记录</b>原样复制，然后粘贴到下面。面板会自己从杂乱的文字中筛出有效代码。无需服务器，无需账号，也不会读取任何学生姓名。",
@@ -2474,6 +2691,8 @@ JEJAK_BHS.tambah({
   "Buat kode simpan": "저장 코드 만들기",
   "Pulihkan": "복원",
   "Ringkasan siswa ini": "이 학생의 요약",
+  "Tampilan klasik": "클래식 보기",
+  "Bila aktif, Pos 1–3 dikerjakan dengan alur lama — semua kegiatan dalam satu halaman. Berlaku untuk semua modul di perangkat ini; bisa juga lewat tautan <b>?klasik=1</b> (aktif) atau <b>?klasik=0</b> (sesi terpandu). Sesi terpandu hanya tersedia dalam bahasa Indonesia.": "켜 두면 1–3번 정거장을 예전 흐름으로 진행해요 — 모든 활동이 한 페이지에 있어요. 이 기기의 모든 모듈에 적용돼요. 링크 <b>?klasik=1</b>(켜기)이나 <b>?klasik=0</b>(안내 세션)으로도 바꿀 수 있어요. 안내 세션은 인도네시아어로만 제공돼요.",
   "↺ Hapus semua jawaban": "↺ 모든 답 지우기",
   "Panel Guru — peta satu kelas <span class=\"tag\">KODE JEJAK</span>": "교사 패널 — 반 전체 지도 <span class=\"tag\">KODE JEJAK</span>",
   "Salin <b>seluruh percakapan</b> grup WhatsApp kelas apa adanya, lalu tempel di bawah. Panel menyaring sendiri kode yang sah dari teks yang berantakan. Tanpa server, tanpa akun, tanpa satu pun nama siswa ikut terbaca.": "반 WhatsApp 단체방의 <b>대화 전체</b>를 그대로 복사해 아래에 붙여 넣으세요. 패널이 지저분한 텍스트에서 유효한 코드를 알아서 골라내요. 서버도, 계정도 없고, 학생 이름은 하나도 읽히지 않아요.",
@@ -2515,6 +2734,799 @@ JEJAK_BHS.tambah({
  }
 });
 </script>
+<script>/*<SESI-JS>*/
+/* =====================================================================
+   SESI TERPANDU — kerangka bersama Modul 1, 2, dan 4
+   Sumber resmi ada di sesi.js. Berkas modul memuat SALINAN-nya di antara
+   penanda SESI-JS; salin ulang dengan `node salin-sesi.js` setiap kali
+   berkas ini diubah. test-sesi.js memastikan salinannya sama persis.
+
+   Satu langkah per layar. Di kiri (HP: di atas) ada Satu, ikan kecil
+   pemandu yang memberi semangat dan petunjuk — TIDAK PERNAH jawaban.
+   Di kanan langkahnya, di bawah tombol Periksa → Lanjut.
+
+   Logika lama TIDAK ditulis ulang. Langkah meminjam elemen yang sudah ada
+   (input, tombol, kanvas, kotak umpan balik) lewat `pinjam:[id, …]`:
+   elemen dipindah ke layar langkah, lalu dikembalikan ke tempat asalnya
+   saat langkah ditinggalkan. Penangan, ID, dan pemeriksa lama tetap
+   bekerja seperti di Tampilan klasik.
+
+   Struktur sesi adalah DATA (array langkah per modul). Setiap langkah:
+     { id, jenis, judul, teks, gambar,
+       pinjam:[id…], masuk(p), tinggal(p),
+       periksa(p) → { status:"benar"|"salah"|"belum", pesan, petunjuk },
+       petunjuk:[petunjuk 1, petunjuk 2], xp, batas,
+       perbaikiKe:"id" atau fungsi(p) → "id",
+       lewatiBila(p) → true bila langkah tidak berlaku (dilompati),
+       lewati:"label tombol lewati" }
+   def.pinjamAtas:[id…] meminjam alat ke bilah atas sepanjang sesi.
+   Jenis: info · pilih · susun · ketik · pindai · ukur · refleksi.
+
+   Penyimpanan: satu kunci per modul, dibungkus try/catch. Bila
+   localStorage ditolak, sesi tetap berjalan — hanya tidak diingat.
+   ===================================================================== */
+(function(){
+  "use strict";
+
+  var KUNCI_KLASIK = "jejak.klasik.v1";
+
+  /* ---------- penyimpanan aman ---------- */
+  function bacaJSON(k){
+    try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }
+    catch(e){ return null; }
+  }
+  function tulisJSON(k, d){ try{ localStorage.setItem(k, JSON.stringify(d)); }catch(e){} }
+  function hapusKunci(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  /* ---------- Tampilan klasik ----------
+     Satu kunci untuk semua modul. Tautan ?klasik=1 / ?klasik=0 ikut
+     menyimpan pilihannya. window.JEJAK_KLASIK (true/false) dipakai berkas
+     pengujian agar tetap berlaku walau penyimpanan ditolak. */
+  function klasik(){
+    if(window.JEJAK_KLASIK === true || window.JEJAK_KLASIK === false) return window.JEJAK_KLASIK;
+    var v = null;
+    try{ v = localStorage.getItem(KUNCI_KLASIK); }catch(e){}
+    var m = /[?&]klasik=([01])\b/.exec(location.search || "");
+    if(m){ v = m[1]; try{ localStorage.setItem(KUNCI_KLASIK, v); }catch(e){} }
+    return v === "1";
+  }
+  function aturKlasik(nyala){
+    if(window.JEJAK_KLASIK === true || window.JEJAK_KLASIK === false) window.JEJAK_KLASIK = !!nyala;
+    try{ localStorage.setItem(KUNCI_KLASIK, nyala ? "1" : "0"); }catch(e){}
+  }
+  /* Sesi terpandu hanya berbahasa Indonesia (keputusan penulis): di bahasa
+     lain modul memakai Tampilan klasik yang sudah diterjemahkan. */
+  function bahasaId(){
+    return !(window.JEJAK_BHS && JEJAK_BHS.kini && JEJAK_BHS.kini() !== "id");
+  }
+  function aktif(){ return !klasik() && bahasaId(); }
+
+  /* ---------- Satu, ikan pemandu (SVG orisinal) ----------
+     Empat ekspresi: netral, semangat, berpikir, bangga. Angka "1" di
+     sisiknya — Satu adalah ikan satuan yang ikut belajar. */
+  var NAMA_EKSP = { netral:"tenang", semangat:"bersemangat", berpikir:"sedang berpikir", bangga:"bangga" };
+  function satuSVG(eksp){
+    if(!NAMA_EKSP[eksp]) eksp = "netral";
+    var mata, mulut, sirip, hiasan = "";
+    if(eksp === "bangga"){
+      mata = '<path d="M73 43 q7 -8 14 0" fill="none" stroke="#3b2208" stroke-width="3.2" stroke-linecap="round"/>' +
+             '<ellipse cx="78" cy="56" rx="6" ry="3.4" fill="#f08a6a" opacity=".75"/>';
+      mulut = '<path d="M92 54 q7 9 14 -1" fill="#7a2e12" stroke="#3b2208" stroke-width="2.4" stroke-linejoin="round"/>';
+      sirip = '<path d="M50 24 q12 -18 26 -4 q-12 2 -22 10 z" fill="#e48a1f" stroke="#7a4a12" stroke-width="2"/>';
+      hiasan = '<path d="M101 9 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1 z" fill="#ffd24a" stroke="#7a4a12" stroke-width="1.4"/>';
+    }else if(eksp === "semangat"){
+      mata = '<circle cx="80" cy="42" r="9.5" fill="#fff" stroke="#3b2208" stroke-width="2"/>' +
+             '<circle cx="82" cy="42" r="5" fill="#1d1307"/><circle cx="84" cy="39.5" r="1.8" fill="#fff"/>';
+      mulut = '<path d="M93 53 q6 8 13 0 z" fill="#7a2e12" stroke="#3b2208" stroke-width="2.2" stroke-linejoin="round"/>';
+      sirip = '<path d="M48 25 q10 -20 28 -6 q-13 1 -24 10 z" fill="#e48a1f" stroke="#7a4a12" stroke-width="2"/>';
+      hiasan = '<path d="M108 30 l8 -5 M110 40 l9 0 M108 50 l8 5" stroke="#e48a1f" stroke-width="2.6" stroke-linecap="round"/>';
+    }else if(eksp === "berpikir"){
+      mata = '<circle cx="80" cy="42" r="9" fill="#fff" stroke="#3b2208" stroke-width="2"/>' +
+             '<circle cx="82" cy="38" r="4.5" fill="#1d1307"/>' +
+             '<path d="M71 30 l15 -4" stroke="#3b2208" stroke-width="2.6" stroke-linecap="round"/>';
+      mulut = '<circle cx="99" cy="55" r="3.2" fill="#7a2e12" stroke="#3b2208" stroke-width="1.8"/>';
+      sirip = '<path d="M50 26 q14 -12 26 -2 q-12 1 -22 8 z" fill="#e48a1f" stroke="#7a4a12" stroke-width="2"/>';
+      hiasan = '<circle cx="104" cy="22" r="3" fill="none" stroke="#5b6b70" stroke-width="2"/>' +
+               '<circle cx="111" cy="12" r="4.5" fill="none" stroke="#5b6b70" stroke-width="2"/>';
+    }else{
+      mata = '<circle cx="80" cy="42" r="9" fill="#fff" stroke="#3b2208" stroke-width="2"/>' +
+             '<circle cx="81" cy="43" r="4.5" fill="#1d1307"/><circle cx="82.5" cy="41" r="1.4" fill="#fff"/>';
+      mulut = '<path d="M94 55 q5 4 10 0" fill="none" stroke="#3b2208" stroke-width="2.4" stroke-linecap="round"/>';
+      sirip = '<path d="M50 26 q14 -12 26 -2 q-12 1 -22 8 z" fill="#e48a1f" stroke="#7a4a12" stroke-width="2"/>';
+    }
+    return '<svg class="satu-svg" data-eksp="' + eksp + '" viewBox="0 0 124 96" role="img" ' +
+      'aria-label="Satu, ikan pemandu — ' + NAMA_EKSP[eksp] + '">' +
+      '<path d="M26 50 L5 30 Q11 50 5 70 Z" fill="#e48a1f" stroke="#7a4a12" stroke-width="2.2" stroke-linejoin="round"/>' +
+      sirip +
+      '<ellipse cx="62" cy="50" rx="44" ry="29" fill="#f6ad45" stroke="#7a4a12" stroke-width="2.4"/>' +
+      '<ellipse cx="66" cy="61" rx="29" ry="13" fill="#ffdc95"/>' +
+      '<path d="M44 26 q-8 24 0 48" fill="none" stroke="#d98a2b" stroke-width="2"/>' +
+      '<text x="50" y="57" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#9a5a12">1</text>' +
+      '<path d="M56 64 q8 10 16 2" fill="#e48a1f" stroke="#7a4a12" stroke-width="1.8" stroke-linejoin="round"/>' +
+      mata + mulut + hiasan + "</svg>";
+  }
+
+  /* ---------- bank kalimat Satu ----------
+     Kalimat penyemangat, bukan jawaban. Tidak ada kalimat yang menyebut
+     isi jawaban; petunjuk khusus datang dari data langkah. */
+  var KATA = {
+    pembuka:[
+      "Halo, aku Satu! Kita kerjakan pelan-pelan: satu langkah, satu layar.",
+      "Siap? Aku temani. Aku tidak memberi jawaban — tapi petunjukku banyak.",
+      "Ayo mulai! Kalau keliru, tidak apa-apa. Memperbaiki justru yang paling berharga.",
+      "Hai! Ambil napas dulu. Kita mulai dari yang paling dasar."
+    ],
+    lanjut:[
+      "Selamat datang kembali! Kita lanjut dari langkah terakhirmu.",
+      "Kamu kembali! Pekerjaanmu tadi masih tersimpan — ayo lanjut."
+    ],
+    benar:[
+      "Tepat! Kamu menemukannya sendiri.",
+      "Mantap, itu benar.",
+      "Bagus sekali — caramu jalan.",
+      "Benar! Ayo ke langkah berikutnya.",
+      "Yes! Teliti sekali."
+    ],
+    salah1:[
+      "Hmm, belum pas. Coba lihat petunjuk ini.",
+      "Belum tepat — dan itu wajar. Periksa lagi pelan-pelan.",
+      "Hampir. Ada satu hal yang perlu dilihat ulang.",
+      "Belum cocok. Petunjuknya ada di bawah, ya."
+    ],
+    salah2:[
+      "Masih belum. Petunjuk kedua ini lebih dekat.",
+      "Tidak apa-apa, kita coba dari sudut lain.",
+      "Jangan menyerah — yang diperbaiki sendiri justru paling lama diingat.",
+      "Coba buktikan dengan benda atau angka, jangan menebak."
+    ],
+    pulih:[
+      "Kamu memperbaikinya sendiri! Ini yang paling berharga — poinnya paling besar.",
+      "Luar biasa! Dari keliru jadi benar dengan usahamu sendiri.",
+      "Inilah belajar yang sesungguhnya: menemukan kekeliruan, lalu meluruskannya.",
+      "Hebat! Memperbaiki jawaban itu lebih sulit daripada benar sejak awal."
+    ],
+    selesai:[
+      "Sesi selesai! Aku bangga padamu.",
+      "Tuntas! Lihat berapa langkah yang kamu perbaiki sendiri.",
+      "Selesai! Kamu bekerja seperti peneliti: menduga, memeriksa, memperbaiki."
+    ],
+    habis:[
+      "Kesempatan untuk langkah ini habis. Diskusikan dengan kelompokmu dulu, ya.",
+      "Saatnya berdiskusi. Bandingkan caramu dengan teman sekelompok, lalu minta guru membuka kunci."
+    ],
+    langkah:[
+      "Langkah baru. Baca pelan-pelan, lalu kerjakan.",
+      "Coba dulu sendiri. Kalau keliru, aku bantu dengan petunjuk.",
+      "Pelan-pelan saja — aku di sini.",
+      "Kamu pasti bisa. Perhatikan baik-baik, ya."
+    ],
+    belum:[
+      "Isi dulu, baru kita periksa bersama.",
+      "Aku menunggu jawabanmu dulu."
+    ]
+  };
+  var terakhir = {};
+  function kata(situasi){
+    var d = KATA[situasi] || KATA.benar;
+    if(d.length === 1) return d[0];
+    var i;
+    do{ i = Math.floor(Math.random() * d.length); }while(i === terakhir[situasi]);
+    terakhir[situasi] = i;
+    return d[i];
+  }
+
+  /* ---------- pembantu ---------- */
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, html){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(html != null) e.innerHTML = html;
+    return e;
+  }
+  function polos(html){ var d = document.createElement("div"); d.innerHTML = html || ""; return d.textContent || ""; }
+  /* Status kotak umpan balik lama (fb-…): "ok" → benar, "bad" → salah,
+     "hint" → belum (isian kosong, belum memindai, dsb.). */
+  function bacaFb(x){
+    var e = typeof x === "string" ? $(x) : x;
+    if(!e) return "";
+    var c = " " + e.className + " ";
+    if(c.indexOf(" ok ") >= 0) return "benar";
+    if(c.indexOf(" bad ") >= 0) return "salah";
+    if(c.indexOf(" hint ") >= 0) return "belum";
+    return "";
+  }
+
+  /* Elemen yang dipinjam: tanda komentar dipasang di tempat asalnya, lalu
+     elemen dipindah ke layar langkah. kembalikan() menaruhnya lagi persis
+     di tempat tanda itu. */
+  function pinjam(ids, wadah){
+    var hasil = [];
+    (ids || []).forEach(function(id){
+      var e = $(id);
+      if(!e || !e.parentNode) return;
+      var tanda = document.createComment("sesi:" + id);
+      e.parentNode.insertBefore(tanda, e);
+      e.classList.add("sesi-dipinjam");
+      wadah.appendChild(e);
+      hasil.push({ el:e, tanda:tanda });
+    });
+    return hasil;
+  }
+  function kembalikan(daftar){
+    (daftar || []).forEach(function(x){
+      if(x.tanda.parentNode){ x.tanda.parentNode.insertBefore(x.el, x.tanda); x.tanda.parentNode.removeChild(x.tanda); }
+      x.el.classList.remove("sesi-dipinjam");
+    });
+  }
+
+  /* ---------- jenis langkah ----------
+     Setiap jenis: bangun(langkah, r, wadah, p) dan, bila jenis itu
+     memeriksa sendiri, periksa(langkah, r, p). r = catatan langkah yang
+     disimpan (salah, petunjuk, isi, …). */
+  var JENIS = {};
+
+  JENIS.info = {
+    tombol:"Lanjut",
+    bangun:function(L, r, w){
+      if(L.gambar) w.appendChild(el("div", "sesi-gambar", L.gambar));
+    },
+    periksa:function(){ return { status:"benar", diam:true }; }
+  };
+
+  JENIS.pilih = {
+    bangun:function(L, r, w, p){
+      if(L.gambar) w.appendChild(el("div", "sesi-gambar", L.gambar));
+      var daftar = el("div", "sesi-opsi" + (L.kisi ? " kisi" : ""));
+      daftar.setAttribute("role", "radiogroup");
+      if(L.tanya) daftar.setAttribute("aria-label", polos(L.tanya));
+      var opsi = typeof L.opsi === "function" ? L.opsi(p) : L.opsi;
+      r.dicoba = r.dicoba || {};
+      opsi.forEach(function(o, i){
+        var b = el("button", "sesi-pilihan");
+        b.type = "button";
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", r.isi === i ? "true" : "false");
+        b.dataset.i = i;
+        b.innerHTML = '<span class="sesi-tanda" aria-hidden="true"></span><span class="sesi-teks">' + o.t + "</span>";
+        if(r.dicoba[i] && !o.benar){ b.dataset.hasil = "salah"; b.querySelector(".sesi-tanda").textContent = "✗"; }
+        if(r.selesai && o.benar){ b.dataset.hasil = "benar"; b.querySelector(".sesi-tanda").textContent = "✓"; }
+        b.addEventListener("click", function(){
+          if(r.selesai || p.terkunci()) return;
+          r.isi = i;
+          Array.prototype.forEach.call(daftar.children, function(x){
+            x.setAttribute("aria-checked", x === b ? "true" : "false");
+          });
+          p.bersihkanStatus();
+          p.simpan();
+        });
+        daftar.appendChild(b);
+      });
+      w.appendChild(daftar);
+      L._opsi = opsi;
+      L._daftar = daftar;
+    },
+    periksa:function(L, r){
+      if(r.isi == null || !L._opsi[r.isi]) return { status:"belum", pesan:"Pilih salah satu dulu." };
+      var o = L._opsi[r.isi], b = L._daftar.children[r.isi];
+      if(o.benar){
+        b.dataset.hasil = "benar"; b.querySelector(".sesi-tanda").textContent = "✓";
+        return { status:"benar", pesan:o.kata };
+      }
+      r.dicoba[r.isi] = true;
+      b.dataset.hasil = "salah"; b.querySelector(".sesi-tanda").textContent = "✗";
+      return { status:"salah", pesan:o.kata };
+    }
+  };
+
+  /* susun: ketuk keping untuk memindahnya ke papan jawaban, ketuk lagi
+     untuk mengembalikannya. Di layar besar keping juga bisa diseret. */
+  JENIS.susun = {
+    bangun:function(L, r, w, p){
+      var keping = typeof L.keping === "function" ? L.keping(p) : L.keping;
+      L._keping = keping;
+      if(!Array.isArray(r.isi)) r.isi = [];
+      var papan = el("div", "sesi-papan");
+      papan.setAttribute("aria-label", "Kotak jawaban");
+      papan.setAttribute("role", "group");
+      var stok = el("div", "sesi-stok");
+      stok.setAttribute("aria-label", "Keping yang tersedia");
+      stok.setAttribute("role", "group");
+      w.appendChild(el("div", "sesi-label", L.labelPapan || "Kotak jawaban"));
+      w.appendChild(papan);
+      w.appendChild(el("div", "sesi-label", L.labelStok || "Keping"));
+      w.appendChild(stok);
+      function gambar(){
+        papan.innerHTML = ""; stok.innerHTML = "";
+        if(!r.isi.length) papan.appendChild(el("span", "sesi-kosong", "Ketuk keping di bawah untuk menaruhnya di sini."));
+        r.isi.forEach(function(ki, pos){ papan.appendChild(buatKeping(ki, true, pos)); });
+        keping.forEach(function(k, ki){ if(r.isi.indexOf(ki) < 0) stok.appendChild(buatKeping(ki, false)); });
+      }
+      function buatKeping(ki, diPapan, pos){
+        var b = el("button", "sesi-keping", keping[ki]);
+        b.type = "button";
+        b.draggable = true;
+        b.setAttribute("aria-label", polos(keping[ki]) + (diPapan ? " — ketuk untuk mengembalikan" : " — ketuk untuk menaruh"));
+        b.addEventListener("click", function(){
+          if(r.selesai || p.terkunci()) return;
+          if(diPapan) r.isi.splice(pos, 1); else r.isi.push(ki);
+          p.bersihkanStatus(); p.simpan(); gambar();
+        });
+        b.addEventListener("dragstart", function(e){
+          try{ e.dataTransfer.setData("text/plain", String(ki)); }catch(x){}
+        });
+        return b;
+      }
+      papan.addEventListener("dragover", function(e){ e.preventDefault(); });
+      papan.addEventListener("drop", function(e){
+        e.preventDefault();
+        if(r.selesai || p.terkunci()) return;
+        var ki = -1;
+        try{ ki = +e.dataTransfer.getData("text/plain"); }catch(x){}
+        if(ki >= 0 && r.isi.indexOf(ki) < 0){ r.isi.push(ki); p.bersihkanStatus(); p.simpan(); gambar(); }
+      });
+      gambar();
+    },
+    periksa:function(L, r, p){
+      if(!r.isi.length) return { status:"belum", pesan:"Taruh keping ke kotak jawaban dulu." };
+      var urutan = r.isi.map(function(ki){ return polos(L._keping[ki]); });
+      return L.cek(urutan, p);
+    }
+  };
+
+  /* ketik & ukur: isian sendiri (L.cek) atau meminjam isian lama (L.pinjam
+     + L.periksa). Isian sendiri diingat di r.isi. */
+  function bangunIsian(jenisInput){
+    return {
+      bangun:function(L, r, w, p){
+        if(L.gambar) w.appendChild(el("div", "sesi-gambar", L.gambar));
+        if(!L.cek) return;
+        var baris = el("label", "sesi-isian");
+        if(L.awalan) baris.appendChild(el("span", "sesi-awalan", L.awalan));
+        var inp = el("input");
+        inp.type = jenisInput; inp.className = "sesi-input";
+        inp.autocomplete = "off"; inp.spellcheck = false;
+        if(jenisInput === "number"){ inp.step = "any"; inp.min = "0"; inp.inputMode = "decimal"; }
+        inp.placeholder = L.placeholder || "";
+        inp.setAttribute("aria-label", polos(L.label || L.judul || "jawaban"));
+        if(r.isi != null) inp.value = r.isi;
+        inp.addEventListener("input", function(){ r.isi = inp.value; p.bersihkanStatus(); p.simpan(); });
+        baris.appendChild(inp);
+        if(L.satuan) baris.appendChild(el("span", "sesi-satuan", L.satuan));
+        w.appendChild(baris);
+        L._input = inp;
+      },
+      periksa:function(L, r, p){
+        if(L._input){
+          var v = String(L._input.value || "").trim();
+          if(!v) return { status:"belum", pesan:L.kosong || "Isi dulu jawabanmu." };
+          return L.cek(jenisInput === "number" ? parseFloat(v.replace(",", ".")) : v, p);
+        }
+        return { status:"benar" };
+      }
+    };
+  }
+  JENIS.ketik = bangunIsian("text");
+  JENIS.ukur = bangunIsian("number");
+
+  /* pindai: selalu meminjam alur kamera/simulasi/unggah/manual yang sudah
+     ada. Pemeriksanya disediakan modul (L.periksa). */
+  JENIS.pindai = {
+    bangun:function(L, r, w){ if(L.gambar) w.appendChild(el("div", "sesi-gambar", L.gambar)); },
+    periksa:function(){ return { status:"benar" }; }
+  };
+
+  /* refleksi: tidak dinilai benar/salah — cukup ditulis dengan kata-kata
+     sendiri. L.simpanIsi(teks) menitipkannya ke modul (mis. Lembar Kerja). */
+  JENIS.refleksi = {
+    bangun:function(L, r, w, p){
+      var ta = el("textarea", "sesi-refleksi");
+      ta.maxLength = L.maks || 200;
+      ta.placeholder = L.placeholder || "Tulis dengan kata-katamu sendiri…";
+      ta.setAttribute("aria-label", polos(L.judul || "refleksi"));
+      if(r.isi) ta.value = r.isi;
+      ta.addEventListener("input", function(){ r.isi = ta.value; p.bersihkanStatus(); p.simpan(); });
+      w.appendChild(ta);
+      L._ta = ta;
+    },
+    periksa:function(L, r, p){
+      var t = String(L._ta.value || "").trim();
+      if(t.replace(/\s+/g, "").length < (L.min || 8))
+        return { status:"belum", pesan:"Tulis minimal satu kalimat pendek dengan kata-katamu sendiri." };
+      r.isi = t;
+      if(L.simpanIsi) L.simpanIsi(t, p);
+      return { status:"benar", pesan:L.tanggapan };
+    }
+  };
+
+  /* XP bawaan jenis langkah yang memeriksa sendiri. Langkah yang meminjam
+     pemeriksa lama (ketik/ukur/pindai tanpa `cek`) tidak diberi XP di sini,
+     karena pemeriksa lama sudah memberi poinnya sendiri — tidak dihitung
+     dua kali. Memperbaiki menambah def.xpPulih, lebih besar dari XP dasar. */
+  var XP_BAWAAN = { pilih:4, susun:6, ketik:4, ukur:4, refleksi:4 };
+
+  /* ---------- pemain sesi ---------- */
+  var kini = null;   // hanya satu sesi terbuka pada satu waktu
+
+  function statusSimpan(kunci){
+    var d = bacaJSON(kunci);
+    if(!d || d.v !== 1) d = { v:1, aktif:null, tuntas:{} };
+    if(!d.tuntas) d.tuntas = {};
+    return d;
+  }
+
+  function mulai(def, opsi){
+    opsi = opsi || {};
+    if(kini) kini.tutup(true);
+    var simpanan = statusSimpan(def.kunci);
+    var lanjut = !!(simpanan.aktif && simpanan.aktif.id === def.id && !opsi.baru);
+    var S = lanjut ? simpanan.aktif : { id:def.id, i:0, r:{}, xp:0, xpAwal:def.xpModul ? def.xpModul() : 0 };
+    var LANGKAH = def.langkah;
+    if(S.i >= LANGKAH.length) S.i = LANGKAH.length - 1;
+    var dipinjam = [], tahap = "jawab";   // jawab · benar · salah · belum · kunci · akhir
+
+    /* kerangka layar */
+    var akar = el("div", "sesi");
+    akar.setAttribute("role", "dialog");
+    akar.setAttribute("aria-label", "Sesi terpandu: " + polos(def.judul));
+    akar.dataset.sesi = def.id;
+    akar.innerHTML =
+      '<div class="sesi-atas">' +
+        '<button type="button" class="sesi-keluar" aria-label="Keluar dari sesi"><span aria-hidden="true">✕</span> <span>Keluar</span></button>' +
+        '<div class="sesi-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan sesi"><i></i></div>' +
+        '<span class="sesi-hitung"></span>' +
+      "</div>" +
+      '<div class="sesi-badan">' +
+        '<aside class="sesi-pemandu"><div class="sesi-satu"></div>' +
+          '<div class="sesi-balon" aria-live="polite"></div></aside>' +
+        '<section class="sesi-langkah"><div class="sesi-judulsesi"></div><div class="sesi-isi"></div></section>' +
+      "</div>" +
+      '<div class="sesi-bawah"><div class="sesi-bawah-dalam">' +
+        '<div class="sesi-pesan" aria-live="polite"></div>' +
+        '<div class="sesi-tombol"><button type="button" class="sesi-lewati hide"></button>' +
+        '<button type="button" class="sesi-utama">Periksa</button></div>' +
+      "</div></div>";
+    var q = function(s){ return akar.querySelector(s); };
+    var isi = q(".sesi-isi"), pesan = q(".sesi-pesan"), bawah = q(".sesi-bawah");
+    var utama = q(".sesi-utama"), lewati = q(".sesi-lewati");
+    q(".sesi-judulsesi").innerHTML = def.judul;
+    document.body.appendChild(akar);
+    document.body.classList.add("sesi-buka");
+    /* def.pinjamAtas: alat yang menemani sepanjang sesi (mis. penghitung
+       waktu Modul 2), dipinjam ke bilah atas dan dikembalikan saat tutup. */
+    var dipinjamAtas = [];
+    if(def.pinjamAtas){
+      var wa = el("div", "sesi-atasalat");
+      q(".sesi-atas").insertBefore(wa, q(".sesi-hitung"));
+      dipinjamAtas = pinjam(def.pinjamAtas, wa);
+    }
+
+    function simpan(){
+      var d = statusSimpan(def.kunci);
+      d.aktif = S;
+      tulisJSON(def.kunci, d);
+    }
+    function catatan(L){ if(!S.r[L.id]) S.r[L.id] = { salah:0, petunjuk:0, selesai:false, dibuka:0 }; return S.r[L.id]; }
+
+    function satu(eksp, teks){
+      q(".sesi-satu").innerHTML = satuSVG(eksp);
+      q(".sesi-balon").innerHTML = teks || "";
+    }
+    function batasLangkah(L){ return L.batas !== undefined ? L.batas : (def.batas || null); }
+    function terkunci(){
+      var L = LANGKAH[S.i], r = catatan(L);
+      /* Modul boleh memakai kuncinya sendiri (Modul 4: MI.kunci). Bila
+         def.terkunci mengembalikan null/undefined, batas sesi yang berlaku. */
+      if(def.terkunci){ var t = def.terkunci(L, r); if(t !== null && t !== undefined) return !!t; }
+      var b = batasLangkah(L);
+      return !!(b && !r.selesai && r.salah - r.dibuka * b >= b);
+    }
+    /* perbaikiKe: nama langkah, atau fungsi(p) yang menentukannya saat itu. */
+    function indeksPerbaiki(L){
+      var id = typeof L.perbaikiKe === "function" ? L.perbaikiKe(pemain) : L.perbaikiKe;
+      var k = -1;
+      if(id) LANGKAH.forEach(function(x, j){ if(x.id === id) k = j; });
+      return k;
+    }
+    function bersihkanStatus(){
+      if(tahap === "salah" || tahap === "belum"){ tahap = "jawab"; aturBawah(); }
+    }
+
+    function aturBawah(teks){
+      var L = LANGKAH[S.i], r = catatan(L);
+      bawah.dataset.status = tahap === "jawab" ? "" : tahap;
+      if(teks !== undefined) pesan.innerHTML = teks;
+      else if(tahap === "jawab") pesan.innerHTML = "";
+      lewati.classList.add("hide");
+      utama.disabled = false;
+      if(tahap === "akhir"){ utama.textContent = def.tombolAkhir || "Selesai"; return; }
+      if(tahap === "kunci"){ utama.textContent = "Buka kunci"; return; }
+      if(tahap === "benar" || r.selesai){ utama.textContent = "Lanjut"; return; }
+      if(tahap === "salah"){ utama.textContent = indeksPerbaiki(L) >= 0 ? "Perbaiki" : "Coba lagi"; return; }
+      utama.textContent = L.tombol || JENIS[L.jenis].tombol || "Periksa";
+      if(L.lewati){ lewati.textContent = L.lewati; lewati.classList.remove("hide"); }
+    }
+
+    function tinggalkan(){
+      var L = LANGKAH[S.i];
+      if(L && L.tinggal) try{ L.tinggal(pemain); }catch(e){}
+      kembalikan(dipinjam); dipinjam = [];
+    }
+
+    function tampil(i, arah){
+      tinggalkan();
+      S.i = Math.max(0, Math.min(LANGKAH.length - 1, i));
+      var L = LANGKAH[S.i], r = catatan(L);
+      tahap = r.selesai ? "benar" : "jawab";
+      isi.innerHTML = "";
+      isi.className = "sesi-isi " + (arah < 0 ? "masuk-kiri" : "masuk");
+      void isi.offsetWidth;
+      var kepala = el("div", "sesi-kepala");
+      /* Langkah yang sedang tidak berlaku (lewatiBila) tidak ikut dihitung,
+         supaya nomornya tidak melompat. */
+      var tampak = LANGKAH.filter(function(x){ return x === L || !x.lewatiBila || !x.lewatiBila(pemain); });
+      var ke = tampak.indexOf(L);
+      kepala.appendChild(el("div", "sesi-nomor", "Langkah " + (ke + 1) + " dari " + tampak.length));
+      if(L.judul) kepala.appendChild(el("h2", "sesi-judul", L.judul));
+      isi.appendChild(kepala);
+      if(L.teks) isi.appendChild(el("div", "sesi-teks", typeof L.teks === "function" ? L.teks(pemain) : L.teks));
+      if(L.tanya) isi.appendChild(el("div", "sesi-tanya", typeof L.tanya === "function" ? L.tanya(pemain) : L.tanya));
+      var w = el("div", "sesi-kerja");
+      isi.appendChild(w);
+      JENIS[L.jenis].bangun(L, r, w, pemain);
+      if(L.pinjam){
+        var wp = el("div", "sesi-pinjaman");
+        w.appendChild(wp);
+        dipinjam = pinjam(typeof L.pinjam === "function" ? L.pinjam(pemain) : L.pinjam, wp);
+        /* Siswa mengubah sesuatu di alat lama (memindai ulang, menekan − +,
+           mengetik ulang) → status Periksa sebelumnya tidak berlaku lagi. */
+        wp.addEventListener("input", bersihkanStatus);
+        wp.addEventListener("click", function(e){ if(e.target.closest("button, input, select")) bersihkanStatus(); });
+      }
+      if(L.masuk) L.masuk(pemain, r);
+      var persen = Math.round(100 * ke / tampak.length);
+      q(".sesi-bar > i").style.width = persen + "%";
+      q(".sesi-bar").setAttribute("aria-valuenow", persen);
+      q(".sesi-hitung").textContent = (ke + 1) + "/" + tampak.length;
+      if(L.satu) satu(L.satu.eksp || "netral", typeof L.satu.teks === "function" ? L.satu.teks(pemain) : L.satu.teks);
+      else if(arah !== 0) satu("netral", L.bisik || kata("langkah"));
+      if(terkunci()){ tahap = "kunci"; tampilKunci(); }
+      else aturBawah();
+      simpan();
+      var fokus = isi.querySelector(".sesi-input, .sesi-refleksi, .sesi-pilihan, .sesi-keping");
+      if(fokus && !("ontouchstart" in window)) try{ fokus.focus({ preventScroll:true }); }catch(e){}
+      isi.parentNode.scrollTop = 0;
+      if(akar.querySelector(".sesi-badan")) akar.querySelector(".sesi-badan").scrollTop = 0;
+    }
+
+    function petunjukKe(L, r, res){
+      var daftar = res.petunjuk ? [].concat(res.petunjuk) : (L.petunjuk || []);
+      if(!daftar.length) return "";
+      var n = Math.min(r.salah - r.dibuka * (batasLangkah(L) || 0), daftar.length);
+      if(n < 1) n = 1;
+      var p = daftar[n - 1];
+      return typeof p === "function" ? p(pemain) : p;
+    }
+
+    function tampilKunci(){
+      var L = LANGKAH[S.i];
+      satu("berpikir", kata("habis"));
+      tahap = "kunci";
+      aturBawah('<div class="sesi-status"><span aria-hidden="true">🔒</span> <b>Kesempatan habis.</b></div>' +
+        "<p>Diskusikan dengan kelompokmu, lalu minta guru membuka kunci.</p>" +
+        '<input type="text" class="sesi-kodeguru" autocomplete="off" placeholder="kode guru" aria-label="kode guru">' +
+        '<div class="sesi-kodepesan" aria-live="polite"></div>');
+      if(L.saatKunci) L.saatKunci(pemain);
+    }
+    function cobaBukaKunci(){
+      var L = LANGKAH[S.i], r = catatan(L);
+      var inp = akar.querySelector(".sesi-kodeguru");
+      var v = inp ? String(inp.value || "").toUpperCase().replace(/\s+/g, "") : "";
+      var out = akar.querySelector(".sesi-kodepesan");
+      if(!v){ if(out) out.textContent = "Minta gurumu mengetik kodenya."; return; }
+      var ok = def.bukaKunci ? def.bukaKunci(v, L, r) : (v === (typeof def.kodeGuru === "function" ? def.kodeGuru(L) : def.kodeGuru));
+      if(!ok){ if(out) out.textContent = "✗ Kode guru belum tepat."; return; }
+      r.dibuka++;
+      tahap = "jawab"; simpan();
+      var ke = indeksPerbaiki(L);
+      if(ke >= 0){ catatan(LANGKAH[ke]).selesai = false; tampil(ke, -1); }
+      satu("semangat", "Kunci terbuka. Pakai hasil diskusi kelompokmu — kamu pasti bisa.");
+      aturBawah();
+    }
+
+    function periksa(){
+      var L = LANGKAH[S.i], r = catatan(L);
+      if(terkunci()){ tampilKunci(); return; }
+      var res;
+      try{
+        res = L.periksa ? L.periksa(pemain, r) : JENIS[L.jenis].periksa(L, r, pemain);
+      }catch(e){
+        res = { status:"belum", pesan:"Ada yang belum siap di langkah ini. Coba sekali lagi." };
+        if(window.console) console.warn(e);
+      }
+      if(!res) res = { status:"belum" };
+      var pesanModul = res.pesan ? (typeof res.pesan === "function" ? res.pesan(pemain) : res.pesan) : "";
+
+      if(res.status === "belum"){
+        tahap = "belum";
+        satu("netral", pesanModul || kata("belum"));
+        aturBawah('<div class="sesi-status"><span aria-hidden="true">ℹ</span> ' + (pesanModul || "Belum ada yang bisa diperiksa.") + "</div>");
+        return;
+      }
+      if(res.status === "benar"){
+        var pulih = r.salah > 0;
+        r.selesai = true; tahap = "benar";
+        var xp = L.xp !== undefined ? L.xp : (XP_BAWAAN[L.jenis] && (L.jenis !== "ketik" && L.jenis !== "ukur" || L.cek) ? XP_BAWAAN[L.jenis] : 0);
+        if(pulih && xp > 0) xp += def.xpPulih || 0;
+        if(xp > 0){
+          S.xp += xp;
+          if(def.tambahXp) def.tambahXp(xp, pulih ? "Kamu memperbaiki langkah ini sendiri." : "Langkah selesai.");
+        }
+        if(L.selesai) L.selesai(pemain, r, pulih);
+        if(res.diam && !pesanModul){
+          simpan(); lanjutKe(); return;
+        }
+        satu(pulih ? "bangga" : "semangat", pulih ? kata("pulih") : kata("benar"));
+        aturBawah('<div class="sesi-status"><span aria-hidden="true">✓</span> <b>' +
+          (pulih ? "Diperbaiki sendiri!" : "Benar!") + "</b>" + (xp > 0 ? ' <span class="sesi-xp">+' + xp + " XP</span>" : "") +
+          "</div>" + (pesanModul ? "<p>" + pesanModul + "</p>" : ""));
+        simpan();
+        return;
+      }
+      /* salah */
+      r.salah++;
+      var pt = petunjukKe(L, r, res);
+      if(pt) r.petunjuk++;
+      var urut = r.salah - r.dibuka * (batasLangkah(L) || 0);
+      tahap = "salah";
+      satu("berpikir", urut <= 1 ? kata("salah1") : kata("salah2"));
+      var label = pt ? "Petunjuk " + Math.min(urut, (res.petunjuk ? [].concat(res.petunjuk) : L.petunjuk || []).length) : "";
+      aturBawah('<div class="sesi-status"><span aria-hidden="true">✗</span> <b>Belum tepat.</b></div>' +
+        (pesanModul ? "<p>" + pesanModul + "</p>" : "") +
+        (pt ? '<p class="sesi-petunjuk"><b>' + label + ":</b> " + pt + "</p>" : ""));
+      if(L.saatSalah) L.saatSalah(pemain, r);
+      simpan();
+      if(terkunci()){
+        var sebelum = pesan.innerHTML;
+        tampilKunci();
+        pesan.innerHTML = sebelum + pesan.innerHTML;
+      }
+    }
+
+    /* L.lewatiBila(p) → true: langkah itu tidak berlaku saat ini (mis. opsi
+       guru mematikannya), dilompati ke depan dan dihitung selesai. */
+    function lanjutKe(){
+      var j = S.i + 1;
+      while(j < LANGKAH.length && LANGKAH[j].lewatiBila && LANGKAH[j].lewatiBila(pemain)){
+        catatan(LANGKAH[j]).selesai = true; j++;
+      }
+      if(j < LANGKAH.length){ tampil(j, 1); return; }
+      akhir();
+    }
+
+    function ringkasan(){
+      var diperbaiki = 0, petunjuk = 0;
+      LANGKAH.forEach(function(L){
+        var r = S.r[L.id]; if(!r) return;
+        if(r.selesai && r.salah > 0) diperbaiki++;
+        petunjuk += r.petunjuk || 0;
+      });
+      var xp = def.xpModul ? Math.max(0, def.xpModul() - S.xpAwal) : S.xp;
+      return { diperbaiki:diperbaiki, petunjuk:petunjuk, xp:xp, langkah:LANGKAH.length };
+    }
+
+    function akhir(){
+      tinggalkan();
+      tahap = "akhir";
+      var R = ringkasan();
+      isi.innerHTML = "";
+      isi.className = "sesi-isi masuk";
+      q(".sesi-bar > i").style.width = "100%";
+      q(".sesi-bar").setAttribute("aria-valuenow", 100);
+      q(".sesi-hitung").textContent = LANGKAH.length + "/" + LANGKAH.length;
+      var h = '<div class="sesi-kepala"><div class="sesi-nomor">Sesi selesai</div>' +
+        '<h2 class="sesi-judul">' + (def.judulAkhir || "Kerja bagus!") + "</h2></div>" +
+        '<div class="sesi-ringkas">' +
+          '<div class="sesi-angka utama"><b>' + R.diperbaiki + '</b><span>langkah diperbaiki sendiri</span></div>' +
+          '<div class="sesi-angka"><b>' + R.petunjuk + '</b><span>petunjuk dipakai</span></div>' +
+          '<div class="sesi-angka"><b>+' + R.xp + '</b><span>XP (jejak)</span></div>' +
+        "</div>" +
+        '<p class="sesi-catatan">XP terbesar diberikan untuk <b>memperbaiki</b> jawaban yang sempat keliru — ' +
+        "bukan untuk kecepatan.</p>" + (def.teksAkhir ? '<div class="sesi-teks">' + def.teksAkhir + "</div>" : "");
+      isi.innerHTML = h;
+      satu("bangga", kata("selesai"));
+      var d = statusSimpan(def.kunci);
+      d.tuntas[def.id] = { diperbaiki:R.diperbaiki, petunjuk:R.petunjuk, xp:R.xp };
+      d.aktif = null;
+      tulisJSON(def.kunci, d);
+      aturBawah("");
+      pemain.ringkasan = R;
+    }
+
+    utama.addEventListener("click", function(){
+      var L = LANGKAH[S.i], r = catatan(L);
+      if(tahap === "akhir"){ tutup(); if(def.selesai) def.selesai(pemain.ringkasan, pemain); return; }
+      if(tahap === "kunci"){ cobaBukaKunci(); return; }
+      if(tahap === "benar" || r.selesai){ lanjutKe(); return; }
+      if(tahap === "salah"){
+        if(L.perbaikiKe){
+          var k = indeksPerbaiki(L);
+          if(k >= 0){
+            var rk = catatan(LANGKAH[k]);
+            rk.selesai = false;
+            tampil(k, -1);
+            satu("berpikir", "Perbaiki di sini, lalu kita periksa lagi bersama.");
+            return;
+          }
+        }
+        tahap = "jawab"; aturBawah();
+        var f = isi.querySelector(".sesi-input, .sesi-refleksi");
+        if(f) try{ f.focus(); }catch(e){}
+        return;
+      }
+      periksa();
+    });
+    lewati.addEventListener("click", function(){
+      var L = LANGKAH[S.i], r = catatan(L);
+      r.dilewati = true; r.selesai = true;
+      if(L.saatLewati) L.saatLewati(pemain);
+      lanjutKe();
+    });
+    q(".sesi-keluar").addEventListener("click", function(){
+      simpan();
+      tutup();
+      if(def.keluar) def.keluar(pemain);
+    });
+    akar.addEventListener("keydown", function(e){
+      if(e.key === "Enter" && e.target && e.target.classList &&
+         (e.target.classList.contains("sesi-input") || e.target.classList.contains("sesi-kodeguru"))){
+        e.preventDefault(); utama.click();
+      }
+      if(e.key === "Escape") q(".sesi-keluar").focus();
+    });
+
+    function tutup(diam){
+      tinggalkan();
+      kembalikan(dipinjamAtas); dipinjamAtas = [];
+      if(akar.parentNode) akar.parentNode.removeChild(akar);
+      document.body.classList.remove("sesi-buka");
+      if(kini === pemain) kini = null;
+    }
+
+    var pemain = {
+      def:def, S:S, akar:akar,
+      satu:satu, simpan:simpan, terkunci:terkunci, bersihkanStatus:bersihkanStatus,
+      ke:function(id){
+        var k = -1;
+        LANGKAH.forEach(function(x, j){ if(x.id === id) k = j; });
+        if(k >= 0) tampil(k, k < S.i ? -1 : 1);
+      },
+      langkah:function(){ return LANGKAH[S.i]; },
+      catatan:function(id){
+        var L = null;
+        LANGKAH.forEach(function(x){ if(x.id === id) L = x; });
+        return L ? catatan(L) : null;
+      },
+      periksa:periksa, lanjut:lanjutKe, tutup:tutup,
+      tahap:function(){ return tahap; }
+    };
+    kini = pemain;
+    tampil(S.i, 0);
+    if(!LANGKAH[S.i].satu) satu("semangat", lanjut ? kata("lanjut") : kata("pembuka"));
+    return pemain;
+  }
+
+  window.Sesi = {
+    versi:1,
+    aktif:aktif, klasik:klasik, aturKlasik:aturKlasik, bahasaId:bahasaId,
+    satuSVG:satuSVG, KATA:KATA, kata:kata, bacaFb:bacaFb,
+    mulai:mulai,
+    kini:function(){ return kini; },
+    status:function(kunci){ return statusSimpan(kunci); },
+    hapus:function(kunci){ hapusKunci(kunci); },
+    tandaiTuntas:function(kunci, id){ var d = statusSimpan(kunci); d.tuntas[id] = d.tuntas[id] || {}; tulisJSON(kunci, d); }
+  };
+})();
+/*</SESI-JS>*/</script>
 <script>
 "use strict";
 /* =====================================================================
@@ -4648,6 +5660,399 @@ window.__kj = { packCode:packCode, unpackCode:unpackCode, harvest:harvest, myCod
 window.__lapangan = { L:LAPANGAN, terima:terimaKartu, baca:kartuBacaGambar, render:renderLapangan };
 window.__g  = { G:G, S:S, BADGES:BADGES, levelName:levelName, XP_ITEM:XP_ITEM, XP_PULIH:XP_PULIH };
 
+</script>
+<script>
+/* =====================================================================
+   SESI TERPANDU — Modul 1 · Jejak Aljabar
+   Pos 1–3 dikerjakan sebagai empat sesi pendek:
+     s1  Pos 1 · Memberi nama        1.1 → buka kotak → 1.3 → [huruf bernilai tunggal?] → 1.4
+     s2  Pos 1 · Menyusun ekspresi   susun keping → 1.2 → 1.5 → refleksi
+     s3  Pos 2 · Neraca kesetaraan   neraca (Satu bereaksi pada miringnya) → kenapa sah? → 2.2 → rumus terbalik → refleksi
+     s4  Pos 3 · Yakinkan Budi       klaim Budi → pilih bantahan → berdebat (dua topik) → refleksi
+   Pos 4 (Peta Miskonsepsi, Lembar Kerja, Panel Guru) tetap halaman biasa.
+   Pemeriksa lama (CHECK.q11 … q23, neraca, budiSend) dipakai apa adanya:
+   langkah mengisi isian lama, memanggil pemeriksanya, lalu membaca kotak
+   umpan baliknya — kode M, Peta Miskonsepsi, LOG, XP, dan lencana tetap
+   dicatat oleh modul. Batas 3× per langkah; kunci dibuka guru dengan
+   GURU + nomor pos (GURU1, GURU2, GURU3). Budi BUKAN Satu: Satu hanya
+   menyemangati, Budi yang berdebat.
+   ===================================================================== */
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const KUNCI = "jejak.sesi.m1.v1";
+const BATAS = 3;
+const m = h => '<span class="math">' + h + "</span>";
+
+/* Isi isian lama, jalankan pemeriksanya, baca kotak umpan baliknya. */
+function lama(id, nilai){
+  if(nilai !== undefined) $(id).value = nilai;
+  const f = $("fb-" + id);
+  f.className = "fb";
+  CHECK[id]();
+  const st = Sesi.bacaFb(f), html = f.innerHTML;
+  if(st === "benar") return { status:"benar", pesan:html };
+  if(st === "salah") return { status:"salah", pesan:html };
+  return { status:"belum", pesan:html || "Belum bisa diperiksa." };
+}
+function budiBicara(teks){
+  return '<div class="sesi-budi"><span class="av" aria-hidden="true">B</span><div class="bub"><b>Budi:</b> ' + teks + "</div></div>";
+}
+
+/* ---------------- s1 · Pos 1 · Memberi nama ---------------- */
+function langkahS1(){
+  return [
+    { id:"mulai", jenis:"info", judul:"Pasar Bandeng, Ungaran",
+      teks:"Ikan dijual dalam <b>kotak tersegel</b>, dan segelnya tidak boleh dibuka di lapak. " +
+        "Isinya benar-benar belum diketahui siapa pun sampai kotaknya sampai di rumah.<br><br>" +
+        "Bagaimana menulis “banyak ikan di dalam satu kotak” kalau angkanya belum diketahui?",
+      satu:{ eksp:"semangat", teks:"Halo, aku Satu — ikan satuan yang ikut belajar. Aku memberi petunjuk, bukan jawaban." } },
+
+    { id:"q11", jenis:"ketik", judul:"Beri nama pada yang belum dihitung",
+      tanya:"Misalkan sebuah huruf = banyak ikan di dalam <b>satu</b> kotak. Huruf apa yang kamu pilih?",
+      awalan:"Misalkan", placeholder:"huruf", label:"huruf variabel", xp:0,
+      petunjuk:["Yang belum diketahui adalah sebuah <i>bilangan</i>. Kita butuh lambang untuk menampungnya.",
+                "Cukup satu huruf kecil — hurufnya bebas kamu pilih."],
+      cek:function(v){ return lama("q11", v); } },
+
+    { id:"buka", jenis:"info", judul:"Kotaknya sampai di rumah", tombol:"Periksa",
+      teks:function(){
+        return "Ini keranjang belanjamu. Setiap kotak bertuliskan hurufmu, " + m(S.letter) +
+          ". Tekan <b>Buka satu kotak</b> untuk melihat isinya.";
+      },
+      pinjam:["keranjang"],
+      periksa:function(){
+        return $("reveal").classList.contains("show") ? { status:"benar", diam:true }
+          : { status:"belum", pesan:"Tekan <b>Buka satu kotak</b> dulu." };
+      } },
+
+    { id:"q13", jenis:"ukur", judul:"Hitung total ikannya",
+      teks:function(){
+        return "Satu kotak ternyata berisi <b>" + S.subVal + "</b> ekor. Di keranjangmu ada <b>" + S.nBox +
+          "</b> kotak dan <b>" + S.nLoose + "</b> ikan satuan.";
+      },
+      tanya:"Berapa total ikannya?", awalan:"Total =", satuan:"ekor", placeholder:"angka", label:"total ikan", xp:0,
+      petunjuk:["Hitung dulu ikan di dalam semua kotak, baru tambahkan ikan satuan.",
+                "Ikan satuan tidak ikut berlipat — yang dikali banyaknya kotak hanya isi kotak."],
+      cek:function(v){ return lama("q13", isNaN(v) ? "" : v); } },
+
+    { id:"tunggal", jenis:"pilih", judul:"Satu huruf, banyak nilai",
+      tanya:function(){ return "Kotak lain dibuka, isinya 15 ekor. Apa yang terjadi pada huruf " + m(S.letter) + "?"; },
+      opsi:function(){
+        const h = m(S.letter);
+        return [
+          { t:h + " tetap " + S.subVal + ", karena huruf menyimpan satu angka rahasia",
+            kata:"Tekan lagi “Buka satu kotak” di langkah sebelumnya: apakah isinya selalu sama?" },
+          { t:"Kali ini " + h + " = 15 — huruf menampung berapa pun isi kotaknya", benar:true },
+          { t:"Hurufnya harus diganti, misalnya menjadi " + m(S.letter === "m" ? "n" : "m"),
+            kata:"Ekspresimu tetap bekerja untuk kotak mana pun. Perlukah hurufnya diganti?" }
+        ];
+      },
+      petunjuk:["Huruf itu mewakili banyaknya ikan di dalam <i>satu</i> kotak — kotak yang mana saja.",
+                "Isi kotak berubah-ubah. Apa yang berubah: hurufnya, atau nilai yang dititipkan ke dalamnya?"] },
+
+    { id:"q14", jenis:"refleksi", judul:"Jelaskan dengan kalimatmu sendiri", xp:0, maks:400,
+      teks:"Jawaban ini tidak dinilai benar atau salah — yang dibaca adalah <i>cara berpikirmu</i>. " +
+        "Pengingat: " + m("k") + " = banyak ikan di dalam <b>satu</b> kotak.",
+      tanya:"Adik kelasmu bertanya: <b>“Kak, " + m("3k") + " itu apa artinya?”</b> Jelaskan dengan kalimatmu sendiri — jangan pakai rumus.",
+      placeholder:"Tulis minimal satu kalimat…",
+      periksa:function(p){
+        const ta = p.akar.querySelector(".sesi-refleksi");
+        const t = ta ? ta.value.trim() : "";
+        if(t.length < 8) return { status:"belum", pesan:"Tulis minimal satu kalimat utuh." };
+        return lama("q14", t);
+      } }
+  ];
+}
+
+/* ---------------- s2 · Pos 1 · Menyusun ekspresi ---------------- */
+function langkahS2(){
+  return [
+    { id:"mulai", jenis:"info", judul:"Kotak dan ikan satuan",
+      teks:"Selain kotak, ada <b>ikan satuan</b> — ikan yang dijual sendiri-sendiri di luar kotak, " +
+        "jadi jumlahnya sudah terhitung sejak awal. Hari ini kamu menyusun ekspresi untuk <b>total ikan</b>.",
+      satu:{ eksp:"semangat", teks:"Ekspresi aljabar boleh berhenti “belum selesai”. Ingat itu, ya!" } },
+
+    { id:"susun", jenis:"susun", judul:"Susun ekspresinya",
+      tanya:"Kamu membeli <b>3 kotak</b> dan <b>4 ikan satuan</b>. Susun ekspresi total ikannya.",
+      keping:function(){ return ["7", m(S.letter), "+", "3", "4"]; },
+      petunjuk:["Pisahkan dua bagian: ikan di dalam kotak, dan ikan satuan di luar kotak.",
+                "Ikan di dalam 3 kotak adalah 3 kali isi satu kotak. Ikan satuan tidak ikut dikali."],
+      cek:function(urutan){
+        const s = urutan.join("");
+        const h = S.letter;
+        let ok = false, gabung = false;
+        try{ ok = equiv(s, "3*" + h + "+4", [h]); gabung = equiv(s, "7*" + h, [h]); }catch(e){}
+        if(ok) return { status:"benar", pesan:"Bagian yang belum diketahui dan yang sudah diketahui berdiri berdampingan." };
+        if(gabung) return { status:"salah", pesan:"Uji dengan angka: kalau satu kotak berisi 10 ekor, susunanmu memberi 70 ekor. " +
+          "Berapa ikan yang sebenarnya kamu bawa?" };
+        return { status:"salah" };
+      } },
+
+    { id:"q12", jenis:"ketik", judul:"Keranjangmu sendiri",
+      teks:"Ubah jumlah kotak dan ikan satuan sesukamu dengan tombol − +, lalu tulis ekspresi total ikan di keranjang itu.",
+      pinjam:["keranjang"], awalan:"Total ikan =", placeholder:"tulis ekspresinya", label:"ekspresi total ikan", xp:0,
+      petunjuk:["Hitung dua bagian secara terpisah: di dalam kotak, lalu di luar kotak.",
+                "Jumlahkan kedua bagian itu tanpa menyatukannya menjadi satu suku."],
+      cek:function(v){ return lama("q12", v); } },
+
+    { id:"q15", jenis:"ketik", judul:"Sekarang tengok dinding kelasmu",
+      teks:"Papan mading sekolahmu berbentuk persegi panjang. Lebarnya sudah diukur, <b>80 cm</b>, " +
+        "tapi panjangnya belum — sebut saja " + m("p") + " cm. Panitia mau memasang lis kertas mengelilingi seluruh tepi papan.",
+      tanya:"Berapa panjang lis yang dibutuhkan?",
+      awalan:"Keliling =", satuan:"cm", placeholder:"dalam bentuk p", label:"keliling papan", xp:0,
+      petunjuk:["Papan punya empat tepi. Telusuri satu per satu.",
+                "Sisi yang belum diketahui tetap ditulis dengan huruf; yang sudah diketahui boleh dijumlahkan."],
+      cek:function(v){ return lama("q15", v); } },
+
+    { id:"refleksi", jenis:"refleksi", judul:"Satu pertanyaan terakhir",
+      tanya:"Kenapa " + m("2p + 160") + " tidak boleh ditulis menjadi " + m("162p") + "?",
+      tanggapan:"Tercatat. Bandingkan jawabanmu dengan teman sekelompok." }
+  ];
+}
+
+/* ---------------- s3 · Pos 2 · Neraca kesetaraan ---------------- */
+/* Satu bereaksi pada miringnya neraca. Reaksinya ditulis di balon Satu DAN
+   tepat di bawah neraca — di HP balon Satu sudah tergulir ke atas saat siswa
+   menekan tombol operasi. */
+let dengarNeraca = null;
+function reaksiNeraca(p){
+  return function(e){
+    const b = e.target.closest("button[data-op]"); if(!b) return;
+    const op = b.dataset.op;
+    let eksp, teks;
+    if(SC.solved){ eksp = "bangga"; teks = "Seimbang di setiap langkah, dan " + m("n") + " sudah sendirian!"; }
+    else if(op === "trapL"){ eksp = "berpikir"; teks = "Neracanya miring! Ruas kiri jadi lebih ringan daripada ruas kanan."; }
+    else if(op === "trapMove"){ eksp = "berpikir"; teks = "Angkanya cocok… tapi bisakah kamu menjelaskan <i>kenapa</i> boleh?"; }
+    else if(op === "add2" || op === "mul3"){ eksp = "netral"; teks = "Masih seimbang — tapi apakah " + m("n") + " jadi makin sendirian?"; }
+    else{ eksp = "semangat"; teks = "Masih seimbang. Kedua ruas mendapat perlakuan yang sama."; }
+    p.satu(eksp, teks);
+    const r = $("reaksiSatu");
+    if(r) r.innerHTML = '<span class="ikan">' + Sesi.satuSVG(eksp) + '</span><span><b>Satu:</b> ' + teks + "</span>";
+  };
+}
+function langkahS3(){
+  return [
+    { id:"mulai", jenis:"info", judul:"Tanda = bukan perintah",
+      teks:"Tanda " + m("=") + " bukan perintah “hitung sekarang”. Tanda itu berkata: <b>dua sisi ini sama beratnya</b>. " +
+        "Apa pun yang kamu lakukan pada satu sisi, sisi lain harus mengalami hal yang sama.",
+      satu:{ eksp:"semangat", teks:"Aku akan memperhatikan neracanya bersamamu." } },
+
+    { id:"neraca", jenis:"info", judul:"Berapa isi satu kotak?", tombol:"Periksa", xp:0,
+      teks:"Kamu membeli 3 kotak dan 2 ikan satuan. Di rumah ternyata ada 26 ekor. " +
+        "Pakai tombol operasi untuk membuat " + m("n") + " sendirian di ruas kiri — perhatikan neracanya.",
+      pinjam:["neracaAlat", "fb-scale"],
+      masuk:function(p){
+        dengarNeraca = reaksiNeraca(p);
+        $("ops").addEventListener("click", dengarNeraca);
+        const r = document.createElement("div");
+        r.className = "sesi-reaksi"; r.id = "reaksiSatu"; r.setAttribute("aria-live", "polite");
+        r.innerHTML = '<span class="ikan">' + Sesi.satuSVG("netral") + '</span><span><b>Satu:</b> Aku memperhatikan neracanya bersamamu.</span>';
+        $("neracaAlat").insertAdjacentElement("afterend", r);
+      },
+      tinggal:function(){
+        if(dengarNeraca) $("ops").removeEventListener("click", dengarNeraca);
+        dengarNeraca = null;
+        const r = $("reaksiSatu"); if(r) r.remove();
+      },
+      periksa:function(){
+        if(SC.solved) return { status:"benar", pesan:m("n") + " sendirian di ruas kiri, dan neraca seimbang di setiap langkah." };
+        return { status:"belum", pesan:"Belum selesai: " + m("n") + " belum sendirian di ruas kiri. " +
+          "Pilih operasi yang sama untuk kedua ruas." };
+      } },
+
+    { id:"sah", jenis:"pilih", judul:"Kenapa langkahmu sah?",
+      tanya:"Kamu sampai pada " + m("n = 8") + ". Apa alasan yang membuat langkah-langkahmu sah?",
+      opsi:[
+        { t:"Karena angka 2 dipindah ke kanan, lalu tandanya diganti",
+          kata:"Itu gambaran yang terlihat di kertas. Apa yang sebenarnya terjadi pada kedua ruas neraca?" },
+        { t:"Karena hasil akhirnya benar, " + m("n = 8"),
+          kata:"Hasil yang benar belum tentu langkahnya sah. Apa yang menjaga neraca tetap seimbang?" },
+        { t:"Karena operasi yang sama dikenakan pada kedua ruas, jadi neraca tetap seimbang", benar:true }
+      ],
+      petunjuk:["Ingat neracanya: kapan ia miring, dan kapan ia tetap datar?",
+                "Bandingkan tombol “− 2 (ruas kiri saja)” dengan “− 2 (kedua ruas)”."] },
+
+    { id:"q22", jenis:"ukur", judul:"Anggaran mading",
+      teks:"Papan sterofoam dibeli sekali seharga <b>Rp 25.000</b>. Kertas warna <b>Rp 2.000</b> per lembar. " +
+        "Jadi total biaya " + m("B = 25000 + 2000L") + ", dengan " + m("L") + " = banyak lembar kertas.",
+      tanya:"Kas kelas tersisa Rp 47.000 dan dihabiskan seluruhnya. Berapa lembar kertas yang terbeli?",
+      awalan:"L =", satuan:"lembar", placeholder:"angka", label:"banyak lembar", xp:0,
+      petunjuk:["Bagian mana dari Rp 47.000 yang tidak bergantung pada banyaknya lembar?",
+                "Seperti di neraca: batalkan dulu yang ditambahkan, baru yang dikalikan."],
+      cek:function(v){ return lama("q22", isNaN(v) ? "" : v); } },
+
+    { id:"q23", jenis:"ketik", judul:"Rumus terbalik",
+      teks:"Dari rumus " + m("B = 25000 + 2000L") + ", sekarang tulis rumusnya terbalik: dari biaya, hitung banyak lembar.",
+      awalan:"L =", placeholder:"dalam bentuk B", label:"rumus terbalik", xp:0,
+      petunjuk:["Batalkan satu per satu apa yang menempel pada " + m("L") + ".",
+                "Yang terakhir ditambahkan, dibatalkan paling dulu. Pakai tanda kurung bila perlu."],
+      cek:function(v){ return lama("q23", v); } },
+
+    { id:"refleksi", jenis:"refleksi", judul:"Satu pertanyaan terakhir",
+      tanya:"Apa bedanya “memindahkan 2 ke ruas kanan” dengan “mengurangi 2 dari kedua ruas”?",
+      tanggapan:"Tercatat. Bandingkan jawabanmu dengan teman sekelompok." }
+  ];
+}
+
+/* ---------------- s4 · Pos 3 · Yakinkan Budi ---------------- */
+function langkahDebat(k){
+  const T = TOPICS[k];
+  return { id:"debat-" + k, jenis:"ketik", judul:"Yakinkan Budi", tombol:"Kirim ke Budi", batas:null, xp:0,
+    teks:"Tulis argumenmu di kotak, lalu tekan <b>Kirim ke Budi</b>. Lingkaran keyakinan Budi terisi setiap kali ia menerima satu poinmu.",
+    pinjam:["chat", "budiMeter", "budiTulis", "budiTombol"],
+    satu:{ eksp:"netral", teks:"Aku tidak ikut berdebat — ini giliranmu. Budi baru berubah pikiran kalau alasanmu kuat." },
+    masuk:function(p, r){
+      if(B.topic !== k || (B.selesai && !r.selesai)) startTopic(k);
+      setTimeout(function(){ const c = $("chat"); if(c) c.scrollTop = c.scrollHeight; }, 0);
+    },
+    periksa:function(){
+      if(B.topic !== k) startTopic(k);
+      if(B.selesai) return { status:"benar", pesan:"Budi berubah pikiran karena <b>alasanmu</b>, bukan karena jawaban benarmu." };
+      const isi = ($("budiIn").value || "").trim();
+      if(!isi) return { status:"belum", pesan:"Tulis argumenmu untuk Budi di kotak, lalu tekan <b>Kirim ke Budi</b>." };
+      budiSend();
+      if(B.selesai) return { status:"benar", pesan:"Budi berubah pikiran karena <b>alasanmu</b>, bukan karena jawaban benarmu." };
+      const n = T.concepts.filter(function(c){ return B.met[c.id]; }).length;
+      return { status:"belum", pesan:"Budi sudah menerima <b>" + n + " dari " + T.concepts.length + "</b> poin. " +
+        "Baca balasannya, lalu tulis argumen berikutnya." };
+    } };
+}
+function langkahS4(){
+  return [
+    { id:"mulai-eq", jenis:"info", judul:"Budi salah paham",
+      teks:"Budi satu panitia mading denganmu. Tugasmu bukan menjawab soal — tugasmu <b>meyakinkan Budi</b>." +
+        budiBicara(terj(TOPICS.eq.open)),
+      satu:{ eksp:"netral", teks:"Itu Budi, bukan aku. Dia tidak akan mengalah hanya karena kamu menulis jawaban yang benar." } },
+    { id:"pilih-eq", jenis:"pilih", judul:"Pilih bantahan terkuat",
+      tanya:"Budi bilang “=” artinya “hasilnya”. Argumen mana yang paling kuat untuk membantahnya?",
+      opsi:[
+        { t:"Karena di buku tulisannya memang selalu begitu",
+          kata:"Budi bisa membalas: “buku juga menaruh jawaban di kanan”. Cari alasan tentang arti tandanya sendiri." },
+        { t:"Tanda = menyatakan nilai ruas kiri sama dengan nilai ruas kanan, jadi urutannya boleh dibalik", benar:true },
+        { t:"26 memang hasilnya, jadi Budi benar",
+          kata:"Ingat neraca di Pos 2: apakah tanda = menyuruh menghitung, atau menyatakan dua sisi seimbang?" }
+      ],
+      petunjuk:["Ingat neraca di Pos 2: tanda = itu seperti apa?",
+                "Kalau kedua sisi memang sama beratnya, apakah kiri dan kanan boleh ditukar?"] },
+    langkahDebat("eq"),
+    { id:"mulai-konkat", jenis:"info", judul:"Budi punya keyakinan lain",
+      teks:"Topik kedua." + budiBicara(terj(TOPICS.konkat.open)),
+      satu:{ eksp:"semangat", teks:"Satu topik selesai. Budi masih punya satu salah paham lagi." } },
+    { id:"pilih-konkat", jenis:"pilih", judul:"Pilih bantahan terkuat",
+      tanya:"Budi bilang " + m("2 + 3n") + " bisa disederhanakan jadi " + m("5n") + ". Argumen mana yang paling kuat?",
+      opsi:[
+        { t:"2 + 3 = 5, jadi Budi benar",
+          kata:"Uji dengan angka: ambil " + m("n = 4") + ". Apakah " + m("2 + 3n") + " sama dengan " + m("5n") + "?" },
+        { t:"Jawaban aljabar memang tidak boleh disederhanakan",
+          kata:"Ada yang boleh disederhanakan, misalnya " + m("2n + 3n") + ". Apa bedanya dengan " + m("2 + 3n") + "?" },
+        { t:"2 sudah diketahui, 3n belum — keduanya tidak sejenis. Untuk " + m("n = 4") + " hasilnya pun berbeda", benar:true }
+      ],
+      petunjuk:["Apakah angka 2 dan bentuk " + m("3n") + " itu benda sejenis?",
+                "Coba sebuah nilai untuk " + m("n") + " (jangan 1), lalu bandingkan kedua bentuk."] },
+    langkahDebat("konkat"),
+    { id:"refleksi", jenis:"refleksi", judul:"Satu pertanyaan terakhir",
+      tanya:"Apa yang akhirnya membuat Budi berubah pikiran?",
+      tanggapan:"Tercatat. Bandingkan jawabanmu dengan teman sekelompok." }
+  ];
+}
+
+/* ---------------- daftar sesi ---------------- */
+const SESI = [
+  { id:"s1", pos:1, judul:"Pos 1 · Memberi nama", ket:"Huruf untuk yang belum dihitung (1.1, 1.3, 1.4)", langkah:langkahS1 },
+  { id:"s2", pos:1, judul:"Pos 1 · Menyusun ekspresi", ket:"Kotak dan ikan satuan, lalu papan mading (1.2, 1.5)", langkah:langkahS2,
+    akhir:'Lanjutkan di lapangan: <a href="ar-ukur.html">Modul 2 · Pindai &amp; Ukur</a> — kali ini kamu sendiri yang mengukur papannya.' },
+  { id:"s3", pos:2, judul:"Pos 2 · Neraca kesetaraan", ket:"Tanda = dan anggaran mading (2.1, 2.2)", langkah:langkahS3 },
+  { id:"s4", pos:3, judul:"Pos 3 · Yakinkan Budi", ket:"Berdebat dengan teman sebaya", langkah:langkahS4 }
+];
+function defSesi(i){
+  const d = SESI[i];
+  return {
+    kunci:KUNCI, id:d.id, judul:"Jejak Aljabar · " + d.judul,
+    langkah:d.langkah(), batas:BATAS, kodeGuru:"GURU" + d.pos, xpPulih:4,
+    tambahXp:function(n, why){ addXp(n, why); },
+    xpModul:function(){ return G.xp; },
+    judulAkhir:d.judul + " selesai!",
+    teksAkhir:d.akhir || "",
+    tombolAkhir:i < SESI.length - 1 ? "Kembali ke daftar sesi" : "Lihat Peta Miskonsepsi",
+    selesai:function(){
+      renderBeranda(); renderProgress();
+      if(i === SESI.length - 1) bukaPeta();
+    },
+    keluar:function(){ renderBeranda(); renderProgress(); }
+  };
+}
+function status(){ return Sesi.status(KUNCI); }
+function indeksAktif(){
+  const d = status();
+  if(!d.aktif) return -1;
+  for(let i = 0; i < SESI.length; i++) if(SESI[i].id === d.aktif.id) return i;
+  return -1;
+}
+function terbuka(i){
+  if(i === 0 || G.openAll) return true;
+  return !!status().tuntas[SESI[i - 1].id] || indeksAktif() === i;
+}
+function bukaPeta(){
+  document.querySelectorAll("section.pos").forEach(function(s){ s.classList.toggle("active", s.id === "p4"); });
+  const p4 = $("p4"), hdr = document.querySelector("header.top").offsetHeight;
+  window.scrollTo({ top:Math.max(0, p4.getBoundingClientRect().top + scrollY - hdr - 10) });
+}
+function renderBeranda(){
+  const pakai = Sesi.aktif();
+  document.body.classList.toggle("mode-sesi", pakai);
+  $("optKlasik").checked = Sesi.klasik();
+  const kotak = $("sesiDaftar");
+  if(!pakai){ kotak.innerHTML = ""; return; }
+  const d = status(), aktif = indeksAktif();
+  let sudah = 0;
+  const daftar = SESI.map(function(x, i){
+    const tuntas = !!d.tuntas[x.id], buka = terbuka(i);
+    if(tuntas) sudah++;
+    const st = i === aktif ? "lanjut" : (tuntas ? "tuntas" : (buka ? "baru" : "kunci"));
+    const label = { lanjut:"▶ Lanjutkan", tuntas:"✓ Selesai · ulangi", baru:"Mulai", kunci:"🔒 Selesaikan sesi sebelumnya" }[st];
+    return '<button type="button" class="sesiitem" data-sesi="' + i + '" data-st="' + st + '"' + (buka ? "" : " disabled") + ">" +
+      '<span class="no" aria-hidden="true">' + (tuntas ? "✓" : i + 1) + "</span>" +
+      '<span class="isi"><span class="tt">' + x.judul + '</span><br><span class="dd">' + x.ket + "</span></span>" +
+      '<span class="st">' + label + "</span></button>";
+  }).join("");
+  kotak.innerHTML = '<h2 class="sesidaftar-judul">Perjalananmu hari ini</h2>' +
+    '<p class="ket" id="sesiKet">' + (aktif >= 0
+      ? "Sesimu tersimpan di tengah jalan. Lanjutkan dari langkah terakhirmu."
+      : sudah + " dari " + SESI.length + " sesi selesai. Satu langkah per layar, ditemani Satu si ikan satuan.") + "</p>" +
+    '<div class="sesilist" id="sesiList">' + daftar + "</div>" +
+    '<button type="button" class="act ghost small" id="btnKePeta">Peta Miskonsepsi, Lembar Kerja &amp; Panel Guru →</button>';
+}
+function mulaiSesi(i){
+  const lanjut = indeksAktif() === i;
+  Sesi.mulai(defSesi(i), { baru:!lanjut });
+}
+$("sesiDaftar").addEventListener("click", function(e){
+  if(e.target.closest("#btnKePeta")){ bukaPeta(); return; }
+  const b = e.target.closest("[data-sesi]"); if(!b || b.disabled) return;
+  mulaiSesi(+b.dataset.sesi);
+});
+$("optKlasik").addEventListener("change", function(){
+  Sesi.aturKlasik(this.checked);
+  const k = Sesi.kini(); if(k) k.tutup();
+  renderBeranda();
+});
+["btnMulaiBaru", "resetAll"].forEach(function(id){
+  $(id).addEventListener("click", function(){ Sesi.hapus(KUNCI); }, true);
+});
+/* Bahasa selain Indonesia memakai Tampilan klasik (keputusan penulis). */
+document.addEventListener("jejak:bahasa", function(){
+  const k = Sesi.kini();
+  if(k && !Sesi.aktif()) k.tutup();
+  renderBeranda();
+});
+$("bukaSemua").addEventListener("click", renderBeranda);
+renderBeranda();
+if(Sesi.aktif() && indeksAktif() >= 0 && !/^#panel/.test(location.hash)) mulaiSesi(indeksAktif());   // muat ulang → kembali
+
+/* dipakai berkas pengujian */
+window.__sesi1 = { SESI:SESI, defSesi:defSesi, renderBeranda:renderBeranda, KUNCI:KUNCI, mulai:mulaiSesi };
+})();
 </script>
 <script>
 /* =====================================================================
