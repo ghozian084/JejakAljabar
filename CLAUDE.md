@@ -58,9 +58,11 @@ sebelum menjalankan uji.
 `public/` — direktori keluaran yang diminta Vercel. `public/` dibentuk ulang tiap build dan
 tidak dilacak git. Uji tetap membaca berkas di akar, bukan di `public/`.
 
-`vercel.json` mengulang perintah itu secara eksplisit (`buildCommand` + `outputDirectory`)
-karena pengaturan dasbor Vercel bisa menimpa autodeteksi `npm run build`. Kalau langkah
-build diubah, **ubah di kedua tempat**: `package.json` dan `vercel.json`.
+`vercel.json` menetapkan `buildCommand` (`npm run build && ls -l public`) + `outputDirectory`
+secara eksplisit karena pengaturan dasbor Vercel bisa menimpa autodeteksi. Langkah build
+cukup diubah di `package.json`. **Jangan menyalin perintah panjang ke `vercel.json`:** Vercel
+menolak `buildCommand` lebih dari 256 karakter — pernah terjadi, seluruh pratinjau branch gagal
+dibangun tanpa terlihat dari uji lokal.
 
 ---
 
