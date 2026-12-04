@@ -41,6 +41,8 @@ const tag = x => (x.match(/<\/?[a-z]+\b/g) || []).sort().join(',');
   const errs = [];
   const halaman = async (berkas, bahasa, viewport, sebelum) => {
     const ctx = await browser.newContext({ viewport: viewport || { width: 900, height: 1300 } });
+    /* Uji ini memeriksa Tampilan klasik (alur lama); sesi terpandu diuji di test-sesi.js. */
+    await ctx.addInitScript(() => { window.JEJAK_KLASIK = true; });
     if (bahasa) await ctx.addInitScript(v => { try { localStorage.setItem('jejak.bahasa.v1', v); } catch (e) {} }, bahasa);
     if (sebelum) await ctx.addInitScript(sebelum);
     const p = await ctx.newPage();

@@ -77,7 +77,7 @@ for f in test.js test-ar.js test-latihan.js test-ekspresi.js \
 done
 ```
 
-Keadaan sekarang: **841 uji, 0 gagal.**
+Keadaan sekarang: **939 uji, 0 gagal.**
 
 | Berkas uji | Cakupan | Lolos |
 |---|---|---|
@@ -91,7 +91,7 @@ Keadaan sekarang: **841 uji, 0 gagal.**
 | `test-kartu.js` | Kartu lapangan: Modul 2 → Panel Guru | 59 |
 | `test-bahasa.js` | Pemilih bahasa, kelengkapan kamus, Modul 1 & 2 dalam en/zh/ko | 133 |
 | `test-revisi.js` | Tebak Model (M2), tulis-dulu · batas 3× · kunci guru · Periksa teman (M4), kalimat prinsip | 80 |
-| `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4 | 161 |
+| `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4 + sesi Modul 2 | 259 |
 
 **Setiap perubahan wajib menjalankan kesebelasnya**, bukan hanya yang terkait. Sudah beberapa
 kali perubahan di satu modul merusak modul lain.
@@ -233,6 +233,16 @@ ke tulis) → refleksi. Susun/BOS: info → [pilih] → pilih kartu → susun di
 `5n + 2n + 4`; jawaban keliru dijawab "Coba susun di meja…". Langkah ber-`kunciMisi` memakai
 `MI.kunci`/`btnBukaKunci` lama; langkah pilih memakai batas sesi dengan kode yang sama (GURU + nomor
 misi). Urutan pilihan diacak **tetap** per misi (pilihan disimpan sebagai nomor urut).
+
+**Sesi Modul 2:** satu ekspedisi = satu sesi (`jejak.sesi.m2.v1`). info (penghitung 20 menit dipinjam ke
+bilah atas lewat `pinjamAtas`) → pilih bangun → tulis dugaan K (belum dinilai) → pindai (sesi mengisi
+`#inTebak`, menekan `btnTebak`, lalu `btnLock`; salah → "Perbaiki" ke dugaan) → [jelaskan beda, bila 3×
+keliru] → model → ukur p → ukur l (`btnCheck`; salah → ukur p) → hitung K (`btnK`) → pilih benda lain →
+rumus benda lain (`tebakCocok`, tanpa pindai) → refleksi → [soal buatan sendiri, bisa dilewati] → kartu hasil.
+Tanpa kunci guru. Gambar papan tidak disimpan: setelah muat ulang, langkah sesudah pindai mengembalikan
+siswa ke pindai (`jaga()`), angka yang sudah ditulis tetap ada. Langkah ber-`lewatiBila` (dugaan saat
+`?tebak=0`, jelaskan) tidak ikut dihitung di "Langkah x dari y". `perbaikiKe` boleh berupa fungsi.
+Uji lama Modul 2 (`test-ar.js`, `test-kartu.js`, `test-bahasa.js`) memasang `JEJAK_KLASIK`.
 
 **Arah latihan Modul 4 ditentukan misi, bukan dipilih siswa.** Kalau boleh memilih, hampir
 semua siswa bertahan di arah "kamera membaca → aku menulis". Arah sebaliknya justru yang

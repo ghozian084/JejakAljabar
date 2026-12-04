@@ -343,6 +343,8 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
   border:1px solid var(--line)}
 .sesi-bar > i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .45s ease}
 .sesi-hitung{font-size:13px;font-weight:700;color:var(--ink-soft);min-width:38px;text-align:right}
+.sesi-atasalat{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.sesi-atasalat:empty{display:none}
 
 /* --- badan: pemandu di kiri, langkah di kanan --- */
 .sesi-badan{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -452,6 +454,8 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
 /* --- HP: Satu kecil di atas, balon di bawahnya --- */
 @media (max-width:760px){
   body.sesi-buka .toastwrap{top:auto;bottom:168px}
+  /* layar sempit: cukup satu kabar terakhir, supaya langkahnya tidak tertutup */
+  body.sesi-buka .toastwrap > :not(:last-child){display:none}
   .sesi-badan{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
   .sesi-pemandu{position:static;gap:6px}
   .sesi-satu{width:76px}
@@ -460,6 +464,8 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
   .sesi-atas{padding:8px 10px;gap:8px}
   .sesi-keluar span:last-child{display:none}
   .sesi-keluar{min-width:44px}
+  .sesi-atas{flex-wrap:wrap}
+  .sesi-atasalat{order:5;flex-basis:100%;justify-content:flex-end}
   .sesi-bawah-dalam{gap:10px}
   .sesi-tombol{width:100%}
   .sesi-utama{flex:1}
@@ -752,8 +758,11 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
      { id, jenis, judul, teks, gambar,
        pinjam:[id…], masuk(p), tinggal(p),
        periksa(p) → { status:"benar"|"salah"|"belum", pesan, petunjuk },
-       petunjuk:[petunjuk 1, petunjuk 2], xp, batas, perbaikiKe:"id",
+       petunjuk:[petunjuk 1, petunjuk 2], xp, batas,
+       perbaikiKe:"id" atau fungsi(p) → "id",
+       lewatiBila(p) → true bila langkah tidak berlaku (dilompati),
        lewati:"label tombol lewati" }
+   def.pinjamAtas:[id…] meminjam alat ke bilah atas sepanjang sesi.
    Jenis: info · pilih · susun · ketik · pindai · ukur · refleksi.
 
    Penyimpanan: satu kunci per modul, dibungkus try/catch. Bila
@@ -1185,6 +1194,14 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
     q(".sesi-judulsesi").innerHTML = def.judul;
     document.body.appendChild(akar);
     document.body.classList.add("sesi-buka");
+    /* def.pinjamAtas: alat yang menemani sepanjang sesi (mis. penghitung
+       waktu Modul 2), dipinjam ke bilah atas dan dikembalikan saat tutup. */
+    var dipinjamAtas = [];
+    if(def.pinjamAtas){
+      var wa = el("div", "sesi-atasalat");
+      q(".sesi-atas").insertBefore(wa, q(".sesi-hitung"));
+      dipinjamAtas = pinjam(def.pinjamAtas, wa);
+    }
 
     function simpan(){
       var d = statusSimpan(def.kunci);
@@ -1206,6 +1223,13 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       var b = batasLangkah(L);
       return !!(b && !r.selesai && r.salah - r.dibuka * b >= b);
     }
+    /* perbaikiKe: nama langkah, atau fungsi(p) yang menentukannya saat itu. */
+    function indeksPerbaiki(L){
+      var id = typeof L.perbaikiKe === "function" ? L.perbaikiKe(pemain) : L.perbaikiKe;
+      var k = -1;
+      if(id) LANGKAH.forEach(function(x, j){ if(x.id === id) k = j; });
+      return k;
+    }
     function bersihkanStatus(){
       if(tahap === "salah" || tahap === "belum"){ tahap = "jawab"; aturBawah(); }
     }
@@ -1220,7 +1244,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       if(tahap === "akhir"){ utama.textContent = def.tombolAkhir || "Selesai"; return; }
       if(tahap === "kunci"){ utama.textContent = "Buka kunci"; return; }
       if(tahap === "benar" || r.selesai){ utama.textContent = "Lanjut"; return; }
-      if(tahap === "salah"){ utama.textContent = L.perbaikiKe ? "Perbaiki" : "Coba lagi"; return; }
+      if(tahap === "salah"){ utama.textContent = indeksPerbaiki(L) >= 0 ? "Perbaiki" : "Coba lagi"; return; }
       utama.textContent = L.tombol || JENIS[L.jenis].tombol || "Periksa";
       if(L.lewati){ lewati.textContent = L.lewati; lewati.classList.remove("hide"); }
     }
@@ -1240,7 +1264,11 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       isi.className = "sesi-isi " + (arah < 0 ? "masuk-kiri" : "masuk");
       void isi.offsetWidth;
       var kepala = el("div", "sesi-kepala");
-      kepala.appendChild(el("div", "sesi-nomor", "Langkah " + (S.i + 1) + " dari " + LANGKAH.length));
+      /* Langkah yang sedang tidak berlaku (lewatiBila) tidak ikut dihitung,
+         supaya nomornya tidak melompat. */
+      var tampak = LANGKAH.filter(function(x){ return x === L || !x.lewatiBila || !x.lewatiBila(pemain); });
+      var ke = tampak.indexOf(L);
+      kepala.appendChild(el("div", "sesi-nomor", "Langkah " + (ke + 1) + " dari " + tampak.length));
       if(L.judul) kepala.appendChild(el("h2", "sesi-judul", L.judul));
       isi.appendChild(kepala);
       if(L.teks) isi.appendChild(el("div", "sesi-teks", typeof L.teks === "function" ? L.teks(pemain) : L.teks));
@@ -1258,10 +1286,10 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
         wp.addEventListener("click", function(e){ if(e.target.closest("button, input, select")) bersihkanStatus(); });
       }
       if(L.masuk) L.masuk(pemain, r);
-      var persen = Math.round(100 * S.i / LANGKAH.length);
+      var persen = Math.round(100 * ke / tampak.length);
       q(".sesi-bar > i").style.width = persen + "%";
       q(".sesi-bar").setAttribute("aria-valuenow", persen);
-      q(".sesi-hitung").textContent = (S.i + 1) + "/" + LANGKAH.length;
+      q(".sesi-hitung").textContent = (ke + 1) + "/" + tampak.length;
       if(L.satu) satu(L.satu.eksp || "netral", typeof L.satu.teks === "function" ? L.satu.teks(pemain) : L.satu.teks);
       else if(arah !== 0) satu("netral", L.bisik || kata("langkah"));
       if(terkunci()){ tahap = "kunci"; tampilKunci(); }
@@ -1302,8 +1330,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       if(!ok){ if(out) out.textContent = "✗ Kode guru belum tepat."; return; }
       r.dibuka++;
       tahap = "jawab"; simpan();
-      var ke = -1;
-      if(L.perbaikiKe) LANGKAH.forEach(function(x, j){ if(x.id === L.perbaikiKe) ke = j; });
+      var ke = indeksPerbaiki(L);
       if(ke >= 0){ catatan(LANGKAH[ke]).selesai = false; tampil(ke, -1); }
       satu("semangat", "Kunci terbuka. Pakai hasil diskusi kelompokmu — kamu pasti bisa.");
       aturBawah();
@@ -1368,8 +1395,14 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       }
     }
 
+    /* L.lewatiBila(p) → true: langkah itu tidak berlaku saat ini (mis. opsi
+       guru mematikannya), dilompati ke depan dan dihitung selesai. */
     function lanjutKe(){
-      if(S.i < LANGKAH.length - 1){ tampil(S.i + 1, 1); return; }
+      var j = S.i + 1;
+      while(j < LANGKAH.length && LANGKAH[j].lewatiBila && LANGKAH[j].lewatiBila(pemain)){
+        catatan(LANGKAH[j]).selesai = true; j++;
+      }
+      if(j < LANGKAH.length){ tampil(j, 1); return; }
       akhir();
     }
 
@@ -1419,8 +1452,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       if(tahap === "benar" || r.selesai){ lanjutKe(); return; }
       if(tahap === "salah"){
         if(L.perbaikiKe){
-          var k = -1;
-          LANGKAH.forEach(function(x, j){ if(x.id === L.perbaikiKe) k = j; });
+          var k = indeksPerbaiki(L);
           if(k >= 0){
             var rk = catatan(LANGKAH[k]);
             rk.selesai = false;
@@ -1457,6 +1489,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
 
     function tutup(diam){
       tinggalkan();
+      kembalikan(dipinjamAtas); dipinjamAtas = [];
       if(akar.parentNode) akar.parentNode.removeChild(akar);
       document.body.classList.remove("sesi-buka");
       if(kini === pemain) kini = null;

@@ -8,6 +8,8 @@ const BASE = "file://" + __dirname + "/";
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
   const page = await browser.newPage({ viewport: { width: 820, height: 1200 } });
+  /* Uji ini memeriksa Tampilan klasik (alur lama); sesi terpandu diuji di test-sesi.js. */
+  await page.addInitScript(() => { window.JEJAK_KLASIK = true; });
   const errs = [];
   page.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -184,6 +186,7 @@ const BASE = "file://" + __dirname + "/";
   {
     const ctxS = await browser.newContext({ viewport: { width: 820, height: 1200 } });
     const q = await ctxS.newPage();
+    await q.addInitScript(() => { window.JEJAK_KLASIK = true; });
     q.on('pageerror', e => errs.push('SOAL PAGEERROR: ' + e.message));
     await q.goto(BASE + 'ar-ukur.html'); await q.waitForTimeout(300);
     const redup = () => q.$eval('#cSoal', e => e.classList.contains('dim'));
@@ -287,6 +290,7 @@ const BASE = "file://" + __dirname + "/";
   // Jam palsu Playwright: 20 menit diuji tanpa menunggu 20 menit sungguhan.
   const ctxW = await browser.newContext({ viewport: { width: 820, height: 1000 } });
   const w = await ctxW.newPage();
+  await w.addInitScript(() => { window.JEJAK_KLASIK = true; });
   w.on('pageerror', e => errs.push('WAKTU PAGEERROR: ' + e.message));
   await w.clock.install({ time: new Date('2026-10-05T08:00:00+07:00') });
   await w.goto(BASE + 'ar-ukur.html'); await w.waitForTimeout(300);
@@ -330,6 +334,7 @@ const BASE = "file://" + __dirname + "/";
   // penyimpanan diblokir: penghitung tetap jalan, hanya tanpa ingatan
   const ctxB = await browser.newContext();
   const wb = await ctxB.newPage(); const eb = [];
+  await wb.addInitScript(() => { window.JEJAK_KLASIK = true; });
   wb.on('pageerror', e => eb.push(e.message));
   await wb.addInitScript(() => {
     const tolak = () => { throw new DOMException('diblokir', 'SecurityError'); };
