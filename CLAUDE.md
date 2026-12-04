@@ -77,7 +77,7 @@ for f in test.js test-ar.js test-latihan.js test-ekspresi.js \
 done
 ```
 
-Keadaan sekarang: **939 uji, 0 gagal.**
+Keadaan sekarang: **1007 uji, 0 gagal.**
 
 | Berkas uji | Cakupan | Lolos |
 |---|---|---|
@@ -91,7 +91,7 @@ Keadaan sekarang: **939 uji, 0 gagal.**
 | `test-kartu.js` | Kartu lapangan: Modul 2 → Panel Guru | 59 |
 | `test-bahasa.js` | Pemilih bahasa, kelengkapan kamus, Modul 1 & 2 dalam en/zh/ko | 133 |
 | `test-revisi.js` | Tebak Model (M2), tulis-dulu · batas 3× · kunci guru · Periksa teman (M4), kalimat prinsip | 80 |
-| `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4 + sesi Modul 2 | 259 |
+| `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4, 2, dan 1 | 327 |
 
 **Setiap perubahan wajib menjalankan kesebelasnya**, bukan hanya yang terkait. Sudah beberapa
 kali perubahan di satu modul merusak modul lain.
@@ -223,7 +223,7 @@ satu kunci `jejak.klasik.v1` untuk semua modul, tautan `?klasik=1/0`, `window.JE
 untuk uji. Kunci guru: Modul 4 tetap `GURU1–8`; Modul 1 batas 3× per langkah + `GURU` + nomor
 pos; Modul 2 tanpa kunci (mengunci pengukuran mendorong menebak).
 
-**Uji lama memeriksa Tampilan klasik.** `test-ekspresi.js`, `test-revisi.js`, `test-huruf.js` memasang
+**Uji lama memeriksa Tampilan klasik.** `test.js`, `test-ekspresi.js`, `test-revisi.js`, `test-huruf.js` memasang
 `window.JEJAK_KLASIK = true` lewat `addInitScript`; sesi terpandu diuji di `test-sesi.js`.
 
 **Sesi Modul 4:** satu misi = satu sesi (`sesiMisi(i)`). Baca: info → [pilih miskonsepsi] → susun di
@@ -243,6 +243,20 @@ Tanpa kunci guru. Gambar papan tidak disimpan: setelah muat ulang, langkah sesud
 siswa ke pindai (`jaga()`), angka yang sudah ditulis tetap ada. Langkah ber-`lewatiBila` (dugaan saat
 `?tebak=0`, jelaskan) tidak ikut dihitung di "Langkah x dari y". `perbaikiKe` boleh berupa fungsi.
 Uji lama Modul 2 (`test-ar.js`, `test-kartu.js`, `test-bahasa.js`) memasang `JEJAK_KLASIK`.
+
+**Sesi Modul 1:** empat sesi (`jejak.sesi.m1.v1`, logika di skrip terakhir `partC.html`), dibuka berurutan
+(atau semua lewat "Buka semua pos"). s1 Pos 1 · Memberi nama: 1.1 → buka kotak (`#keranjang` dipinjam) →
+1.3 → pilih "huruf bernilai tunggal?" → 1.4 (refleksi, dinilai `CHECK.q14`). s2 Pos 1 · Menyusun ekspresi:
+susun keping (3 kotak + 4 ikan satuan; `7n` → uji angka, tanpa kode M) → 1.2 (keranjang dipinjam) → 1.5 →
+refleksi. s3 Pos 2: neraca (`#neracaAlat` dipinjam; Satu bereaksi pada miringnya di balon DAN di
+`#reaksiSatu` di bawah neraca) → pilih "kenapa sah?" → 2.2 → rumus terbalik → refleksi. s4 Pos 3: klaim Budi
+(gelembung `.sesi-budi`, Budi ≠ Satu) → pilih bantahan → debat (`#chat` dipinjam; tombol utama "Kirim ke Budi"
+memanggil `budiSend`) × 2 topik → refleksi. Semua isian lama diperiksa `CHECK.*` lewat `lama()`, jadi kode M,
+LOG, Lembar Kerja, XP, dan lencana tetap dicatat modul. Batas 3× per langkah (debat tanpa batas); kode guru
+GURU1 (s1, s2), GURU2 (s3), GURU3 (s4). Pos 4 tetap halaman biasa (tombol "Peta Miskonsepsi, Lembar Kerja &
+Panel Guru"); opsi "Tampilan klasik" ada di kartu "Ringkasan siswa ini" Pos 4. Isi `#sesiDaftar` ditulis skrip
+hanya saat sesi aktif — `test-bahasa.js` menolak teks Indonesia tersembunyi di bahasa lain. Tautan
+`#panelGuru` tidak membuka sesi yang tersimpan.
 
 **Arah latihan Modul 4 ditentukan misi, bukan dipilih siswa.** Kalau boleh memilih, hampir
 semua siswa bertahan di arah "kamera membaca → aku menulis". Arah sebaliknya justru yang

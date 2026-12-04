@@ -10,6 +10,7 @@ const BASE = "file://" + __dirname + "/";
 
   // ---------- MODUL 1 ----------
   const p1 = await b.newPage(); const e1=[];
+  await p1.addInitScript(() => { window.JEJAK_KLASIK = true; });   // alur lama; sesi diuji di test-sesi.js
   p1.on('pageerror', e => e1.push(e.message));
   await p1.goto(BASE + 'jejak-aljabar.html'); await p1.waitForTimeout(500);
   await p1.fill('#q11','p'); await p1.click('[data-check="q11"]'); await p1.waitForTimeout(200);
@@ -32,6 +33,7 @@ const BASE = "file://" + __dirname + "/";
 
   // ---------- MODUL 3 ----------
   const p3 = await b.newPage(); const e3=[];
+  await p3.addInitScript(() => { window.JEJAK_KLASIK = true; });   // alur lama; sesi diuji di test-sesi.js
   p3.on('pageerror', e => e3.push(e.message));
   await p3.goto(BASE + 'latihan.html'); await p3.waitForTimeout(500);
   // cari soal bertipe ekspresi (bukan pilih/num) lalu jawab dengan huruf lain

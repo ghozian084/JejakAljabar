@@ -27,6 +27,11 @@
     </div>
   </div>
 
+  <!-- Sesi terpandu (hanya bahasa Indonesia, di luar Tampilan klasik):
+       Pos 1–3 dikerjakan sebagai empat sesi pendek. Isinya ditulis skrip hanya
+       saat sesi aktif, supaya tidak ada teks Indonesia tersembunyi di bahasa lain. -->
+  <div class="sesidaftar" id="sesiDaftar"></div>
+
   <div class="restore hide" id="restoreBar">
     <span id="restoreTxt"></span>
     <button class="act ghost small" id="btnMulaiBaru" data-t>Mulai dari awal</button>
@@ -90,7 +95,7 @@
       <p class="ctx" data-t>Selain kotak, ada juga <b>ikan satuan</b> — ikan yang dijual sendiri-sendiri di luar kotak,
         jadi jumlahnya sudah terhitung sejak awal. Ubah jumlahnya, lalu tulis ekspresi untuk
         <b>total ikan</b> yang kamu bawa pulang.</p>
-      <div class="basket">
+      <div class="basket" id="keranjang">
         <div class="tray" id="tray"></div>
         <div class="legend">
           <span data-t><i style="background:#c1740c"></i>kotak tersegel — isi belum diketahui</span>
@@ -189,6 +194,7 @@
       <p class="ctx" data-t>Kamu membeli 3 kotak dan 2 ikan satuan. Setelah semuanya dihitung di rumah,
         ternyata ada 26 ekor. Buat <span class="math">n</span> sendirian di satu sisi.</p>
 
+      <div id="neracaAlat">
       <div class="scalebox">
         <svg data-t-attr="aria-label" class="scale" viewBox="0 0 400 190" aria-label="neraca kesetaraan">
           <line x1="200" y1="60" x2="200" y2="160" stroke="#8a7f6c" stroke-width="7" stroke-linecap="round"/>
@@ -223,6 +229,7 @@
         <span style="font-size:12.5px;color:var(--ink-soft)" data-t>Target: <span class="math">n</span> sendirian di ruas kiri.</span>
       </div>
       <div class="oplog" id="oplog"></div>
+      </div>
       <div class="fb" id="fb-scale"></div>
     </div>
 
@@ -268,16 +275,16 @@
 
       <div class="chat" id="chat"></div>
 
-      <div class="budimeter">
+      <div class="budimeter" id="budiMeter">
         <span data-t>Keyakinan Budi:</span>
         <span class="pips" id="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
         <span id="budistate">masih keras kepala</span>
       </div>
 
-      <div class="row">
+      <div class="row" id="budiTulis">
         <textarea id="budiIn" data-t-attr="placeholder" placeholder="Tulis argumenmu untuk Budi…" style="flex:1;min-width:210px;min-height:64px"></textarea>
       </div>
-      <div class="row">
+      <div class="row" id="budiTombol">
         <button class="act" id="budiSend" data-t>Kirim ke Budi</button>
         <button class="act ghost small" id="budiHint" data-t>Aku butuh petunjuk</button>
         <button class="act ghost small" id="budiReset" data-t>↺ Ulangi debat</button>
@@ -367,6 +374,12 @@
       <h3 data-t>Ringkasan siswa ini</h3>
       <div id="teacherPanel" style="font-size:14px;line-height:1.75"></div>
       <div class="row"><button class="act ghost small" id="resetAll" data-t>↺ Hapus semua jawaban</button></div>
+      <div class="opsiklasik noprint">
+        <label><input type="checkbox" id="optKlasik"> <span data-t>Tampilan klasik</span></label>
+        <p class="ctx" data-t>Bila aktif, Pos 1–3 dikerjakan dengan alur lama — semua kegiatan dalam satu halaman.
+          Berlaku untuk semua modul di perangkat ini; bisa juga lewat tautan <b>?klasik=1</b>
+          (aktif) atau <b>?klasik=0</b> (sesi terpandu). Sesi terpandu hanya tersedia dalam bahasa Indonesia.</p>
+      </div>
     </div>
 
     <div class="card">
