@@ -111,3 +111,54 @@ Seluruh suite: **1140 uji, 0 gagal** (13 berkas, termasuk `test-lomba.js` 103 da
     strukturnya yang tidak"; mengganti ke x tetap berarti menyalahi kartu cetak.
 11. **Fase 4 tanpa komit kode**: sesi sudah ada dan lolos uji; membangun ulang berarti mengganti kode yang
     sudah teruji (bertentangan dengan "dipakai ulang, bukan ditulis ulang").
+
+---
+
+# RINGKASAN AKHIR
+
+## 1. Arsip
+- Branch **`arsip/versi-sempurna`** @ `10f81b0` — sudah di-push.
+- Tag **`v-sempurna-2026-12`** @ `10f81b0` — dibuat lokal; **push ditolak proksi (403)**. Pasang dari komputer
+  sendiri: `git fetch origin arsip/versi-sempurna && git tag v-sempurna-2026-12 origin/arsip/versi-sempurna && git push origin v-sempurna-2026-12`.
+- Production saat diarsip: `dpl_3LLdAeAYpr2jsZQqvPxRXYhVvN65` (main @ `10f81b0`). Cara pemulihan: `ARSIP.md`.
+
+## 2. Tautan eksternal
+Lihat tabel Fase 2: `api.anthropic.com` (Budi, dimatikan), Web Share → WhatsApp (diganti **Salin kode**),
+foto `blob:` `target=_blank` di Panel Guru (tanpa tab baru), ajakan WhatsApp di teks (versi lomba).
+Tidak ada wa.me, Instagram, tautan profil, CDN, atau font luar.
+
+## 3. Fitur Fase 3
+Kelimanya **sudah ada** dan kini punya uji eksplisit luring (`test-naskah.js`, 28/28). Satu teks diselaraskan
+(catatan "Uji ulang" Modul 2).
+
+## 4. Sesi terpandu
+Modul 4 **berhasil** · Modul 2 **berhasil** · Modul 1 **berhasil** (sudah dibangun di PR #7, diaudit di sini).
+
+## 5. Uji Fase 5
+Semua butir **lulus** (360/1366 px, luring + service worker, tanpa tautan luar, mode cadangan di setiap
+`pindai`, Tampilan klasik, muat ulang, petunjuk tanpa jawaban, console bersih). **1140 uji, 0 gagal.**
+
+## 6. Keputusan ambigu
+Nomor 1–11 di atas (tag, config hilang → lomba aktif, SW dari config.js, Salin kode + Panel Guru membaca
+kode, teks KODE JEJAK guru dibiarkan, kalimat Modul 2 di menu diubah, isian nama tidak memblokir, empat aspek
+diterjemahkan, uji lama disesuaikan, huruf pilihan M4 mengikuti pilihan siswa, Fase 4 tanpa komit kode).
+
+## 7. Pratinjau & production
+- **Preview (bukan production)**, dibangun otomatis oleh Vercel dari `lomba/betc-2026`:
+  https://jejak-aljabar-byehi88ep-ghozis-projects-ae24431a.vercel.app
+  (dilindungi Vercel Authentication; deployment `dpl_Aeb9jkjohUHDycxr8DhvMHtE1TuZ`. Komit terakhir branch
+  akan memicu pratinjau baru dengan URL lain — lihat dasbor Vercel → Deployments → branch `lomba/betc-2026`.)
+- Vercel CLI tidak terpasang di lingkungan kerja; tidak ada deploy production yang dilakukan.
+- **Deploy ke production** (pilih salah satu, setelah membaca laporan ini):
+  ```bash
+  # A. lewat Git (disarankan): gabungkan ke main → Vercel membangun production otomatis
+  git checkout main && git pull && git merge --no-ff lomba/betc-2026 && git push origin main
+
+  # B. lewat Vercel CLI dari folder proyek (tanpa menyentuh main)
+  npm i -g vercel && vercel link && vercel --prod
+
+  # C. promosikan pratinjau yang sudah dicek
+  vercel promote <URL-pratinjau>
+  ```
+- Setelah production: buka situs sekali dalam keadaan daring (service worker memasang cache), lalu uji
+  luring dengan mode pesawat.

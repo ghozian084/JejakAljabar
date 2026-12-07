@@ -11,7 +11,7 @@
 
    Uji boleh menimpa lewat window.JEJAK_LOMBA (true/false) sebelum berkas
    ini dimuat. Bila berkas ini hilang, halaman menganggap mode lomba
-   AKTIF (pilihan paling aman): lihat fungsi lomba() di tiap halaman.
+   AKTIF (pilihan paling aman): lihat fungsi modeLomba() di halaman.
    ===================================================================== */
 const MODE_LOMBA = true;
 
