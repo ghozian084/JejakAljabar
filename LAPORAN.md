@@ -60,3 +60,54 @@ Semua fitur **sudah ada** (dibuat pada revisi sebelumnya, PR #6 dan #7). Fase in
 | 3 | M4 "Kamera membaca": tulis dulu lalu pindai; petunjuk "Jumlah kotak di ekspresimu belum sama dengan di meja"; batas 3× Periksa; dibuka guru (GURU + nomor misi) | **sudah ada** | N3 (6 uji) + `test-revisi.js` |
 | 4 | M1 Pos 4 Peta Miskonsepsi + Panel Guru | **sudah ada** | N4 (3 uji) + `test.js` |
 | 5 | M1 Pos 3 Debat Budi luring, tanpa jawaban akhir | **sudah ada** | N5 (5 uji); mode model bahasa dimatikan di mode lomba (Fase 2) |
+
+## Fase 4 — sesi terpandu
+
+Kerangka `sesi.js` + `sesi.css` dan sesi ketiga modul **sudah dibuat** pada PR #7 (Fase 1–4 sebelumnya:
+komit `07f8ab1`, `cde6ffd`, `e1362e3`, `54ec101`). Fase ini mengaudit isinya terhadap spesifikasi —
+tidak ada kode yang perlu diubah, jadi tidak ada komit per modul.
+
+| Butir spesifikasi | Status |
+|---|---|
+| Satu langkah per layar, bilah progres, "Periksa" lalu "Lanjut" | ada |
+| Satu: ikan SVG orisinal, 4 ekspresi (netral, semangat, berpikir, bangga); kiri + balon di desktop, kecil di atas di HP | ada (diperiksa lewat tangkapan layar 1366 & 360 px) |
+| Bank kalimat acak: pembuka, benar, salah ke-1, salah ke-2, pulih (pujian terbesar), selesai | ada (`Sesi.KATA`, + `lanjut`, `habis`) |
+| Jenis langkah info, pilih, susun, ketik, pindai, ukur, refleksi | ada (`sesi-contoh.html` memperlihatkan ketujuhnya) |
+| Petunjuk bertingkat tanpa jawaban; XP terbesar untuk memperbaiki | ada (`xpPulih`) |
+| Struktur sesi sebagai data; progres di localStorage dengan try/catch | ada (`jejak.sesi.<modul>.v1`) |
+| Toggle "Tampilan klasik" di panel guru | ada (`jejak.klasik.v1`, `?klasik=1/0`) |
+| **Modul 4**: 5–7 langkah per misi | **ada** — misi 1–8: 5, 5, 5, 6, 5, 5, 6, 6 langkah |
+| M4 `pilih` "2x + x" (3x / 2xx / 3x² / 2x) dan "5x + 2x + 4" (7x + 4 / 11x / 11 / 7x); keliru → ajakan membuktikan dengan kartu | **ada** (misi 4 dan 7). Lihat keputusan 10. |
+| M4 dua misi terakhir "Periksa teman" (kamera hanya lewat "Minta penengah") | ada (misi 7 & 8) |
+| **Modul 2**: info → bangun → dugaan K → pindai → [petunjuk] → ukur p → ukur l → hitung K → rumus benda lain → refleksi → kartu | **ada**, dengan tambahan langkah "model" (perbandingan dugaan vs kamera), "pilih benda lain", dan soal buatan sendiri (bisa dilewati) |
+| **Modul 1**: Pos 1 memberi nama, Pos 2 neraca (Satu bereaksi saat neraca miring), Pos 3 debat Budi (Budi tokoh terpisah) | **ada** (4 sesi: Pos 1 dibagi dua) |
+
+Status per modul: **Modul 4 berhasil · Modul 2 berhasil · Modul 1 berhasil** — tidak ada modul yang
+dikembalikan ke tampilan lama.
+
+## Fase 5 — uji mandiri
+
+Peramban tanpa layar: Chromium + Playwright bawaan lingkungan. Peladen lokal: `python3 -m http.server`
+(dijalankan oleh `test-lomba.js`).
+
+| Butir | Hasil | Bukti |
+|---|---|---|
+| Lebar 360 px dan 1366 px | **lulus** | `test-sesi.js` (sesi di 360/1366), `test-lomba.js` (langkah pindai M4 di 360 px tanpa geser samping; M2 di 360 & 1366), tangkapan layar menu & sesi |
+| Mode luring (service worker aktif, jaringan dimatikan) | **lulus** | `test-lomba.js`: SW terpasang setelah kunjungan pertama, semua halaman di cache, 5 halaman terbuka dengan `setOffline(true)`, simulasi M2 & M4 berjalan; `test-naskah.js` seluruhnya luring |
+| Tidak ada tautan eksternal yang bisa diklik | **lulus** | `test-lomba.js`: semua `a[href]` di 6 halaman asal-sama, tanpa `target=_blank`, tanpa permintaan jaringan ke luar; penjaga klik + `window.open` diuji |
+| Mode cadangan simulasi/unggah/manual di semua langkah `pindai` | **lulus** | `test-lomba.js`: 8 misi M4 (misi 7–8: hitung manual + Minta penengah) dan sesi M2 (unggah foto polos → kerangka bantu manual; simulasi). Modul 1 tidak punya langkah pindai. |
+| Toggle "Tampilan klasik" tidak error | **lulus** | `test-sesi.js` (M1, M2, M4: centang, `?klasik=1/0`) |
+| Muat ulang di tengah sesi → progres kembali | **lulus** | `test-sesi.js` (ketiga modul + kunci guru) |
+| Petunjuk tidak pernah menampilkan jawaban benar | **lulus** | `test-lomba.js` (sapuan semua langkah `pilih` M4 + bank kalimat Satu), `test-sesi.js`, `test-naskah.js`, `test-revisi.js` |
+| Console bebas error | **lulus** | setiap berkas uji mencatat `pageerror` + `console.error`; 0 di semua halaman |
+
+Seluruh suite: **1140 uji, 0 gagal** (13 berkas, termasuk `test-lomba.js` 103 dan `test-naskah.js` 28).
+
+### Keputusan ambigu tambahan
+
+10. **Huruf pada pilihan M4**: spesifikasi menulis "2x + x"; media memakai huruf yang **dipilih siswa**
+    (bawaan `n`, sesuai kartu "kotak n"). Jadi pilihan tampil sebagai "2n + n" (3n / 2nn / 3n² / 2n) dan
+    berubah menjadi "2x + x" bila siswa memilih huruf x. Dipertahankan karena aturan media "huruf itu bebas,
+    strukturnya yang tidak"; mengganti ke x tetap berarti menyalahi kartu cetak.
+11. **Fase 4 tanpa komit kode**: sesi sudah ada dan lolos uji; membangun ulang berarti mengganti kode yang
+    sudah teruji (bertentangan dengan "dipakai ulang, bukan ditulis ulang").

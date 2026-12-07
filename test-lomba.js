@@ -168,6 +168,73 @@ const HALAMAN = ['index.html', 'jejak-aljabar.html', 'ar-ukur.html', 'latihan.ht
     await ctx.close();
   }
 
+
+  // ================= Fase 5: mode cadangan di setiap langkah pindai (360 px) =================
+  // PNG polos tanpa bangun — dipinjam dari test-revisi.js agar tidak ada dua salinan
+  const PNG_POLOS = Buffer.from(fs.readFileSync(__dirname + '/test-revisi.js', 'utf8')
+    .match(/PNG_POLOS = Buffer\.from\(\s*'([^']+)'/)[1], 'base64');
+  for (let k = 0; k < 8; k++) {
+    const ctx = await b.newContext({ viewport: { width: 360, height: 760 } });
+    const p = await ctx.newPage(); const errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await p.goto(BASE + 'ar-ekspresi.html'); await p.waitForTimeout(300);
+    await p.evaluate(k => { MI.i = k; terapkanMisi(); Sesi.mulai(sesiMisi(k), { baru: true }); Sesi.kini().ke('pindai'); }, k);
+    await p.waitForTimeout(250);
+    const v = async s => (await p.$(s)) ? await p.isVisible(s) : false;
+    const teman = k >= 6;
+    const ok = teman
+      ? (await v('[data-adj="sq:1"]')) && (await v('#btnPenengah')) && !(await v('#btnSim'))
+      : (await v('#btnSim')) && (await v('#btnFile')) && (await v('[data-adj="sq:1"]'));
+    rec('M4 misi ' + (k + 1) + ' (sesi, 360 px): langkah pindai memuat ' +
+        (teman ? 'hitung manual + Minta penengah (Periksa teman)' : 'simulasi + unggah foto + hitung manual'), ok);
+    if (!teman) {
+      await p.setInputFiles('#file', { name: 'polos.png', mimeType: 'image/png', buffer: PNG_POLOS }); await p.waitForTimeout(300);
+      await p.click('#btnSim'); await p.waitForTimeout(200);
+    }
+    const lebar = await p.evaluate(() => document.documentElement.scrollWidth);
+    rec('M4 misi ' + (k + 1) + ': unggah/simulasi tanpa error, tanpa geser samping', errs.length === 0 && lebar <= 362,
+        errs.join('|').slice(0, 80) + ' lebar=' + lebar);
+    await ctx.close();
+  }
+  for (const w of [360, 1366]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: 800 } });
+    const p = await ctx.newPage(); const errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await p.goto(BASE + 'ar-ukur.html'); await p.waitForTimeout(300);
+    await p.click('#btnSesi'); await p.waitForTimeout(250);
+    await p.evaluate(() => Sesi.kini().ke('pindai')); await p.waitForTimeout(250);
+    rec('M2 sesi (' + w + ' px): langkah pindai memuat simulasi + unggah foto', (await p.isVisible('#btnSim')) && (await p.isVisible('#btnFile')));
+    await p.setInputFiles('#file', { name: 'polos.png', mimeType: 'image/png', buffer: PNG_POLOS }); await p.waitForTimeout(300);
+    await p.click('#btnDetect'); await p.waitForTimeout(200);
+    rec('M2 sesi (' + w + ' px): foto tanpa bangun → kerangka bantu manual', (await p.getAttribute('#fb-det', 'class')).includes('hint') &&
+        await p.evaluate(() => !!window.__ar.ST.quad));
+    await p.click('#btnSim'); await p.waitForTimeout(150); await p.click('#btnDetect'); await p.waitForTimeout(150);
+    rec('M2 sesi (' + w + ' px): simulasi + deteksi berjalan, tanpa error', errs.length === 0 && await p.evaluate(() => !!window.__ar.ST.quad),
+        errs.join('|').slice(0, 80));
+    await ctx.close();
+  }
+
+  // ================= Fase 5: petunjuk tidak pernah memuat jawaban benar =================
+  {
+    const p = await b.newPage(); await p.goto(BASE + 'ar-ekspresi.html'); await p.waitForTimeout(300);
+    const bocor = await p.evaluate(() => {
+      const polos = t => String(t).replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+      const out = [];
+      for (let i = 0; i < 8; i++) sesiMisi(i).langkah.forEach(L => {
+        if (L.jenis !== 'pilih' || !L.opsi) return;
+        const opsi = typeof L.opsi === 'function' ? L.opsi() : L.opsi;
+        const benar = opsi.filter(o => o.benar).map(o => polos(o.t));
+        const teks = (L.petunjuk || []).concat(opsi.filter(o => !o.benar).map(o => o.kata || '')).map(polos);
+        benar.forEach(bn => teks.forEach(t => { if (bn.length > 1 && t.includes(bn)) out.push((i + 1) + ':' + L.id + ':' + bn); }));
+      });
+      return out;
+    });
+    rec('M4 sesi: petunjuk & tanggapan pilihan keliru tidak memuat jawaban benar (8 misi)', bocor.length === 0, bocor.join(' '));
+    const kata = await p.evaluate(() => Object.values(Sesi.KATA).flat().filter(t => /=|\d+\s*[a-z]\b/i.test(t)));
+    rec('bank kalimat Satu tidak memuat ekspresi/jawaban', kata.length === 0, kata.join(' | '));
+    await p.close();
+  }
+
   // ================= luring: service worker =================
   const PORT = 8000 + Math.floor(Math.random() * 900);
   const srv = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: __dirname, stdio: 'ignore' });
