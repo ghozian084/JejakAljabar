@@ -63,7 +63,11 @@ const BASE = "file://" + __dirname + "/";
   await m2.click('#btnKartu'); await m2.waitForTimeout(400);
   rec('pratinjau kartu tampil', !(await m2.$eval('#kartuLihat', e => e.classList.contains('hide'))));
   rec('tombol unduh tampil', !(await m2.$eval('#btnKartuUnduh', e => e.classList.contains('hide'))));
-  rec('siswa diingatkan bahwa namanya tidak ikut', (await fbKirim()).includes('tidak memuat namamu'));
+  // Mode lomba (config.js): kartu diserahkan sebagai kode teks, bukan dibagikan ke WhatsApp.
+  rec('mode lomba: siswa diingatkan kodenya membawa hasil ukur, bukan foto', (await fbKirim()).includes('bukan fotomu'));
+  rec('mode lomba: tombol Salin kode tampil, Bagikan tidak', !(await m2.$eval('#btnKartuSalin', e => e.classList.contains('hide'))) &&
+      (await m2.$eval('#btnKartuBagi', e => e.classList.contains('hide'))));
+  rec('mode lomba: kode kartu berawalan KL2-', /^KL2-[0-9A-Z-]+$/.test(await m2.textContent('#kartuKodeBox')));
   const balik = await m2.evaluate(async () => {
     const im = document.getElementById('kartuLihat');
     if (!im.complete) await new Promise(r => im.onload = r);
@@ -252,8 +256,9 @@ const BASE = "file://" + __dirname + "/";
   rec('galeri: kartu yang ukurannya belum cocok tampil paling depan', judul[0] === '✗ ukuran belum cocok', judul.join(' | '));
   rec('setiap status di galeri berlambang dan berkata, bukan warna saja',
       judul.length === 3 && judul.every(t => /^[✓✗—] \S/.test(t)));
-  rec('foto di galeri bisa dibuka utuh', await m1.$$eval('.kkartu a.kfoto', as =>
-      as.length === 3 && as.every(a => a.href.startsWith('blob:') && a.target === '_blank')));
+  // Mode lomba: foto tampil di galeri, tetapi tidak membuka tab baru (pengguna tidak keluar dari media).
+  rec('mode lomba: foto tampil di galeri tanpa membuka tab baru', await m1.$$eval('.kkartu a.kfoto', as =>
+      as.length === 3 && as.every(a => !a.target && !a.getAttribute('href') && a.querySelector('img').src.startsWith('blob:'))));
 
   // seret-lepas
   await m1.click('#btnKartuKosong');

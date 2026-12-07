@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script src="config.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JEJAK ALJABAR — Media Digital Interaktif untuk Penguatan Pemahaman Konsep Aljabar</title>
 <style>
@@ -485,6 +486,7 @@ footer.foot{border-top:1px solid var(--line);margin-top:46px;padding:20px 0 0;fo
 /* Gambar kartu utuh dipotong ke area fotonya saja (kotak 688×516 di x16,y80
    pada kartu 720 px). Persen margin dihitung dari LEBAR, jadi tetap pas. */
 .kfoto{display:block;overflow:hidden;aspect-ratio:688/516;background:var(--stage)}
+.kfoto.kkode{display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:13px}
 .kfoto img{display:block;width:104.651%;margin:-11.628% 0 0 -2.326%}
 .kkartu figcaption{padding:9px 11px;font-size:12.5px;line-height:1.55}
 .kkartu .kket{color:var(--ink-soft);font-size:11.5px}
@@ -1029,7 +1031,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
         <button class="act ghost small" id="budiReset" data-t>↺ Ulangi debat</button>
       </div>
 
-      <details class="aicfg">
+      <details class="aicfg tanpa-lomba">
         <summary><span data-t>Mesin percakapan</span> <span class="badge-ai off" id="aiBadge">MODE OFFLINE</span></summary>
         <div class="body">
           <p style="margin:0 0 8px;flex-basis:100%" data-t>
@@ -1086,7 +1088,8 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
       <div class="fb" id="fb-pdf"></div>
 
       <h3 style="margin-top:22px" data-t>Kirim kode ke gurumu <span class="tag">KODE JEJAK</span></h3>
-      <p class="ctx" data-t>Kode pendek ini merangkum <b>pola</b> pengerjaanmu — bukan nama, bukan jawaban, bukan
+      <p class="ctx hanya-lomba" data-t>Kode pendek ini merangkum <b>pola</b> pengerjaanmu — bukan nama, bukan jawaban, bukan identitas apa pun. Salin kodenya, lalu serahkan ke gurumu supaya gurumu tahu apa yang perlu diulang besok.</p>
+      <p class="ctx tanpa-lomba" data-t>Kode pendek ini merangkum <b>pola</b> pengerjaanmu — bukan nama, bukan jawaban, bukan
         identitas apa pun. Kirimkan ke grup WhatsApp kelas supaya gurumu tahu apa yang perlu diulang besok.</p>
       <div class="row"><button class="act ghost small" id="btnKode" data-t>Buat kode</button>
         <button class="act ghost small" id="btnSalin" data-t>Salin</button></div>
@@ -1143,12 +1146,17 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
 
     <div class="card">
       <h3 id="panelLapangan" data-t>Panel Guru — kartu lapangan <span class="tag">MODUL 2</span></h3>
-      <p class="ctx" data-t>Siswa mengirim <b>kartu hasil</b> Modul 2 ke grup WhatsApp sebagai foto. Simpan gambarnya,
+      <p class="ctx hanya-lomba" data-t>Siswa menyerahkan <b>kode kartu</b> Modul 2 (diawali KL2-). Tempel satu atau banyak kode sekaligus di kotak di bawah, lalu tekan <b>Baca kode kartu</b>. Gambar kartu yang diunduh siswa tetap bisa diseret ke kotak bergaris.</p>
+      <p class="ctx tanpa-lomba" data-t>Siswa mengirim <b>kartu hasil</b> Modul 2 ke grup WhatsApp sebagai foto. Simpan gambarnya,
         lalu seret ke kotak di bawah, pilih berkasnya, atau klik kotaknya dan tempel (Ctrl+V). Datanya dibaca dari
         pita kotak hitam-putih di bawah kartu — tetap terbaca walau WhatsApp memampatkan fotonya.</p>
       <p class="ctx" data-t>Foto siswa <b>tidak disimpan</b> di perangkat ini: begitu halaman ditutup, semuanya hilang.</p>
       <div class="dropzone" id="kartuZona" tabindex="0" data-t data-t-attr="aria-label" aria-label="Seret atau tempel kartu lapangan di sini">
         <b>Seret kartu lapangan ke sini</b>atau klik kotak ini lalu tempel gambarnya
+      </div>
+      <div class="hanya-lomba">
+        <textarea id="kartuKodeIn" data-t-attr="placeholder" placeholder="Tempel kode kartu (KL2-…) di sini" style="min-height:64px"></textarea>
+        <div class="row"><button class="act" id="btnKartuKode" data-t>Baca kode kartu</button></div>
       </div>
       <input type="file" id="kartuBerkas" accept="image/*" multiple class="hide">
       <div class="row">
@@ -1824,6 +1832,13 @@ JEJAK_BHS.tambah({
   "Tempel kode simpan di sini…": "Paste a save code here…",
   "Tempel percakapan WhatsApp di sini…": "Paste the WhatsApp chat here…",
   "Seret atau tempel kartu lapangan di sini": "Drag or paste field cards here",
+  "Kode pendek ini merangkum <b>pola</b> pengerjaanmu — bukan nama, bukan jawaban, bukan identitas apa pun. Salin kodenya, lalu serahkan ke gurumu supaya gurumu tahu apa yang perlu diulang besok.": "This short code sums up the <b>pattern</b> of your work — not your name, not your answers, not any identity at all. Copy the code, then give it to your teacher so they know what to revisit tomorrow.",
+  "Siswa menyerahkan <b>kode kartu</b> Modul 2 (diawali KL2-). Tempel satu atau banyak kode sekaligus di kotak di bawah, lalu tekan <b>Baca kode kartu</b>. Gambar kartu yang diunduh siswa tetap bisa diseret ke kotak bergaris.": "Students hand in their Module 2 <b>card code</b> (starting with KL2-). Paste one or many codes at once in the box below, then press <b>Read card codes</b>. Card images downloaded by students can still be dragged into the dashed box.",
+  "Tempel kode kartu (KL2-…) di sini": "Paste card codes (KL2-…) here",
+  "Baca kode kartu": "Read card codes",
+  "Tidak ada kode kartu (KL2-…) yang sah di teks itu.": "There is no valid card code (KL2-…) in that text.",
+  "kartu dari kode — tanpa foto": "card from code — no photo",
+  "{n} kode kartu terbaca. Total {t} kartu.": "{n} card {n|code|codes} read. {t} {t|card|cards} in total.",
   "masih keras kepala": "still stubborn",
   "mulai goyah": "starting to waver",
   "hampir yakin": "almost convinced",
@@ -2275,6 +2290,13 @@ JEJAK_BHS.tambah({
   "Tempel kode simpan di sini…": "在此粘贴保存码…",
   "Tempel percakapan WhatsApp di sini…": "在此粘贴 WhatsApp 聊天记录…",
   "Seret atau tempel kartu lapangan di sini": "把实地卡片拖到或粘贴到这里",
+  "Kode pendek ini merangkum <b>pola</b> pengerjaanmu — bukan nama, bukan jawaban, bukan identitas apa pun. Salin kodenya, lalu serahkan ke gurumu supaya gurumu tahu apa yang perlu diulang besok.": "这个短代码概括了你答题的<b>模式</b>——不是名字，不是答案，也不是任何身份信息。复制代码，交给老师，让老师知道明天要复习什么。",
+  "Siswa menyerahkan <b>kode kartu</b> Modul 2 (diawali KL2-). Tempel satu atau banyak kode sekaligus di kotak di bawah, lalu tekan <b>Baca kode kartu</b>. Gambar kartu yang diunduh siswa tetap bisa diseret ke kotak bergaris.": "学生交上模块 2 的<b>卡片代码</b>（以 KL2- 开头）。把一个或多个代码一起粘贴到下面的框里，然后按<b>读取卡片代码</b>。学生下载的卡片图片仍然可以拖进虚线框。",
+  "Tempel kode kartu (KL2-…) di sini": "把卡片代码（KL2-…）粘贴到这里",
+  "Baca kode kartu": "读取卡片代码",
+  "Tidak ada kode kartu (KL2-…) yang sah di teks itu.": "这段文字里没有有效的卡片代码（KL2-…）。",
+  "kartu dari kode — tanpa foto": "来自代码的卡片——没有照片",
+  "{n} kode kartu terbaca. Total {t} kartu.": "读取了 {n} 个卡片代码。共 {t} 张卡片。",
   "masih keras kepala": "还很固执",
   "mulai goyah": "开始动摇",
   "hampir yakin": "快被说服了",
@@ -2726,6 +2748,13 @@ JEJAK_BHS.tambah({
   "Tempel kode simpan di sini…": "여기에 저장 코드를 붙여 넣으세요…",
   "Tempel percakapan WhatsApp di sini…": "여기에 WhatsApp 대화를 붙여 넣으세요…",
   "Seret atau tempel kartu lapangan di sini": "여기에 현장 카드를 끌어오거나 붙여 넣으세요",
+  "Kode pendek ini merangkum <b>pola</b> pengerjaanmu — bukan nama, bukan jawaban, bukan identitas apa pun. Salin kodenya, lalu serahkan ke gurumu supaya gurumu tahu apa yang perlu diulang besok.": "이 짧은 코드는 내 풀이의 <b>패턴</b>을 요약해요 — 이름도, 답도, 어떤 신원 정보도 아니에요. 코드를 복사해서 선생님께 드리면 선생님이 내일 무엇을 다시 할지 알 수 있어요.",
+  "Siswa menyerahkan <b>kode kartu</b> Modul 2 (diawali KL2-). Tempel satu atau banyak kode sekaligus di kotak di bawah, lalu tekan <b>Baca kode kartu</b>. Gambar kartu yang diunduh siswa tetap bisa diseret ke kotak bergaris.": "학생은 모듈 2의 <b>카드 코드</b>(KL2-로 시작)를 제출해요. 아래 칸에 코드를 하나 또는 여러 개 한꺼번에 붙여 넣고 <b>카드 코드 읽기</b>를 누르세요. 학생이 내려받은 카드 이미지도 점선 상자에 끌어 놓을 수 있어요.",
+  "Tempel kode kartu (KL2-…) di sini": "카드 코드(KL2-…)를 여기에 붙여 넣으세요",
+  "Baca kode kartu": "카드 코드 읽기",
+  "Tidak ada kode kartu (KL2-…) yang sah di teks itu.": "그 글에는 올바른 카드 코드(KL2-…)가 없어요.",
+  "kartu dari kode — tanpa foto": "코드로 받은 카드 — 사진 없음",
+  "{n} kode kartu terbaca. Total {t} kartu.": "카드 코드 {n}개를 읽었어요. 모두 {t}장이에요.",
   "masih keras kepala": "아직 고집스러움",
   "mulai goyah": "흔들리기 시작함",
   "hampir yakin": "거의 설득됨",
@@ -3529,6 +3558,10 @@ JEJAK_BHS.tambah({
 /*</SESI-JS>*/</script>
 <script>
 "use strict";
+/* MODE LOMBA (config.js): mode model bahasa Budi dimatikan (tidak ada
+   permintaan ke domain lain), kartu lapangan dibaca dari kode teks.
+   Bila config.js hilang, mode lomba dianggap aktif. */
+function modeLomba(){ return window.JEJAK_LOMBA !== false; }
 /* =====================================================================
    JEJAK ALJABAR — draft v0.1
    Semua state disimpan di memori saja (tidak ada penyimpanan browser).
@@ -4676,6 +4709,7 @@ function ruleReply(text){
   return {say:terj(p), moved:false, newly:null};
 }
 async function llmReply(text){
+  if(modeLomba()) return null;
   const key = (document.getElementById("apiKey").value || "").trim();
   const T = TOPICS[B.topic];
   const sys = [
@@ -4716,7 +4750,7 @@ async function budiSend(){
   box.value = ""; B.busy = true; B.turn++;
 
   // Model bahasa hanya dipakai dalam bahasa Indonesia: instruksinya meminta Budi berbahasa Indonesia.
-  const key = budiDiam() ? "" : (document.getElementById("apiKey").value || "").trim();
+  const key = (budiDiam() || modeLomba()) ? "" : (document.getElementById("apiKey").value || "").trim();
   let out = null;
   if(key){
     try{
@@ -4785,7 +4819,7 @@ document.getElementById("budiReset").addEventListener("click", () => startTopic(
 document.querySelectorAll("[data-topic]").forEach(b =>
   b.addEventListener("click", () => startTopic(b.dataset.topic)));
 function renderAiBadge(){
-  const k = (document.getElementById("apiKey").value || "").trim();
+  const k = modeLomba() ? "" : (document.getElementById("apiKey").value || "").trim();
   const bd = document.getElementById("aiBadge");
   const aktif = !!(k && bd.dataset.aktif);
   bd.textContent = aktif ? terj("MODEL BAHASA AKTIF") : terj("MODE OFFLINE");
@@ -5442,8 +5476,10 @@ function renderLapangan(){
     if(d.kLuas) salah.push(terj("{n}× luas", {n:d.kLuas}));
     if(d.kLain) salah.push(terj("{n}× lain", {n:d.kLain}));
     h += '<figure class="kkartu' + (urgensiKartu(d) < 2 ? " perlu" : "") + '">' +
-      '<a class="kfoto" href="' + k.url + '" target="_blank" rel="noopener" title="' + terj("Buka kartu utuh") + '">' +
-      '<img src="' + k.url + '" alt="' + terj("Foto papan dan garis bangun dari kartu lapangan") + '"></a>' +
+      (!k.url ? '<div class="kfoto kkode">' + terj("kartu dari kode — tanpa foto") + "</div>"
+        : modeLomba() ? '<a class="kfoto"><img src="' + k.url + '" alt="' + terj("Foto papan dan garis bangun dari kartu lapangan") + '"></a>'
+        : '<a class="kfoto" href="' + k.url + '" target="_blank" rel="noopener" title="' + terj("Buka kartu utuh") + '">' +
+      '<img src="' + k.url + '" alt="' + terj("Foto papan dan garis bangun dari kartu lapangan") + '"></a>') +
       "<figcaption><b>" + ukur + "</b><br>" +
       terj("kamera") + " " + angkaKartu(d.rasio, 2) + " × · " + terj("siswa") + " " +
       (d.statusUkur ? angkaKartu(rUkur, 2) + " ×" : "—") +
@@ -5482,11 +5518,41 @@ zonaKartu.addEventListener("paste", e => {
   Array.from((e.clipboardData && e.clipboardData.items) || []).forEach(it => {
     if(it.kind === "file"){ const f = it.getAsFile(); if(f) berkas.push(f); }
   });
+  const teks = e.clipboardData ? e.clipboardData.getData("text") : "";
   if(berkas.length){ e.preventDefault(); terimaKartu(berkas); }
+  else if(/KL2/i.test(teks)){ e.preventDefault(); terimaKodeKartu(teks); }
   else lapanganKata("hint",terj("Yang ditempel bukan gambar. Salin gambar kartunya dari WhatsApp, lalu tempel di sini."));
 });
+/* Mode lomba: siswa menyerahkan kode teks KL2-… (bukan foto lewat WhatsApp).
+   Satu tempelan boleh berisi banyak kode dan teks lain di sekitarnya. */
+function terimaKodeKartu(teks){
+  const temuan = String(teks || "").toUpperCase().match(/KL2[\s\-]*[0-9A-Z][0-9A-Z\s\-]*/g) || [];
+  let baru = 0;
+  temuan.forEach(t => {
+    const simbol = t.slice(3).replace(/[\s\-]/g, "");
+    let d = null;
+    [3, 2, 1].forEach(v => {
+      const n = KARTU.SIMBOL[v];
+      if(d || simbol.length < n) return;
+      const r = kartuBacaSandi(simbol.slice(0, n));
+      if(r && typeof r === "object") d = r;
+    });
+    if(!d) return;
+    const i = LAPANGAN.kartu.findIndex(k => k.d.id === d.id);
+    if(i < 0){ LAPANGAN.kartu.push({ d:d, url:null }); baru++; }
+    else if(bobotKartu(d) >= bobotKartu(LAPANGAN.kartu[i].d)){
+      if(LAPANGAN.kartu[i].url) URL.revokeObjectURL(LAPANGAN.kartu[i].url);
+      LAPANGAN.kartu[i] = { d:d, url:null }; baru++;
+    }
+  });
+  if(!baru){ lapanganKata("hint", terj("Tidak ada kode kartu (KL2-…) yang sah di teks itu.")); return; }
+  renderLapangan();
+  lapanganKata("ok", terj("{n} kode kartu terbaca. Total {t} kartu.", {n:baru, t:LAPANGAN.kartu.length}));
+}
+document.getElementById("btnKartuKode").addEventListener("click", () =>
+  terimaKodeKartu(document.getElementById("kartuKodeIn").value));
 document.getElementById("btnKartuKosong").addEventListener("click", () => {
-  LAPANGAN.kartu.forEach(k => URL.revokeObjectURL(k.url));
+  LAPANGAN.kartu.forEach(k => { if(k.url) URL.revokeObjectURL(k.url); });
   LAPANGAN.kartu = [];
   renderLapangan();
   document.getElementById("fb-lapangan").className = "fb";

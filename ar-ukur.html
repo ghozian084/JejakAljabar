@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script src="config.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JEJAK ALJABAR — Modul 2 · Computer Vision: Pindai &amp; Ukur</title>
 <style>
@@ -651,16 +652,19 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
 
   <div class="card dim" id="cKirim">
     <h2 data-t><span class="step">KIRIM</span> Kartu hasil untuk guru</h2>
-    <p class="ctx" data-t>Kartu ini memuat foto papanmu beserta garis bangunnya, perbandingan sisi yang dilihat kamera,
+    <p class="ctx hanya-lomba" data-t>Kartu ini memuat foto papanmu beserta garis bangunnya, perbandingan sisi yang dilihat kamera, dan hasil ukurmu. Tekan <b>Salin kode</b>, lalu serahkan kodenya ke gurumu — gurumu membacanya di Panel Guru.</p>
+    <p class="ctx tanpa-lomba" data-t>Kartu ini memuat foto papanmu beserta garis bangunnya, perbandingan sisi yang dilihat kamera,
       dan hasil ukurmu. Kirim ke grup WhatsApp kelas seperti foto biasa — gurumu membukanya di Panel Guru.</p>
-    <p class="ctx" data-t><b>Fotonya ikut terkirim apa adanya.</b> Periksa pratinjaunya dulu: kalau ada wajah temanmu
+    <p class="ctx tanpa-lomba" data-t><b>Fotonya ikut terkirim apa adanya.</b> Periksa pratinjaunya dulu: kalau ada wajah temanmu
       di dalamnya, pindai ulang dari sudut lain.</p>
     <div class="row" id="kirimAlat">
       <button class="act" id="btnKartu" data-t>Buat kartu hasil</button>
       <button class="act small hide" id="btnKartuBagi" data-t>Bagikan</button>
       <button class="act ghost small hide" id="btnKartuUnduh" data-t>Unduh kartu</button>
+      <button class="act small hide" id="btnKartuSalin" data-t>Salin kode</button>
     </div>
     <div class="fb" id="fb-kirim"></div>
+    <div id="kartuKodeBox" class="hide" style="font-family:Menlo,Consolas,monospace;font-weight:700;letter-spacing:.04em;word-break:break-all;margin:8px 0"></div>
     <img id="kartuLihat" class="hide" data-t-attr="alt" alt="Pratinjau kartu hasil yang akan dikirim"
       style="display:block;width:100%;max-width:360px;margin-top:12px;border:1.5px solid var(--line-strong);border-radius:8px">
   </div>
@@ -1137,6 +1141,11 @@ JEJAK_BHS.tambah({
   "Buat kartu hasil": "Make result card",
   "Bagikan": "Share",
   "Unduh kartu": "Download card",
+  "Salin kode": "Copy code",
+  "Kartu ini memuat foto papanmu beserta garis bangunnya, perbandingan sisi yang dilihat kamera, dan hasil ukurmu. Tekan <b>Salin kode</b>, lalu serahkan kodenya ke gurumu — gurumu membacanya di Panel Guru.": "This card holds a photo of your board with its shape lines, the side ratio the camera saw, and your measurements. Press <b>Copy code</b>, then give the code to your teacher — your teacher reads it in the Teacher Panel.",
+  "Kartu dibuat. Periksa pratinjaunya, lalu tekan <b>Salin kode</b> dan serahkan kodenya ke gurumu.": "Card made. Check the preview, then press <b>Copy code</b> and give the code to your teacher.",
+  "Kode kartu memuat hasil ukurmu, bukan fotomu. Tulis nama atau kelompokmu di menu utama supaya ikut tersalin.": "The card code carries your measurements, not your photo. Write your name or group on the main menu so it is copied too.",
+  "Kode kartu <b>{k}</b> tersalin. Serahkan ke gurumu.": "Card code <b>{k}</b> copied. Give it to your teacher.",
   "Bekal Ekspedisi": "Expedition Kit",
   "Poin di sini dihitung dengan aturan yang sama seperti Modul 1: <b>memperbaiki hasil yang sempat meleset dibayar lebih mahal daripada tepat sejak awal.</b> Lencana diberikan untuk cara kerja, bukan untuk angka.": "Points here follow the same rule as Module 1: <b>fixing a result that was off earns more than being exact from the start.</b> Badges are given for how you work, not for numbers.",
   "jejak terkumpul": "footprints collected",
@@ -1369,6 +1378,11 @@ JEJAK_BHS.tambah({
   "Buat kartu hasil": "生成结果卡",
   "Bagikan": "分享",
   "Unduh kartu": "下载卡片",
+  "Salin kode": "复制代码",
+  "Kartu ini memuat foto papanmu beserta garis bangunnya, perbandingan sisi yang dilihat kamera, dan hasil ukurmu. Tekan <b>Salin kode</b>, lalu serahkan kodenya ke gurumu — gurumu membacanya di Panel Guru.": "这张卡片包含你的布告栏照片及其图形线条、摄像头看到的边长比，以及你的测量结果。按<b>复制代码</b>，然后把代码交给老师——老师会在教师面板中读取。",
+  "Kartu dibuat. Periksa pratinjaunya, lalu tekan <b>Salin kode</b> dan serahkan kodenya ke gurumu.": "卡片已生成。检查预览，然后按<b>复制代码</b>，把代码交给老师。",
+  "Kode kartu memuat hasil ukurmu, bukan fotomu. Tulis nama atau kelompokmu di menu utama supaya ikut tersalin.": "卡片代码记录的是你的测量结果，不是你的照片。在主菜单写下你的名字或小组，它就会一起被复制。",
+  "Kode kartu <b>{k}</b> tersalin. Serahkan ke gurumu.": "卡片代码 <b>{k}</b> 已复制。请交给老师。",
   "Bekal Ekspedisi": "探险行囊",
   "Poin di sini dihitung dengan aturan yang sama seperti Modul 1: <b>memperbaiki hasil yang sempat meleset dibayar lebih mahal daripada tepat sejak awal.</b> Lencana diberikan untuk cara kerja, bukan untuk angka.": "这里的积分规则和模块 1 相同：<b>改正一度出错的结果，比一开始就准确得到的更多。</b>徽章奖励的是做事的方法，而不是数字。",
   "jejak terkumpul": "已收集的足迹",
@@ -1601,6 +1615,11 @@ JEJAK_BHS.tambah({
   "Buat kartu hasil": "결과 카드 만들기",
   "Bagikan": "공유",
   "Unduh kartu": "카드 내려받기",
+  "Salin kode": "코드 복사",
+  "Kartu ini memuat foto papanmu beserta garis bangunnya, perbandingan sisi yang dilihat kamera, dan hasil ukurmu. Tekan <b>Salin kode</b>, lalu serahkan kodenya ke gurumu — gurumu membacanya di Panel Guru.": "이 카드에는 게시판 사진과 도형 선, 카메라가 본 변의 비, 그리고 내가 잰 값이 들어 있어요. <b>코드 복사</b>를 누른 뒤 코드를 선생님께 드리세요 — 선생님은 교사 패널에서 읽어요.",
+  "Kartu dibuat. Periksa pratinjaunya, lalu tekan <b>Salin kode</b> dan serahkan kodenya ke gurumu.": "카드를 만들었어요. 미리보기를 확인한 뒤 <b>코드 복사</b>를 누르고 코드를 선생님께 드리세요.",
+  "Kode kartu memuat hasil ukurmu, bukan fotomu. Tulis nama atau kelompokmu di menu utama supaya ikut tersalin.": "카드 코드에는 사진이 아니라 내가 잰 값이 들어 있어요. 메인 메뉴에 이름이나 모둠을 적으면 함께 복사돼요.",
+  "Kode kartu <b>{k}</b> tersalin. Serahkan ke gurumu.": "카드 코드 <b>{k}</b>를 복사했어요. 선생님께 드리세요.",
   "Bekal Ekspedisi": "탐험 준비물",
   "Poin di sini dihitung dengan aturan yang sama seperti Modul 1: <b>memperbaiki hasil yang sempat meleset dibayar lebih mahal daripada tepat sejak awal.</b> Lencana diberikan untuk cara kerja, bukan untuk angka.": "여기 점수는 모듈 1과 같은 규칙을 따라요: <b>한때 어긋났던 결과를 고치면 처음부터 정확한 것보다 더 많이 받아요.</b> 배지는 숫자가 아니라 일하는 방식에 주어져요.",
   "jejak terkumpul": "모은 발자국",
@@ -3579,6 +3598,15 @@ function tanggalKartu(t){
   }
   return t.getDate() + " " + BULAN_ID[t.getMonth()] + " " + t.getFullYear();
 }
+/* MODE LOMBA (config.js): tidak ada berbagi ke aplikasi lain. Kartu tetap
+   dibuat dan bisa diunduh; datanya diserahkan sebagai KODE teks yang dibaca
+   Panel Guru. Bila config.js hilang, mode lomba dianggap aktif. */
+function modeLomba(){ return window.JEJAK_LOMBA !== false; }
+function namaPengguna(){
+  try{ const d = JSON.parse(localStorage.getItem("jejak.nama.v1") || "null"); return d && d.nama ? String(d.nama) : ""; }
+  catch(e){ return ""; }
+}
+let kartuKode = "";
 let bisaBagi = false;
 try{
   bisaBagi = !!(navigator.canShare &&
@@ -3588,7 +3616,8 @@ try{
 function hapusKartu(){
   if(kartuURL){ try{ URL.revokeObjectURL(kartuURL); }catch(e){} }
   kartuURL = null; kartuBerkas = null;
-  ["kartuLihat","btnKartuBagi","btnKartuUnduh"].forEach(function(i){
+  kartuKode = "";
+  ["kartuLihat","btnKartuBagi","btnKartuUnduh","btnKartuSalin","kartuKodeBox"].forEach(function(i){
     const el = document.getElementById(i); if(el) el.classList.add("hide");
   });
 }
@@ -3725,6 +3754,16 @@ document.getElementById("btnKartu").onclick = () => {
     lihat.src = kartuURL; lihat.classList.remove("hide");
     document.getElementById("btnKartuUnduh").classList.remove("hide");
     document.getElementById("btnKartuUnduh").dataset.nama = nama;
+    if(modeLomba()){
+      const simbol = kartuSandi(kartuData());
+      kartuKode = "KL2-" + simbol.match(/.{1,5}/g).join("-");
+      const nm = namaPengguna();
+      const kotak = document.getElementById("kartuKodeBox");
+      kotak.textContent = (nm ? nm + " · " : "") + kartuKode; kotak.classList.remove("hide");
+      document.getElementById("btnKartuSalin").classList.remove("hide");
+      fb("kirim","ok", terj("Kartu dibuat. Periksa pratinjaunya, lalu tekan <b>Salin kode</b> dan serahkan kodenya ke gurumu."), terj("Kode kartu memuat hasil ukurmu, bukan fotomu. Tulis nama atau kelompokmu di menu utama supaya ikut tersalin."));
+      return;
+    }
     if(bisaBagi && kartuBerkas) document.getElementById("btnKartuBagi").classList.remove("hide");
     fb("kirim","ok", bisaBagi
       ? terj("Kartu dibuat. Periksa fotonya di pratinjau, lalu tekan <b>Bagikan</b> dan pilih WhatsApp.")
@@ -3738,8 +3777,23 @@ document.getElementById("btnKartuUnduh").onclick = function(){
   a.href = kartuURL; a.download = this.dataset.nama || "kartu-lapangan.png";
   document.body.appendChild(a); a.click(); a.remove();
 };
+document.getElementById("btnKartuSalin").onclick = function(){
+  const kotak = document.getElementById("kartuKodeBox");
+  if(!kartuKode) return;
+  const t = kotak.textContent;
+  const gagal = function(){
+    const r = document.createRange(); r.selectNodeContents(kotak);
+    const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r);
+    fb("kirim","hint",terj("Peramban ini tidak mengizinkan salin otomatis. Kodenya sudah disorot — tekan lama lalu <b>Copy</b>."));
+  };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(function(){ fb("kirim","ok",terj("Kode kartu <b>{k}</b> tersalin. Serahkan ke gurumu.", {k:kartuKode})); }, gagal);
+    else gagal();
+  }catch(e){ gagal(); }
+};
 document.getElementById("btnKartuBagi").onclick = () => {
-  if(!kartuBerkas) return;
+  if(!kartuBerkas || modeLomba()) return;
   navigator.share({ files:[kartuBerkas], title:terj("Kartu Lapangan — Jejak Aljabar") }).catch(function(e){
     if(e && e.name === "AbortError") return;           // siswa membatalkan sendiri
     fb("kirim","hint",terj("Berbagi langsung gagal di perangkat ini. Pakai <b>Unduh kartu</b>, lalu kirim dari galeri."));
@@ -4277,8 +4331,10 @@ function langkah(){
 
     { id:"kirim", jenis:"info", judul:"Kartu hasil untuk guru", tombol:"Selesai", lewati:"Nanti saja",
       teks:"Kartu ini memuat foto papanmu beserta garis bangunnya, perbandingan sisi yang dilihat kamera, dan hasil ukurmu. " +
-        "Kirim ke grup WhatsApp kelas seperti foto biasa.<br><b>Fotonya ikut terkirim apa adanya.</b> Periksa pratinjaunya " +
-        "dulu: kalau ada wajah temanmu di dalamnya, pindai ulang dari sudut lain.",
+        (modeLomba() ? "Tekan <b>Buat kartu hasil</b>, periksa pratinjaunya, lalu tekan <b>Salin kode</b> dan serahkan " +
+          "kodenya ke gurumu. Kode itu membawa hasil ukurmu, bukan fotomu."
+        : "Kirim ke grup WhatsApp kelas seperti foto biasa.<br><b>Fotonya ikut terkirim apa adanya.</b> Periksa pratinjaunya " +
+        "dulu: kalau ada wajah temanmu di dalamnya, pindai ulang dari sudut lain."),
       pinjam:["kirimAlat", "fb-kirim", "kartuLihat"],
       periksa:function(){
         if(kartuURL) return { status:"benar", diam:true };
