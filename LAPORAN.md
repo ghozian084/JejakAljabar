@@ -46,3 +46,17 @@ atribut `target` dibuang saat diklik, dan `window.open` ke domain lain mengembal
    Profil Pengembang), diterjemahkan ke en/zh/ko agar `test-bahasa.js` tetap lolos.
 9. **Uji lama disesuaikan, bukan dimatikan**: dua asersi `test-kartu.js` yang memeriksa perilaku WhatsApp/tab
    baru diganti asersi mode lomba.
+
+## Fase 3 — verifikasi fitur yang diklaim naskah
+
+Semua fitur **sudah ada** (dibuat pada revisi sebelumnya, PR #6 dan #7). Fase ini menambahkan
+`test-naskah.js` — satu uji eksplisit per klaim, dijalankan di mode lomba dengan **jaringan dimatikan**
+(`context.setOffline(true)`): 28 uji, 0 gagal.
+
+| # | Klaim | Status | Bukti |
+|---|---|---|---|
+| 1 | M2 Tebak Model: dugaan wajib sebelum "Kunci & buat model"; bentuk ekuivalen diterima lewat substitusi nilai acak (`tebakCocok`, tanpa eval); petunjuk bertingkat "4 sisi…" lalu "sisi berhadapan…, berapa p dan l?"; uji ulang diawali tebak lagi | **sudah ada** | N1 (10 uji) + `test-revisi.js`. Satu teks diselaraskan: catatan "Uji ulang" tidak lagi berkata "rumusnya akan keluar sama persis" (kesannya kamera yang menyusun) → "Sebelum kamera mengunci, kamu menebak lagi rumusnya". |
+| 2 | M2 validasi rasio sisi kamera vs ukur siswa tetap tampil | **sudah ada** | N2 (tabel `#rt`) |
+| 3 | M4 "Kamera membaca": tulis dulu lalu pindai; petunjuk "Jumlah kotak di ekspresimu belum sama dengan di meja"; batas 3× Periksa; dibuka guru (GURU + nomor misi) | **sudah ada** | N3 (6 uji) + `test-revisi.js` |
+| 4 | M1 Pos 4 Peta Miskonsepsi + Panel Guru | **sudah ada** | N4 (3 uji) + `test.js` |
+| 5 | M1 Pos 3 Debat Budi luring, tanpa jawaban akhir | **sudah ada** | N5 (5 uji); mode model bahasa dimatikan di mode lomba (Fase 2) |

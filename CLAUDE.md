@@ -72,12 +72,12 @@ dibangun tanpa terlihat dari uji lokal.
 npm i -D playwright && npx playwright install chromium   # sekali saja
 for f in test.js test-ar.js test-latihan.js test-ekspresi.js \
          test-huruf.js test-menu.js test-tema.js test-kartu.js test-bahasa.js \
-         test-revisi.js test-sesi.js test-lomba.js; do
+         test-revisi.js test-sesi.js test-lomba.js test-naskah.js; do
   printf "%-19s " "$f"; node $f | grep "^GAGAL:"
 done
 ```
 
-Keadaan sekarang: **1088 uji, 0 gagal** (branch `lomba/betc-2026`).
+Keadaan sekarang: **1116 uji, 0 gagal** (branch `lomba/betc-2026`).
 
 | Berkas uji | Cakupan | Lolos |
 |---|---|---|
@@ -92,6 +92,7 @@ Keadaan sekarang: **1088 uji, 0 gagal** (branch `lomba/betc-2026`).
 | `test-bahasa.js` | Pemilih bahasa, kelengkapan kamus, Modul 1 & 2 dalam en/zh/ko | 133 |
 | `test-revisi.js` | Tebak Model (M2), tulis-dulu · batas 3× · kunci guru · Periksa teman (M4), kalimat prinsip | 80 |
 | `test-lomba.js` | Mode lomba BETC 2026: config.js, tanpa tautan/permintaan ke luar, 4 aspek menu, identitas tanpa login, Salin kode KL2, Budi luring, service worker + luring (peladen lokal) | 79 |
+| `test-naskah.js` | Klaim naskah BETC (Fase 3), dijalankan luring: Tebak Model + petunjuk + uji ulang, rasio sisi, tulis-dulu M4 + batas 3× + GURU, Peta Miskonsepsi, Budi tanpa jawaban akhir | 28 |
 | `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4, 2, dan 1 | 327 |
 
 **Setiap perubahan wajib menjalankan kesebelasnya**, bukan hanya yang terkait. Sudah beberapa
