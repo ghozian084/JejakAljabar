@@ -175,10 +175,11 @@ diterjemahkan, uji lama disesuaikan, huruf pilihan M4 mengikuti pilihan siswa, F
 melanjutkan kerja 7 Des, teks pengganti KMPM, isi branch arsip, model kamera setelah 3× keliru di Modul 2).
 
 ## 7. Pratinjau & production
-- **Preview (bukan production)**, dibangun otomatis oleh Vercel dari `lomba/betc-2026`:
-  https://jejak-aljabar-byehi88ep-ghozis-projects-ae24431a.vercel.app
-  (dilindungi Vercel Authentication; deployment `dpl_Aeb9jkjohUHDycxr8DhvMHtE1TuZ`. Komit terakhir branch
-  akan memicu pratinjau baru dengan URL lain — lihat dasbor Vercel → Deployments → branch `lomba/betc-2026`.)
+- **Preview (bukan production)**, dibangun otomatis oleh Vercel dari `lomba/betc-2026` (status READY, 10 Des):
+  - URL tetap branch (selalu mengikuti komit terbaru): https://jejak-aljabar-git-lomba-betc-2026-ghozis-projects-ae24431a.vercel.app
+  - Deployment komit `b4e700d`: https://jejak-aljabar-c5gub8bri-ghozis-projects-ae24431a.vercel.app (`dpl_DEmeFHLa5odZPg5RDWPqspWgD1bj`)
+  - Dilindungi Vercel Authentication (buka dalam keadaan masuk ke akun Vercel). Komit laporan ini memicu satu
+    pratinjau lagi; URL tetap branch di atas otomatis menunjuknya.
 - Vercel CLI tidak terpasang di lingkungan kerja; tidak ada deploy production yang dilakukan.
 - **Deploy ke production** (pilih salah satu, setelah membaca laporan ini):
   ```bash
