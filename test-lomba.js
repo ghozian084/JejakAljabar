@@ -48,8 +48,29 @@ const HALAMAN = ['index.html', 'jejak-aljabar.html', 'ar-ukur.html', 'latihan.ht
     const teks = await p.evaluate(() => document.body.innerText);
     rec(f + ': teks tampak tidak menyebut "AR" / "Augmented Reality"', !/\bAR\b|Augmented Reality/.test(teks),
         (teks.match(/.{0,20}(\bAR\b|Augmented Reality).{0,20}/) || [''])[0]);
+    // Fase 2.7: tidak ada penyebutan lomba lain di teks tampak (versi arsip menyebut KMPM 2026)
+    const lain = teks.match(/.{0,30}(KMPM|HIMATIKA|Gema Mahasiswa|Kompetisi Media).{0,20}/);
+    rec(f + ': teks tampak tidak menyebut lomba lain (KMPM/HIMATIKA)', !lain, lain ? lain[0] : '');
     rec(f + ': tanpa permintaan ke luar dan tanpa error', keluar.length === 0 && errs.length === 0,
         (keluar.concat(errs)).join(' | ').slice(0, 120));
+    await ctx.close();
+  }
+
+  // ================= Lembar Kerja Modul 1 tanpa penyebutan lomba lain =================
+  for (const lomba of [true, false]) {
+    const ctx = await b.newContext();
+    await ctx.addInitScript(v => { window.JEJAK_KLASIK = true; window.JEJAK_LOMBA = v; }, lomba);
+    const p = await ctx.newPage();
+    await p.goto(BASE + 'jejak-aljabar.html'); await p.waitForTimeout(300);
+    const lk = await p.evaluate(() => { buildReport('Uji', '7A'); return document.getElementById('report').innerText; });
+    const kaki = await p.evaluate(() => [...document.querySelectorAll('footer.foot')]
+        .filter(e => getComputedStyle(e).display !== 'none').map(e => e.innerText).join(' '));
+    if (lomba) {
+      rec('M1 mode lomba: Lembar Kerja tidak menyebut KMPM', !/KMPM/.test(lk) && /media pembelajaran aljabar SMP/.test(lk));
+      rec('M1 mode lomba: kaki halaman tidak menyebut KMPM', !/KMPM/.test(kaki) && /Ghozian/.test(kaki));
+    } else {
+      rec('M1 MODE_LOMBA=false: teks arsip (KMPM 2026) kembali di Lembar Kerja & kaki halaman', /KMPM 2026/.test(lk) && /KMPM 2026/.test(kaki));
+    }
     await ctx.close();
   }
 
