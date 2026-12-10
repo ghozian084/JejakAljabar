@@ -17,6 +17,21 @@ Pencarian: semua `http(s)://`, `wa.me`, `instagram`, `target="_blank"`, `window.
 | 4 | Ajakan "kirim ke grup WhatsApp" di teks (bukan tautan) | `ar-ukur.html` kartu KIRIM + langkah sesi `kirim`; `partB.html` KODE JEJAK dan panel kartu lapangan | Paragraf lama ditandai `.tanpa-lomba`; versi lomba (`.hanya-lomba`) meminta siswa menyalin kode dan menyerahkannya ke guru. Kamus en/zh/ko dilengkapi. |
 | 5 | `http://www.w3.org/2000/svg` | `index.html` | Bukan tautan (namespace SVG) — dibiarkan. |
 
+## Fase 2.7 — penyebutan lomba lain, penghargaan, logo (diperiksa ulang 10 Des 2026)
+
+Pencarian di teks semua halaman: `KMPM`, `HIMATIKA`, `UPI`, `Gema Mahasiswa`, `lomba`, `kompetisi`, `juara`,
+`penghargaan`, `finalis`, `pemenang`, `award`, `medali`, `piala`, `logo`.
+
+| # | Temuan | Letak | Penanganan saat `MODE_LOMBA` |
+|---|---|---|---|
+| 1 | "draft media untuk **KMPM 2026**" di kaki halaman Modul 1 (+ terjemahan en/zh/ko) | `partB.html` `footer.foot` | **Terlewat pada putaran 7 Des — diperbaiki.** Kaki lama ditandai `.tanpa-lomba`; kaki baru `.hanya-lomba` berbunyi "media pembelajaran aljabar SMP". Kamus en/zh/ko dilengkapi. |
+| 2 | "Dihasilkan oleh JEJAK ALJABAR · draft media **KMPM 2026**." di Lembar Kerja PDF | `partC.html` `buildReport` | **Diperbaiki**: `modeLomba()` memilih "… · media pembelajaran aljabar SMP." |
+| 3 | Halaman Tentang / Profil Pengembang | `index.html` | Bersih: hanya nama, jabatan, sekolah, pendidikan (UNNES), minat. Tidak ada penghargaan, logo, atau tautan lomba. Dibiarkan. |
+| 4 | Penyebutan KMPM di berkas yang **tidak** disajikan ke pengguna | `CLAUDE.md`, `README.md`, `BACA-DULU.md`, `package.json` (description), `makalah/` | Dibiarkan (tidak ikut `public/`, tidak terlihat pengguna). |
+
+`test-lomba.js` kini menolak `KMPM`/`HIMATIKA`/`Gema Mahasiswa`/`Kompetisi Media` di teks tampak keenam halaman
+dan di Lembar Kerja, dan memastikan teks arsip kembali bila `MODE_LOMBA = false`.
+
 Tidak ditemukan: `wa.me`, Instagram, tautan profil, CDN, Google Fonts, `window.open`. Semua font sudah
 memakai font sistem, jadi tidak ada yang perlu di-host lokal.
 
@@ -101,7 +116,7 @@ Peramban tanpa layar: Chromium + Playwright bawaan lingkungan. Peladen lokal: `p
 | Petunjuk tidak pernah menampilkan jawaban benar | **lulus** | `test-lomba.js` (sapuan semua langkah `pilih` M4 + bank kalimat Satu), `test-sesi.js`, `test-naskah.js`, `test-revisi.js` |
 | Console bebas error | **lulus** | setiap berkas uji mencatat `pageerror` + `console.error`; 0 di semua halaman |
 
-Seluruh suite: **1140 uji, 0 gagal** (13 berkas, termasuk `test-lomba.js` 103 dan `test-naskah.js` 28).
+Seluruh suite: **1149 uji, 0 gagal** (13 berkas, termasuk `test-lomba.js` 112 dan `test-naskah.js` 28; dijalankan ulang 10 Des).
 
 ### Keputusan ambigu tambahan
 
@@ -112,12 +127,25 @@ Seluruh suite: **1140 uji, 0 gagal** (13 berkas, termasuk `test-lomba.js` 103 da
 11. **Fase 4 tanpa komit kode**: sesi sudah ada dan lolos uji; membangun ulang berarti mengganti kode yang
     sudah teruji (bertentangan dengan "dipakai ulang, bukan ditulis ulang").
 
+12. **Putaran 10 Des: melanjutkan, bukan mengulang.** Branch `lomba/betc-2026` ternyata sudah berisi hasil
+    putaran 7 Des (Fase 1–4 lengkap). Sesi ini mengaudit ulang setiap butir instruksi terhadap branch itu,
+    memperbaiki yang terlewat (KMPM), dan tidak menulis ulang yang sudah lolos uji.
+13. **Pengganti "KMPM 2026"** di versi lomba: "media pembelajaran aljabar SMP" (netral, tanpa menyebut lomba apa
+    pun — termasuk BETC, karena penyebutan nama lomba di media tidak diminta).
+14. **Branch `arsip/versi-sempurna`** sempat dibuat ulang oleh sesi ini dan kini menunjuk `fa2528b` =
+    `10f81b0` + satu komit `ARSIP.md` (tanpa perubahan media). Merge ke main tetap aman; isi media identik
+    dengan production saat diarsip. Tag `v-sempurna-2026-12` → `10f81b0`, push tag tetap ditolak proksi (403).
+15. **Modul 2 setelah 3× dugaan keliru menampilkan model kamera** lalu meminta siswa menjelaskan bedanya. Ini
+    keputusan desain yang terdokumentasi (CLAUDE.md, "Tebak Model") dan **bukan petunjuk**, jadi dibiarkan.
+    Namun bila juri menafsirkan "teknologi tidak boleh memberi jawaban" secara ketat, ini satu-satunya titik
+    di mana kamera memperlihatkan rumus. Perlu diputuskan penulis (alternatif: Petunjuk 3 tanpa model).
+
 ---
 
 # RINGKASAN AKHIR
 
 ## 1. Arsip
-- Branch **`arsip/versi-sempurna`** @ `10f81b0` — sudah di-push.
+- Branch **`arsip/versi-sempurna`** @ `fa2528b` (= `10f81b0` + ARSIP.md) — sudah di-push.
 - Tag **`v-sempurna-2026-12`** @ `10f81b0` — dibuat lokal; **push ditolak proksi (403)**. Pasang dari komputer
   sendiri: `git fetch origin arsip/versi-sempurna && git tag v-sempurna-2026-12 origin/arsip/versi-sempurna && git push origin v-sempurna-2026-12`.
 - Production saat diarsip: `dpl_3LLdAeAYpr2jsZQqvPxRXYhVvN65` (main @ `10f81b0`). Cara pemulihan: `ARSIP.md`.
@@ -126,6 +154,8 @@ Seluruh suite: **1140 uji, 0 gagal** (13 berkas, termasuk `test-lomba.js` 103 da
 Lihat tabel Fase 2: `api.anthropic.com` (Budi, dimatikan), Web Share → WhatsApp (diganti **Salin kode**),
 foto `blob:` `target=_blank` di Panel Guru (tanpa tab baru), ajakan WhatsApp di teks (versi lomba).
 Tidak ada wa.me, Instagram, tautan profil, CDN, atau font luar.
+Penyebutan lomba lain: **"KMPM 2026"** di kaki halaman Modul 1 dan Lembar Kerja PDF — terlewat pada 7 Des,
+**diperbaiki 10 Des** (lihat Fase 2.7). Profil Pengembang bersih.
 
 ## 3. Fitur Fase 3
 Kelimanya **sudah ada** dan kini punya uji eksplisit luring (`test-naskah.js`, 28/28). Satu teks diselaraskan
@@ -136,12 +166,13 @@ Modul 4 **berhasil** · Modul 2 **berhasil** · Modul 1 **berhasil** (sudah diba
 
 ## 5. Uji Fase 5
 Semua butir **lulus** (360/1366 px, luring + service worker, tanpa tautan luar, mode cadangan di setiap
-`pindai`, Tampilan klasik, muat ulang, petunjuk tanpa jawaban, console bersih). **1140 uji, 0 gagal.**
+`pindai`, Tampilan klasik, muat ulang, petunjuk tanpa jawaban, console bersih). **1149 uji, 0 gagal** (dijalankan ulang 10 Des: 13 berkas uji).
 
 ## 6. Keputusan ambigu
-Nomor 1–11 di atas (tag, config hilang → lomba aktif, SW dari config.js, Salin kode + Panel Guru membaca
+Nomor 1–15 di atas (tag, config hilang → lomba aktif, SW dari config.js, Salin kode + Panel Guru membaca
 kode, teks KODE JEJAK guru dibiarkan, kalimat Modul 2 di menu diubah, isian nama tidak memblokir, empat aspek
-diterjemahkan, uji lama disesuaikan, huruf pilihan M4 mengikuti pilihan siswa, Fase 4 tanpa komit kode).
+diterjemahkan, uji lama disesuaikan, huruf pilihan M4 mengikuti pilihan siswa, Fase 4 tanpa komit kode,
+melanjutkan kerja 7 Des, teks pengganti KMPM, isi branch arsip, model kamera setelah 3× keliru di Modul 2).
 
 ## 7. Pratinjau & production
 - **Preview (bukan production)**, dibangun otomatis oleh Vercel dari `lomba/betc-2026`:
