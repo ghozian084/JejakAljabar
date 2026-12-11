@@ -1,0 +1,14 @@
+const L=require('./lib.js');
+(async()=>{ const b=await L.chromium.launch(); const {p}=await L.buka(b,'jejak-aljabar.html');
+  await p.evaluate(() => { __g.S.letter = 'n'; __g.G.openAll = true; __sesi1.renderBeranda(); });
+  await p.click('[data-sesi="3"]'); await p.waitForTimeout(400);
+  await p.evaluate(()=>Sesi.kini().ke('debat-konkat')); await p.waitForTimeout(600);
+  console.log(await p.textContent('.sesi-judul'));
+  await p.fill('.sesi #budiIn','2 itu angka yang sudah diketahui, sedangkan 3n belum diketahui. Keduanya tidak sejenis, jadi tidak bisa digabung.');
+  await p.click('.sesi-utama'); await p.waitForTimeout(1500);
+  console.log(await p.textContent('.sesi-pesan'));
+  await p.evaluate(()=>{ const c=document.querySelector('.sesi #chat'); if(c) c.scrollTop=c.scrollHeight; scrollTo(0,0); });
+  await p.waitForTimeout(300);
+  console.log(await p.evaluate(()=>document.body.scrollHeight));
+  await p.screenshot({path:L.OUT+'03-m1-debat-budi.png'});
+  await b.close(); })();

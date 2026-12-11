@@ -1,0 +1,14 @@
+const L=require('./lib.js');
+(async()=>{ const b=await L.chromium.launch(); const {p}=await L.buka(b,'ar-ekspresi.html');
+  const U=async()=>{await p.click('.sesi-utama'); await p.waitForTimeout(450);};
+  const bersih=async()=>{ await p.evaluate(()=>{document.querySelectorAll('.toastwrap .toast, .toast').forEach(t=>t.remove()); scrollTo(0,0);}); await p.waitForTimeout(250); };
+  console.log('huruf visible', await p.isVisible('#huruf'));
+  await p.evaluate(()=>{ const h=document.getElementById('huruf'); h.value='x'; h.dispatchEvent(new Event('input',{bubbles:true})); });
+  await p.evaluate(k => { __mi.MI.i = k; __mi.MI.coba = 0; __mi.MI.kunci = false; __mi.MI.cobaMisi = -1; __mi.terapkanMisi(); __sesi4.renderBeranda(); }, 3);
+  await p.click('#btnSesi'); await p.waitForTimeout(450); await U();
+  console.log(await p.textContent('.sesi-tanya'));
+  const opsi=await p.$$eval('.sesi-pilihan', bs=>bs.map(b=>b.textContent.trim())); console.log(opsi);
+  const j=opsi.indexOf('2xx'); await p.click('.sesi-pilihan >> nth='+j); await p.click('.sesi-utama'); await p.waitForTimeout(500);
+  console.log(await p.textContent('.sesi-pesan'), '|', await p.textContent('.sesi-balon'));
+  await bersih(); await p.screenshot({path:L.OUT+'06-m4-bengkel-kartu.png'});
+  await b.close(); })();
