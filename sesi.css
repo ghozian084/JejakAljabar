@@ -149,11 +149,34 @@ body.sesi-buka .toastwrap{z-index:1001;bottom:auto;top:62px}
   .sesi-ringkas{grid-template-columns:minmax(0,1fr)}
 }
 
+/* --- terasa hidup: tombol bisa "ditekan", pilihan menyambut, status meluncur masuk ---
+   Gerak saja, tanpa makna baru: setiap status tetap punya lambang + teks. */
+.sesi-utama,.sesi-pilihan,.sesi-keping,.sesi-keluar,.sesi-lewati{transition:transform .12s ease,filter .12s ease}
+.sesi-utama:not(:disabled):active{transform:translateY(3px);border-bottom-width:1px;margin-bottom:3px}
+.sesi-pilihan:not([data-hasil]):hover{transform:translateY(-2px)}
+.sesi-pilihan:active,.sesi-keping:active{transform:translateY(2px) scale(.98);border-bottom-width:2px}
+.sesi-keping:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.sesi-papan .sesi-keping{animation:sesi-letup .28s ease backwards}
+.sesi-pilihan[data-hasil="benar"] .sesi-tanda,.sesi-pilihan[data-hasil="salah"] .sesi-tanda{animation:sesi-letup .35s ease backwards}
+.sesi-bar > i{position:relative;overflow:hidden;
+  background-image:linear-gradient(90deg,transparent 0,rgba(255,255,255,.35) 50%,transparent 100%);
+  background-size:60px 100%;background-repeat:no-repeat;animation:sesi-kilau 2.4s linear infinite}
+.sesi-bawah[data-status] .sesi-status{animation:sesi-naik .3s ease backwards}
+.sesi-bawah[data-status="benar"] .sesi-xp{animation:sesi-letup .45s .12s ease backwards}
+.sesi-angka{animation:sesi-naik .45s ease backwards}
+.sesi-angka:nth-child(2){animation-delay:.12s} .sesi-angka:nth-child(3){animation-delay:.24s}
+.sesi-atas .hidup-suara{flex:0 0 auto;font-size:16px;padding:6px 10px}
+
+@keyframes sesi-letup{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes sesi-naik{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sesi-kilau{from{background-position:-60px 0}to{background-position:calc(100% + 60px) 0}}
 @keyframes sesi-masuk{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes sesi-masuk-kiri{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 @keyframes sesi-renang{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){
   .sesi-isi.masuk,.sesi-isi.masuk-kiri,.sesi-satu svg{animation:none}
-  .sesi-bar > i{transition:none}
+  .sesi-bar > i{transition:none;animation:none}
+  .sesi-papan .sesi-keping,.sesi-pilihan .sesi-tanda,.sesi-bawah .sesi-status,.sesi-xp,.sesi-angka{animation:none!important}
+  .sesi-utama,.sesi-pilihan,.sesi-keping{transition:none}
 }
 @media print{ .sesi{display:none!important} body.sesi-buka{overflow:visible} }

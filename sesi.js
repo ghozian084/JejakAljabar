@@ -401,6 +401,13 @@
     }
   };
 
+  /* ---------- suara & gerak (lapisan HIDUP, boleh absen) ---------- */
+  function hidup(aksi){
+    var H = window.Hidup;
+    if(!H || typeof H[aksi] !== "function") return;
+    try{ H[aksi].apply(H, [].slice.call(arguments, 1)); }catch(e){}
+  }
+
   /* XP bawaan jenis langkah yang memeriksa sendiri. Langkah yang meminjam
      pemeriksa lama (ketik/ukur/pindai tanpa `cek`) tidak diberi XP di sini,
      karena pemeriksa lama sudah memberi poinnya sendiri — tidak dihitung
@@ -452,6 +459,9 @@
     var isi = q(".sesi-isi"), pesan = q(".sesi-pesan"), bawah = q(".sesi-bawah");
     var utama = q(".sesi-utama"), lewati = q(".sesi-lewati");
     q(".sesi-judulsesi").innerHTML = def.judul;
+    if(window.Hidup && Hidup.tombolSuara){
+      try{ q(".sesi-atas").appendChild(Hidup.tombolSuara("sesi-keluar")); }catch(e){}
+    }
     document.body.appendChild(akar);
     document.body.classList.add("sesi-buka");
     /* def.pinjamAtas: alat yang menemani sepanjang sesi (mis. penghitung
@@ -550,6 +560,7 @@
       q(".sesi-bar > i").style.width = persen + "%";
       q(".sesi-bar").setAttribute("aria-valuenow", persen);
       q(".sesi-hitung").textContent = (ke + 1) + "/" + tampak.length;
+      if(arah !== 0) hidup("bunyi", "geser");
       if(L.satu) satu(L.satu.eksp || "netral", typeof L.satu.teks === "function" ? L.satu.teks(pemain) : L.satu.teks);
       else if(arah !== 0) satu("netral", L.bisik || kata("langkah"));
       if(terkunci()){ tahap = "kunci"; tampilKunci(); }
@@ -574,6 +585,7 @@
       var L = LANGKAH[S.i];
       satu("berpikir", kata("habis"));
       tahap = "kunci";
+      hidup("bunyi", "kunci");
       aturBawah('<div class="sesi-status"><span aria-hidden="true">🔒</span> <b>Kesempatan habis.</b></div>' +
         "<p>Diskusikan dengan kelompokmu, lalu minta guru membuka kunci.</p>" +
         '<input type="text" class="sesi-kodeguru" autocomplete="off" placeholder="kode guru" aria-label="kode guru">' +
@@ -590,6 +602,7 @@
       if(!ok){ if(out) out.textContent = "✗ Kode guru belum tepat."; return; }
       r.dibuka++;
       tahap = "jawab"; simpan();
+      hidup("bunyi", "buka");
       var ke = indeksPerbaiki(L);
       if(ke >= 0){ catatan(LANGKAH[ke]).selesai = false; tampil(ke, -1); }
       satu("semangat", "Kunci terbuka. Pakai hasil diskusi kelompokmu — kamu pasti bisa.");
@@ -611,6 +624,7 @@
 
       if(res.status === "belum"){
         tahap = "belum";
+        hidup("bunyi", "petunjuk");
         satu("netral", pesanModul || kata("belum"));
         aturBawah('<div class="sesi-status"><span aria-hidden="true">ℹ</span> ' + (pesanModul || "Belum ada yang bisa diperiksa.") + "</div>");
         return;
@@ -629,6 +643,9 @@
           simpan(); lanjutKe(); return;
         }
         satu(pulih ? "bangga" : "semangat", pulih ? kata("pulih") : kata("benar"));
+        hidup("bunyi", pulih ? "pulih" : "benar");
+        hidup("lompat", q(".sesi-satu"));
+        hidup("rayakan", utama, pulih ? "besar" : "kecil");
         aturBawah('<div class="sesi-status"><span aria-hidden="true">✓</span> <b>' +
           (pulih ? "Diperbaiki sendiri!" : "Benar!") + "</b>" + (xp > 0 ? ' <span class="sesi-xp">+' + xp + " XP</span>" : "") +
           "</div>" + (pesanModul ? "<p>" + pesanModul + "</p>" : ""));
@@ -642,6 +659,8 @@
       var urut = r.salah - r.dibuka * (batasLangkah(L) || 0);
       tahap = "salah";
       satu("berpikir", urut <= 1 ? kata("salah1") : kata("salah2"));
+      hidup("bunyi", "salah");
+      hidup("goyang", isi.querySelector(".sesi-kerja") || isi);
       var label = pt ? "Petunjuk " + Math.min(urut, (res.petunjuk ? [].concat(res.petunjuk) : L.petunjuk || []).length) : "";
       aturBawah('<div class="sesi-status"><span aria-hidden="true">✗</span> <b>Belum tepat.</b></div>' +
         (pesanModul ? "<p>" + pesanModul + "</p>" : "") +
@@ -697,6 +716,9 @@
         "bukan untuk kecepatan.</p>" + (def.teksAkhir ? '<div class="sesi-teks">' + def.teksAkhir + "</div>" : "");
       isi.innerHTML = h;
       satu("bangga", kata("selesai"));
+      hidup("bunyi", "selesai");
+      hidup("lompat", q(".sesi-satu"));
+      hidup("rayakan", null, "besar");
       var d = statusSimpan(def.kunci);
       d.tuntas[def.id] = { diperbaiki:R.diperbaiki, petunjuk:R.petunjuk, xp:R.xp };
       d.aktif = null;

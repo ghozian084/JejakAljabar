@@ -8,6 +8,9 @@
 //     /*<SESI-JS>*/  … /*</SESI-JS>*/      di dalam <script>
 // Penanda TEMA-CSS / TEMA-JS (cuplikan tema) hanya dipakai halaman
 // contoh sesi-contoh.html.
+// Penanda HIDUP-JS (suara + gerak, sumber: hidup.js) ada di SEMUA halaman
+// media: index.html, partC.html (Modul 1), ar-ukur.html, tail3.html
+// (Modul 3), ar-ekspresi.html, dan sesi-contoh.html.
 
 // Jalankan:  node salin-sesi.js
 // Lalu `npm run build` bila partA/partC ikut berubah.
@@ -20,9 +23,11 @@ const SUMBER = {
   "SESI-CSS": fs.readFileSync(path.join(D, "sesi.css"), "utf8"),
   "SESI-JS":  fs.readFileSync(path.join(D, "sesi.js"), "utf8"),
   "TEMA-CSS": fs.readFileSync(path.join(D, "tema-css.txt"), "utf8"),
-  "TEMA-JS":  fs.readFileSync(path.join(D, "tema-js.txt"), "utf8")
+  "TEMA-JS":  fs.readFileSync(path.join(D, "tema-js.txt"), "utf8"),
+  "HIDUP-JS": fs.readFileSync(path.join(D, "hidup.js"), "utf8")
 };
-const SASARAN = ["sesi-contoh.html", "ar-ekspresi.html", "ar-ukur.html", "partA.html", "partC.html"];
+const SASARAN = ["sesi-contoh.html", "ar-ekspresi.html", "ar-ukur.html", "partA.html", "partC.html",
+                 "index.html", "tail3.html"];
 
 let ubah = 0;
 SASARAN.forEach(function(f){

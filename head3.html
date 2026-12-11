@@ -225,6 +225,16 @@ h1{font-size:clamp(22px,5vw,29px);letter-spacing:-.02em;margin:0 0 8px;line-heig
 .hearts svg.off{fill:var(--line-strong);transform:scale(.82)}
 .hearts.pulse svg{animation:hb .4s}
 @keyframes hb{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+/* level yang sedang terbuka berdenyut pelan: "aku menunggumu di sini" */
+.lvlnode[data-s="open"] .disc{animation:lv-denyut 1.9s ease-in-out infinite}
+.lvlnode[data-s="open"].bos .disc{animation-name:lv-denyut-bos}
+.lvlnode[data-s="done"] .disc{transition:transform .2s ease}
+.lvlnode[data-s="done"]:hover .disc{transform:rotate(-8deg) scale(1.05)}
+@keyframes lv-denyut{0%,100%{box-shadow:0 4px 0 var(--amber-ink),0 0 0 6px var(--amber-bg)}
+  50%{box-shadow:0 4px 0 var(--amber-ink),0 0 0 13px var(--amber-bg)}}
+@keyframes lv-denyut-bos{0%,100%{box-shadow:0 4px 0 var(--clay-ink),0 0 0 6px var(--clay-bg)}
+  50%{box-shadow:0 4px 0 var(--clay-ink),0 0 0 13px var(--clay-bg)}}
+@media (prefers-reduced-motion:reduce){ .lvlnode .disc,.hearts.pulse svg{animation:none!important} }
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0;
   box-shadow:var(--shadow)}

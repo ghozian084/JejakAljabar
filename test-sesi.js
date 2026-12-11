@@ -44,6 +44,13 @@ const BASE = "file://" + __dirname + "/";
       if (c !== null) rec('salinan sesi.css di ' + f + ' sama persis', c === css);
       if (j !== null) rec('salinan sesi.js di ' + f + ' sama persis', j === js);
     });
+    // lapisan suara + gerak (hidup.js) disalin ke SEMUA halaman media
+    const hd = fs.readFileSync(path.join(__dirname, 'hidup.js'), 'utf8').replace(/\s+$/, '');
+    ['index.html', 'partC.html', 'ar-ukur.html', 'tail3.html', 'ar-ekspresi.html', 'sesi-contoh.html'].forEach(f =>
+      rec('salinan hidup.js di ' + f + ' sama persis', potong(fs.readFileSync(path.join(__dirname, f), 'utf8'), 'HIDUP-JS') === hd));
+    rec('hidup.js: tanpa eval / new Function, tanpa "lepas", localStorage dalam try',
+      !/\beval\s*\(|new\s+Function/.test(hd) && !/lepas/i.test(hd) &&
+      hd.split('\n').filter(l => /localStorage\./.test(l)).every(l => /try\s*\{/.test(l)));
     rec('tanpa eval / new Function di sesi.js', !/\beval\s*\(|new\s+Function/.test(js));
     rec('kata terlarang "lepas" tidak dipakai', !/lepas/i.test(js + css));
     rec('setiap akses localStorage di sesi.js berada dalam try',

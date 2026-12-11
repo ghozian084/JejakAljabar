@@ -77,7 +77,7 @@ for f in test.js test-ar.js test-latihan.js test-ekspresi.js \
 done
 ```
 
-Keadaan sekarang: **1150 uji, 0 gagal** (branch `lomba/betc-2026`).
+Keadaan sekarang: **1157 uji, 0 gagal** (branch `lomba/betc-2026`).
 
 | Berkas uji | Cakupan | Lolos |
 |---|---|---|
@@ -93,7 +93,7 @@ Keadaan sekarang: **1150 uji, 0 gagal** (branch `lomba/betc-2026`).
 | `test-revisi.js` | Tebak Model (M2), tulis-dulu · batas 3× · kunci guru · Periksa teman (M4), kalimat prinsip | 80 |
 | `test-lomba.js` | Mode lomba BETC 2026: config.js, tanpa tautan/permintaan ke luar, 4 aspek menu, identitas tanpa login, Salin kode KL2, Budi luring, service worker + luring (peladen lokal), mode cadangan di setiap langkah `pindai` sesi (360/1366 px), petunjuk tanpa jawaban, tanpa penyebutan lomba lain (KMPM), foto pengembang | 113 |
 | `test-naskah.js` | Klaim naskah BETC (Fase 3), dijalankan luring: Tebak Model + petunjuk + uji ulang, rasio sisi, tulis-dulu M4 + batas 3× + GURU, Peta Miskonsepsi, Budi tanpa jawaban akhir | 28 |
-| `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4, 2, dan 1 | 327 |
+| `test-sesi.js` | Kerangka sesi terpandu (7 jenis langkah, 360/1366 px, klasik, pulih muat ulang, kunci guru, kontras tema, salinan) + sesi Modul 4, 2, dan 1 + salinan `hidup.js` | 334 |
 
 **Setiap perubahan wajib menjalankan kesebelasnya**, bukan hanya yang terkait. Sudah beberapa
 kali perubahan di satu modul merusak modul lain.
@@ -116,6 +116,7 @@ kali perubahan di satu modul merusak modul lain.
 | `sapu-warna.py` / `pasang-tema.py` | Skrip sekali pakai untuk memasang sistem tema |
 | `makalah/` | Makalah lomba (docx-js). `isi.js` = naskah, `buat.js` = pembentuk Word |
 | `sesi.js` / `sesi.css` | Kerangka **sesi terpandu** (satu langkah per layar, Satu si ikan pemandu). **Disalin** ke modul oleh `salin-sesi.js` |
+| `hidup.js` | Lapisan **suara + gerak** bersama (Web Audio disintesis, tanpa berkas audio): bunyi benar/keliru/pulih/lencana/selesai, konfeti, Satu melompat, latar akuarium di menu, tombol 🔊 di samping Tema (`jejak.suara.v1`). **Disalin** ke keenam halaman (penanda `HIDUP-JS`) oleh `salin-sesi.js`. Kotak `.fb.show ok/bad/hint` dan toast ditangkap otomatis lewat MutationObserver — hanya ≤ 2,5 detik setelah sentuhan siswa. Nada keliru sengaja lembut; nada terbesar milik **pulih**; tidak ada hadiah beruntun. Gerak mati di `prefers-reduced-motion` |
 | `sesi-contoh.html` | Halaman contoh Fase 1: ketujuh jenis langkah. Bukan bagian alur siswa |
 
 ---
