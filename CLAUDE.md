@@ -116,7 +116,7 @@ kali perubahan di satu modul merusak modul lain.
 | `sapu-warna.py` / `pasang-tema.py` | Skrip sekali pakai untuk memasang sistem tema |
 | `makalah/` | Makalah lomba (docx-js). `isi.js` = naskah, `buat.js` = pembentuk Word |
 | `sesi.js` / `sesi.css` | Kerangka **sesi terpandu** (satu langkah per layar, Satu si ikan pemandu). **Disalin** ke modul oleh `salin-sesi.js` |
-| `hidup.js` | Lapisan **suara + gerak** bersama (Web Audio disintesis, tanpa berkas audio): bunyi benar/keliru/pulih/lencana/selesai, konfeti, Satu melompat, latar akuarium di menu, tombol 🔊 di samping Tema (`jejak.suara.v1`). **Disalin** ke keenam halaman (penanda `HIDUP-JS`) oleh `salin-sesi.js`. Kotak `.fb.show ok/bad/hint` dan toast ditangkap otomatis lewat MutationObserver — hanya ≤ 2,5 detik setelah sentuhan siswa. Nada keliru sengaja lembut; nada terbesar milik **pulih**; tidak ada hadiah beruntun. Gerak mati di `prefers-reduced-motion` |
+| `hidup.js` | Lapisan **suara + gerak** bersama (Web Audio disintesis, tanpa berkas audio; tiga tingkat nyala · **pelan (bawaan)** · mati): bunyi benar/keliru/pulih/lencana/selesai, konfeti, Satu melompat, latar akuarium di menu, tombol 🔊 di samping Tema (`jejak.suara.v1`). **Disalin** ke keenam halaman (penanda `HIDUP-JS`) oleh `salin-sesi.js`. Kotak `.fb.show ok/bad/hint` dan toast ditangkap otomatis lewat MutationObserver — hanya ≤ 2,5 detik setelah sentuhan siswa. Nada keliru sengaja lembut; nada terbesar milik **pulih**; tidak ada hadiah beruntun. Gerak mati di `prefers-reduced-motion` |
 | `sesi-contoh.html` | Halaman contoh Fase 1: ketujuh jenis langkah. Bukan bagian alur siswa |
 
 ---
