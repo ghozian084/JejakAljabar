@@ -102,6 +102,11 @@ const HALAMAN = ['index.html', 'jejak-aljabar.html', 'ar-ukur.html', 'latihan.ht
         tp[0].startsWith('menyatakan besaran') && tp[3].includes('menafsirkan hasilnya') &&
         (await p.textContent('#aspek section:nth-child(2)')).includes('Fase D'));
     rec('menu: isi media menyebut keempat modul', (await p.$$eval('#aspek section:nth-child(3) li', l => l.length)) === 4);
+    // Foto pengembang: tertanam (data-URI), terlihat di Profil Pengembang dan Tentang, tanpa berkas luar
+    const foto = await p.$$eval('.fotoDev', f => f.map(e => ({ bg: getComputedStyle(e).backgroundImage.slice(0, 32),
+        w: e.getBoundingClientRect().width, lbl: e.getAttribute('aria-label') })));
+    rec('menu: foto pengembang tampil di Profil Pengembang & Tentang (data-URI, berlabel)', foto.length === 2 &&
+        foto.every(f => f.bg.startsWith('url("data:image/jpeg;base64') && f.w > 40 && /Ghozian/.test(f.lbl)), JSON.stringify(foto));
     rec('menu: profil pengembang dari halaman Tentang', (await p.textContent('#aspek section:nth-child(4)'))
         .includes('Muhammad Ghozian Kafi Ahsan'));
     rec('menu: chip "Computer Vision" menggantikan "Augmented Reality"', (await p.textContent('#tentang')).includes('Computer Vision'));

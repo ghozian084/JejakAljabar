@@ -6,7 +6,7 @@
    memang sudah ada di berkas-berkas ini.
    Naikkan VERSI setiap kali berkas media berubah.
    ===================================================================== */
-const VERSI = "jejak-lomba-2026-12-10a";
+const VERSI = "jejak-lomba-2026-12-11a";
 const ASET = [
   "./", "index.html", "jejak-aljabar.html", "ar-ukur.html", "latihan.html",
   "ar-ekspresi.html", "sesi-contoh.html", "config.js"
