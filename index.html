@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script src="config.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jejak Aljabar — Menu Utama</title>
 <style>
@@ -264,6 +265,24 @@ body{
 .mini h3{margin:0;font-size:15px;font-weight:700}
 .mini p{margin:3px 0 0;font-size:13px;color:var(--ink-soft)}
 
+
+/* ---------- identitas (tanpa login) & empat aspek wajib ---------- */
+.identitas{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.idLabel{display:block;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.idBaris{display:flex;gap:8px;flex-wrap:wrap}
+.idBaris input{flex:1;min-width:180px;font:inherit;font-size:15px;padding:9px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)}
+.idBtn{font:inherit;font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:var(--card);cursor:pointer}
+.idBtn:focus-visible,.idBaris input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.idKet{margin:8px 0 0;font-size:13px;color:var(--ink-soft)}
+.aspekGrid{margin:16px 0 4px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.aspek{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.aspek h2{margin:0 0 6px;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-soft)}
+.aspek p{margin:0 0 6px;font-size:13.5px;color:var(--ink-soft)}
+.aspek .aspekBesar{font-size:16.5px;font-weight:750;color:var(--ink)}
+.aspek ol{margin:4px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink)}
+.aspek li{margin:0 0 5px}
+.aspek a{color:var(--teal);font-weight:600}
+
 /* ---------- tentang ---------- */
 .about{
   margin-top:30px;background:var(--card);border:1px solid var(--line);
@@ -333,6 +352,51 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
 
   <div class="temabar" style="gap:8px"><span class="temaWrap" id="temaWrap"></span><span class="temaWrap" id="bhsWrap"></span></div>
   <div class="summary" id="summary" aria-live="polite"></div>
+
+  <!-- ============ IDENTITAS — tanpa login ============ -->
+  <div class="identitas" id="identitas">
+    <label for="inNama" class="idLabel" data-t>Sebelum mulai, tulis nama atau kelompokmu</label>
+    <div class="idBaris">
+      <input type="text" id="inNama" maxlength="40" autocomplete="off" data-t-attr="placeholder" placeholder="mis. Aisyah / Kelompok 3">
+      <button class="idBtn" id="btnNama" type="button" data-t>Simpan nama</button>
+    </div>
+    <p class="idKet" id="namaKet" aria-live="polite"></p>
+  </div>
+
+  <!-- ============ EMPAT ASPEK WAJIB (BETC 2026) ============ -->
+  <div class="aspekGrid" id="aspek">
+    <section class="aspek">
+      <h2 data-t>Topik</h2>
+      <p class="aspekBesar" data-t>Bentuk Aljabar dan Pemodelan</p>
+      <p data-t>Matematika SMP/MTs kelas 7 · Fase D Kurikulum Merdeka</p>
+    </section>
+    <section class="aspek">
+      <h2 data-t>Tujuan Pembelajaran</h2>
+      <p data-t>Fase D Kurikulum Merdeka, kelas 7. Peserta didik dapat:</p>
+      <ol type="a">
+        <li data-t>menyatakan besaran yang belum diketahui dengan variabel dan menjelaskan maknanya;</li>
+        <li data-t>menyusun dan menyederhanakan bentuk aljabar dari benda dan situasi nyata;</li>
+        <li data-t>menjaga kesetaraan kedua ruas saat menyelesaikan persamaan linear satu variabel;</li>
+        <li data-t>membangun model aljabar dari benda nyata, menyubstitusikan hasil ukur, dan menafsirkan hasilnya.</li>
+      </ol>
+    </section>
+    <section class="aspek">
+      <h2 data-t>Isi Media</h2>
+      <ol>
+        <li data-t><b>Modul 1 · Jejak Aljabar</b> — memahami konsep: variabel, ekspresi, kesetaraan, dan debat dengan Budi.</li>
+        <li data-t><b>Modul 2 · Petualangan Lapangan</b> — memodelkan papan mading, mengukur sendiri; computer vision hanya memeriksa.</li>
+        <li data-t><b>Modul 3 · Jelajah Enam Rimba</b> — latihan dan penguatan di enam wilayah salah paham.</li>
+        <li data-t><b>Modul 4 · Bengkel Kartu</b> — menyusun dan membaca ekspresi dengan kartu cetak; computer vision hanya memeriksa.</li>
+      </ol>
+    </section>
+    <section class="aspek">
+      <h2 data-t>Profil Pengembang</h2>
+      <p class="aspekBesar">Muhammad Ghozian Kafi Ahsan, M.Pd.</p>
+      <p data-t>Guru Matematika &amp; Robotika · Semesta Bilingual Boarding School, Semarang</p>
+      <p data-t>S1 &amp; S2 Pendidikan Matematika · Universitas Negeri Semarang</p>
+      <p><a href="#tentang" data-t>Selengkapnya di bagian Tentang</a></p>
+    </section>
+  </div>
 
   <!-- ============ PETA ============ -->
   <div class="mapbox">
@@ -435,7 +499,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
         </div>
       </div>
       <span class="where" data-t>◑ Di depan papan mading</span>
-      <p data-t>Kamera memindai papan dan menyusun <span class="math">K = 2p + 2l</span> — tetapi tidak
+      <p data-t>Kamu menebak rumus keliling papan, lalu computer vision memeriksa bentuknya — tetapi tidak
          sanggup memberi nilai <span class="math">p</span> dan <span class="math">l</span>.
          Itu bagianmu: berdiri, mengukur, membuktikan.</p>
       <div class="bar"><i id="b2" style="width:0%"></i></div>
@@ -520,7 +584,7 @@ if(v==="laut"||v==="malam"||v==="kontras")document.documentElement.setAttribute(
         <div class="chips">
           <span class="chip" data-t>Pemodelan Matematika</span>
           <span class="chip">Math Trails · MathCityMap</span>
-          <span class="chip">Augmented Reality</span>
+          <span class="chip">Computer Vision</span>
           <span class="chip">Computational Thinking</span>
         </div>
       </div>
@@ -775,7 +839,7 @@ en:{
   "Petualangan Lapangan":"Field Adventure",
   "Penerapan Konsep":"Applying Concepts",
   "◑ Di depan papan mading":"◑ In front of the notice board",
-  "Kamera memindai papan dan menyusun <span class=\"math\">K = 2p + 2l</span> — tetapi tidak sanggup memberi nilai <span class=\"math\">p</span> dan <span class=\"math\">l</span>. Itu bagianmu: berdiri, mengukur, membuktikan.":"The camera scans the board and builds <span class=\"math\">P = 2l + 2w</span> — but it cannot give values to <span class=\"math\">l</span> and <span class=\"math\">w</span>. That is your part: stand up, measure, prove.",
+  "Kamu menebak rumus keliling papan, lalu computer vision memeriksa bentuknya — tetapi tidak sanggup memberi nilai <span class=\"math\">p</span> dan <span class=\"math\">l</span>. Itu bagianmu: berdiri, mengukur, membuktikan.":"You guess the board's perimeter formula, then computer vision checks its shape — but it cannot give values to <span class=\"math\">l</span> and <span class=\"math\">w</span>. That is your part: stand up, measure, prove.",
   "Jelajah Enam Rimba":"Six Forests Expedition",
   "Latihan &amp; Penguatan":"Practice &amp; Reinforcement",
   "◒ Mandiri atau PR":"◒ Independent work or homework",
@@ -790,6 +854,29 @@ en:{
   "Lembar Kartu Cetak":"Printable Card Sheet",
   "24 kartu hitam-putih di HVS biasa. Cetak sekali, pakai sekelas.":"24 black-and-white cards on plain paper. Print once, use for the whole class.",
   "Tentang":"About",
+  "Sebelum mulai, tulis nama atau kelompokmu": "Before you start, write your name or group",
+  "mis. Aisyah / Kelompok 3": "e.g. Aisyah / Group 3",
+  "Simpan nama": "Save name",
+  "Tanpa akun dan tanpa kata sandi. Nama hanya tersimpan di perangkat ini.": "No account and no password. The name is stored on this device only.",
+  "Halo, <b>{nama}</b>! Selamat belajar. Nama ini hanya tersimpan di perangkat ini.": "Hello, <b>{nama}</b>! Enjoy learning. This name is stored on this device only.",
+  "Tulis nama atau kelompokmu dulu.": "Write your name or group first.",
+  "Penyimpanan perangkat ditolak — nama hanya diingat selama halaman ini terbuka.": "Device storage was refused — the name is only remembered while this page is open.",
+  "Topik": "Topic",
+  "Bentuk Aljabar dan Pemodelan": "Algebraic Forms and Modelling",
+  "Matematika SMP/MTs kelas 7 · Fase D Kurikulum Merdeka": "Junior secondary mathematics, grade 7 · Phase D of the Merdeka Curriculum",
+  "Tujuan Pembelajaran": "Learning Objectives",
+  "Fase D Kurikulum Merdeka, kelas 7. Peserta didik dapat:": "Phase D of the Merdeka Curriculum, grade 7. Students are able to:",
+  "menyatakan besaran yang belum diketahui dengan variabel dan menjelaskan maknanya;": "represent unknown quantities with variables and explain what they mean;",
+  "menyusun dan menyederhanakan bentuk aljabar dari benda dan situasi nyata;": "build and simplify algebraic forms from real objects and situations;",
+  "menjaga kesetaraan kedua ruas saat menyelesaikan persamaan linear satu variabel;": "keep both sides equal when solving linear equations in one variable;",
+  "membangun model aljabar dari benda nyata, menyubstitusikan hasil ukur, dan menafsirkan hasilnya.": "build algebraic models of real objects, substitute measurements, and interpret the results.",
+  "Isi Media": "Contents",
+  "<b>Modul 1 · Jejak Aljabar</b> — memahami konsep: variabel, ekspresi, kesetaraan, dan debat dengan Budi.": "<b>Module 1 · Jejak Aljabar</b> — understanding concepts: variables, expressions, equality, and a debate with Budi.",
+  "<b>Modul 2 · Petualangan Lapangan</b> — memodelkan papan mading, mengukur sendiri; computer vision hanya memeriksa.": "<b>Module 2 · Field Adventure</b> — model the notice board and measure it yourself; computer vision only checks.",
+  "<b>Modul 3 · Jelajah Enam Rimba</b> — latihan dan penguatan di enam wilayah salah paham.": "<b>Module 3 · Six Forests Expedition</b> — practice and reinforcement across six misconception regions.",
+  "<b>Modul 4 · Bengkel Kartu</b> — menyusun dan membaca ekspresi dengan kartu cetak; computer vision hanya memeriksa.": "<b>Module 4 · Card Workshop</b> — build and read expressions with printed cards; computer vision only checks.",
+  "Profil Pengembang": "Developer Profile",
+  "Selengkapnya di bagian Tentang": "More in the About section",
   "<b>Siswa memodelkan, kamera hanya memeriksa</b> — teknologi membantu berpikir, bukan menggantikannya.":"<b>Students model, the camera only checks</b> — technology helps thinking, it does not replace it.",
   "Pengembang, gagasan di balik media, dan batasan yang perlu diketahui.":"The developer, the ideas behind the media, and the limitations you should know about.",
   "Media ini ditulis sendiri dari nol — satu berkas per modul, tanpa pustaka luar, tanpa kunci API, dan sanggup berjalan tanpa internet.":"This media was written from scratch — one file per module, no external libraries, no API keys, and it runs without internet.",
@@ -838,7 +925,7 @@ zh:{
   "Petualangan Lapangan":"实地探险",
   "Penerapan Konsep":"应用概念",
   "◑ Di depan papan mading":"◑ 在布告栏前",
-  "Kamera memindai papan dan menyusun <span class=\"math\">K = 2p + 2l</span> — tetapi tidak sanggup memberi nilai <span class=\"math\">p</span> dan <span class=\"math\">l</span>. Itu bagianmu: berdiri, mengukur, membuktikan.":"摄像头扫描布告栏并列出 <span class=\"math\">C = 2a + 2b</span>——却无法给出 <span class=\"math\">a</span> 和 <span class=\"math\">b</span> 的值。这是你的任务：站起来、测量、证明。",
+  "Kamu menebak rumus keliling papan, lalu computer vision memeriksa bentuknya — tetapi tidak sanggup memberi nilai <span class=\"math\">p</span> dan <span class=\"math\">l</span>. Itu bagianmu: berdiri, mengukur, membuktikan.":"你先猜出布告栏的周长公式，再由计算机视觉检查它的形状——但它无法给出 <span class=\"math\">a</span> 和 <span class=\"math\">b</span> 的值。这是你的任务：站起来、测量、证明。",
   "Jelajah Enam Rimba":"六林探险",
   "Latihan &amp; Penguatan":"练习与巩固",
   "◒ Mandiri atau PR":"◒ 自主练习或作业",
@@ -853,6 +940,29 @@ zh:{
   "Lembar Kartu Cetak":"打印卡片纸",
   "24 kartu hitam-putih di HVS biasa. Cetak sekali, pakai sekelas.":"普通纸上的 24 张黑白卡片。打印一次，全班共用。",
   "Tentang":"关于",
+  "Sebelum mulai, tulis nama atau kelompokmu": "开始之前，写下你的名字或小组",
+  "mis. Aisyah / Kelompok 3": "例如：Aisyah / 第 3 组",
+  "Simpan nama": "保存名字",
+  "Tanpa akun dan tanpa kata sandi. Nama hanya tersimpan di perangkat ini.": "无需账号，也无需密码。名字只保存在本设备上。",
+  "Halo, <b>{nama}</b>! Selamat belajar. Nama ini hanya tersimpan di perangkat ini.": "你好，<b>{nama}</b>！祝学习愉快。这个名字只保存在本设备上。",
+  "Tulis nama atau kelompokmu dulu.": "请先写下你的名字或小组。",
+  "Penyimpanan perangkat ditolak — nama hanya diingat selama halaman ini terbuka.": "设备存储被拒绝——名字只在本页面打开期间记住。",
+  "Topik": "主题",
+  "Bentuk Aljabar dan Pemodelan": "代数式与建模",
+  "Matematika SMP/MTs kelas 7 · Fase D Kurikulum Merdeka": "初中数学七年级 · 独立课程（Kurikulum Merdeka）D 阶段",
+  "Tujuan Pembelajaran": "学习目标",
+  "Fase D Kurikulum Merdeka, kelas 7. Peserta didik dapat:": "独立课程 D 阶段，七年级。学生能够：",
+  "menyatakan besaran yang belum diketahui dengan variabel dan menjelaskan maknanya;": "用变量表示未知的量，并解释它的含义；",
+  "menyusun dan menyederhanakan bentuk aljabar dari benda dan situasi nyata;": "根据真实的物体和情境列出并化简代数式；",
+  "menjaga kesetaraan kedua ruas saat menyelesaikan persamaan linear satu variabel;": "解一元一次方程时保持等式两边相等；",
+  "membangun model aljabar dari benda nyata, menyubstitusikan hasil ukur, dan menafsirkan hasilnya.": "根据真实物体建立代数模型，代入测量结果，并解释结果。",
+  "Isi Media": "媒体内容",
+  "<b>Modul 1 · Jejak Aljabar</b> — memahami konsep: variabel, ekspresi, kesetaraan, dan debat dengan Budi.": "<b>模块 1 · Jejak Aljabar</b>——理解概念：变量、代数式、等式，以及和 Budi 辩论。",
+  "<b>Modul 2 · Petualangan Lapangan</b> — memodelkan papan mading, mengukur sendiri; computer vision hanya memeriksa.": "<b>模块 2 · 实地探险</b>——为布告栏建立模型，亲手测量；计算机视觉只负责检查。",
+  "<b>Modul 3 · Jelajah Enam Rimba</b> — latihan dan penguatan di enam wilayah salah paham.": "<b>模块 3 · 六林探险</b>——在六个误解区域中练习与巩固。",
+  "<b>Modul 4 · Bengkel Kartu</b> — menyusun dan membaca ekspresi dengan kartu cetak; computer vision hanya memeriksa.": "<b>模块 4 · 卡片工坊</b>——用打印卡片组成和读出代数式；计算机视觉只负责检查。",
+  "Profil Pengembang": "开发者简介",
+  "Selengkapnya di bagian Tentang": "详见“关于”部分",
   "<b>Siswa memodelkan, kamera hanya memeriksa</b> — teknologi membantu berpikir, bukan menggantikannya.":"<b>学生建模，摄像头只负责检查</b>——技术帮助思考，而不是取代思考。",
   "Pengembang, gagasan di balik media, dan batasan yang perlu diketahui.":"开发者、媒体背后的理念，以及需要了解的局限。",
   "Media ini ditulis sendiri dari nol — satu berkas per modul, tanpa pustaka luar, tanpa kunci API, dan sanggup berjalan tanpa internet.":"本媒体从零开始自行编写——每个模块一个文件，不用外部库，不用 API 密钥，无需联网也能运行。",
@@ -901,7 +1011,7 @@ ko:{
   "Petualangan Lapangan":"현장 탐험",
   "Penerapan Konsep":"개념 적용",
   "◑ Di depan papan mading":"◑ 게시판 앞에서",
-  "Kamera memindai papan dan menyusun <span class=\"math\">K = 2p + 2l</span> — tetapi tidak sanggup memberi nilai <span class=\"math\">p</span> dan <span class=\"math\">l</span>. Itu bagianmu: berdiri, mengukur, membuktikan.":"카메라는 게시판을 스캔해 <span class=\"math\">둘레 = 2a + 2b</span>를 세우지만, <span class=\"math\">a</span>와 <span class=\"math\">b</span>의 값은 알려 주지 못해요. 그건 직접 해야 해요: 일어서서, 재고, 증명하기.",
+  "Kamu menebak rumus keliling papan, lalu computer vision memeriksa bentuknya — tetapi tidak sanggup memberi nilai <span class=\"math\">p</span> dan <span class=\"math\">l</span>. Itu bagianmu: berdiri, mengukur, membuktikan.":"게시판 둘레 공식은 내가 추측하고, 컴퓨터 비전은 모양을 확인해요. 하지만 <span class=\"math\">a</span>와 <span class=\"math\">b</span>의 값은 알려 주지 못해요. 그건 직접 해야 해요: 일어서서, 재고, 증명하기.",
   "Jelajah Enam Rimba":"여섯 숲 탐험",
   "Latihan &amp; Penguatan":"연습과 다지기",
   "◒ Mandiri atau PR":"◒ 혼자서 또는 숙제로",
@@ -916,6 +1026,29 @@ ko:{
   "Lembar Kartu Cetak":"인쇄용 카드 시트",
   "24 kartu hitam-putih di HVS biasa. Cetak sekali, pakai sekelas.":"일반 용지에 흑백 카드 24장. 한 번 인쇄하면 반 전체가 써요.",
   "Tentang":"소개",
+  "Sebelum mulai, tulis nama atau kelompokmu": "시작하기 전에 이름이나 모둠을 적어요",
+  "mis. Aisyah / Kelompok 3": "예: Aisyah / 3모둠",
+  "Simpan nama": "이름 저장",
+  "Tanpa akun dan tanpa kata sandi. Nama hanya tersimpan di perangkat ini.": "계정도 비밀번호도 필요 없어요. 이름은 이 기기에만 저장돼요.",
+  "Halo, <b>{nama}</b>! Selamat belajar. Nama ini hanya tersimpan di perangkat ini.": "안녕, <b>{nama}</b>! 즐겁게 배워요. 이 이름은 이 기기에만 저장돼요.",
+  "Tulis nama atau kelompokmu dulu.": "먼저 이름이나 모둠을 적어요.",
+  "Penyimpanan perangkat ditolak — nama hanya diingat selama halaman ini terbuka.": "기기 저장이 거부됐어요 — 이 페이지가 열려 있는 동안만 이름을 기억해요.",
+  "Topik": "주제",
+  "Bentuk Aljabar dan Pemodelan": "대수식과 모델링",
+  "Matematika SMP/MTs kelas 7 · Fase D Kurikulum Merdeka": "중학교 1학년 수학 · 메르데카 교육과정 D 단계",
+  "Tujuan Pembelajaran": "학습 목표",
+  "Fase D Kurikulum Merdeka, kelas 7. Peserta didik dapat:": "메르데카 교육과정 D 단계, 1학년. 학생은 다음을 할 수 있어요:",
+  "menyatakan besaran yang belum diketahui dengan variabel dan menjelaskan maknanya;": "모르는 양을 변수로 나타내고 그 뜻을 설명해요;",
+  "menyusun dan menyederhanakan bentuk aljabar dari benda dan situasi nyata;": "실제 물건과 상황에서 대수식을 세우고 간단히 해요;",
+  "menjaga kesetaraan kedua ruas saat menyelesaikan persamaan linear satu variabel;": "일차방정식을 풀 때 양변의 같음을 유지해요;",
+  "membangun model aljabar dari benda nyata, menyubstitusikan hasil ukur, dan menafsirkan hasilnya.": "실제 물건으로 대수 모델을 만들고, 잰 값을 대입하고, 결과를 해석해요.",
+  "Isi Media": "구성",
+  "<b>Modul 1 · Jejak Aljabar</b> — memahami konsep: variabel, ekspresi, kesetaraan, dan debat dengan Budi.": "<b>모듈 1 · Jejak Aljabar</b> — 개념 이해: 변수, 식, 같음, 그리고 Budi와의 토론.",
+  "<b>Modul 2 · Petualangan Lapangan</b> — memodelkan papan mading, mengukur sendiri; computer vision hanya memeriksa.": "<b>모듈 2 · 현장 탐험</b> — 게시판을 모델로 만들고 직접 재요. 컴퓨터 비전은 확인만 해요.",
+  "<b>Modul 3 · Jelajah Enam Rimba</b> — latihan dan penguatan di enam wilayah salah paham.": "<b>모듈 3 · 여섯 숲 탐험</b> — 여섯 가지 오개념 지역에서 연습하고 다져요.",
+  "<b>Modul 4 · Bengkel Kartu</b> — menyusun dan membaca ekspresi dengan kartu cetak; computer vision hanya memeriksa.": "<b>모듈 4 · 카드 공방</b> — 인쇄한 카드로 식을 만들고 읽어요. 컴퓨터 비전은 확인만 해요.",
+  "Profil Pengembang": "개발자 소개",
+  "Selengkapnya di bagian Tentang": "자세한 내용은 소개에서",
   "<b>Siswa memodelkan, kamera hanya memeriksa</b> — teknologi membantu berpikir, bukan menggantikannya.":"<b>학생이 모델을 만들고, 카메라는 확인만 해요</b> — 기술은 생각을 돕지, 대신하지 않아요.",
   "Pengembang, gagasan di balik media, dan batasan yang perlu diketahui.":"개발자, 매체에 담긴 생각, 그리고 알아 두어야 할 한계.",
   "Media ini ditulis sendiri dari nol — satu berkas per modul, tanpa pustaka luar, tanpa kunci API, dan sanggup berjalan tanpa internet.":"이 매체는 처음부터 직접 만들었어요 — 모듈마다 파일 하나, 외부 라이브러리 없음, API 키 없음, 인터넷 없이도 작동해요.",
@@ -1182,6 +1315,41 @@ document.addEventListener("jejak:bahasa", function(){ gambarKartu(); gambarRingk
 })();
 
 window.__menu = { MODUL:MODUL, hasil:hasil, baca:baca };
+</script>
+<script>
+/* =====================================================================
+   IDENTITAS — tanpa login. Nama/kelompok ditulis sekali di menu utama,
+   disimpan pada kuncinya sendiri (bukan kunci kemajuan modul), dan ikut
+   tersalin pada kode kartu Modul 2. Penyimpanan boleh ditolak: nama
+   tetap dipakai selama halaman terbuka.
+   ===================================================================== */
+(function(){
+  "use strict";
+  var KUNCI = "jejak.nama.v1";
+  function baca(){
+    try{ var d = JSON.parse(localStorage.getItem(KUNCI) || "null"); return d && d.nama ? String(d.nama) : ""; }
+    catch(e){ return ""; }
+  }
+  function tulis(v){ try{ localStorage.setItem(KUNCI, JSON.stringify({ v:1, nama:v })); return true; }catch(e){ return false; } }
+  function aman(v){ return String(v).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+  var inp = document.getElementById("inNama"), ket = document.getElementById("namaKet");
+  var nama = baca(), tersimpan = true, pesan = null;
+  function gambar(){
+    if(pesan){ ket.textContent = terj(pesan); return; }
+    ket.innerHTML = nama
+      ? terj("Halo, <b>{nama}</b>! Selamat belajar. Nama ini hanya tersimpan di perangkat ini.", { nama:aman(nama) }) +
+        (tersimpan ? "" : " " + terj("Penyimpanan perangkat ditolak — nama hanya diingat selama halaman ini terbuka."))
+      : terj("Tanpa akun dan tanpa kata sandi. Nama hanya tersimpan di perangkat ini.");
+  }
+  inp.value = nama; gambar();
+  document.getElementById("btnNama").addEventListener("click", function(){
+    var v = inp.value.replace(/\s+/g, " ").trim().slice(0, 40);
+    if(!v){ pesan = "Tulis nama atau kelompokmu dulu."; gambar(); inp.focus(); return; }
+    pesan = null; nama = v; inp.value = v; tersimpan = tulis(v); gambar();
+  });
+  inp.addEventListener("keydown", function(e){ if(e.key === "Enter") document.getElementById("btnNama").click(); });
+  document.addEventListener("jejak:bahasa", gambar);
+})();
 </script>
 <script>
 /* =====================================================================
